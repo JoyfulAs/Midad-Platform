@@ -25,6 +25,10 @@ assert.doesNotMatch(html, /del\('courses'/, "the UI must not directly delete cou
 assert.match(html, /rpc\('admin_directory'/, "directory data must come from the masked database function");
 assert.match(html, /phone_masked/, "the directory must render masked phone numbers");
 assert.match(html, /father_phone_masked/, "the directory must render masked guardian numbers");
+assert.match(html, /class="student-workspace"/, "student area must be a full-page workspace, not a modal");
+for (const id of ["tabCourses", "tabProgress", "continueCard", "myCourses", "progressSummary", "progressCourses"]) assert.ok(ids.includes(id), "missing student feature: " + id);
+assert.match(html, /store\.set\('last-course:'/,"last studied course should be saved for Continue");
+assert.match(html, /studentCounts\[id\]/, "student progress should use per-course assignment and exam counts");
 
 for (const name of ["admin_dashboard_summary", "admin_course_delete_preview", "admin_directory", "admin_delete_course"]) {
   assert.ok(migration.includes("function public." + name), "missing database function " + name);
@@ -41,9 +45,9 @@ function contrast(a, b) {
   const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
-assert.ok(contrast("#f2f5f8", "#0d1724") >= 7, "dark-mode primary text should have strong contrast");
-assert.ok(contrast("#b8c5d1", "#0d1724") >= 4.5, "dark-mode muted text should remain readable");
-assert.ok(contrast("#e5b77f", "#0d1724") >= 4.5, "dark-mode accent should remain readable");
+assert.ok(contrast("#f1f5f9", "#050b13") >= 7, "dark-mode primary text should have strong contrast");
+assert.ok(contrast("#a9b8c7", "#050b13") >= 4.5, "dark-mode muted text should remain readable");
+assert.ok(contrast("#d9a96f", "#050b13") >= 4.5, "dark-mode accent should remain readable");
 assert.ok(contrast("#122438", "#dce8f1") >= 4.5, "dark-mode primary buttons should remain readable");
 
 console.log("Midad checks passed: " + scripts.length + " scripts parsed, " + ids.length + " unique IDs, admin privacy/deletion checks, and dark-mode contrast.");
