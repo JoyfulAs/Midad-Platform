@@ -920,17 +920,72 @@ function examSection(c,x,list,tries){
  if(x.remaining==null&&!isRevealed(c.id,'exam'))return past+dates+startButton('exam','ابدأ الامتحان',list.length);
  return past+dates+(x.remaining!=null?'<p id="examTimer" class="limit" style="position:sticky;top:-26px;background:var(--bg);padding:8px 0"></p>':'')+testBody(list,'exam','صحّح الامتحان');
 }
-function manage(id){fillExamSettings(findCourse(id));if(editing!==id||!$('qBlocks').children.length)resetBlocks();editing=id;$('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent()}
+function manage(id){
+ if(editing!==id||!$('qBlocks').children.length)resetBlocks();
+ editing=id;activeLecture=null;activeAssessmentId=null;activeAssessment=null;
+ $('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent();
+}
+async function addLecture(){
+ const title=val('lectureNewTitle');if(!title)return alert('اكتب اسم المحاضرة.');
+ try{
+  const l=await rpc('create_lecture',{p_course_id:editing,p_title:title});
+  activeLecture=l.id;$('lectureNewTitle').value='';await renderContent();
+ }catch(e){alert('تعذر إضافة المحاضرة: '+e.message)}
+}
+async function createAssessment(kind){
+ if(!activeLecture)return alert('اختار محاضرة الأول.');
+ const existing=await get('assessments','&lecture_id=eq.'+activeLecture+'&kind=eq.exam');
+ const title=val('assessmentTitle')||(kind==='hw'?'واجب المحاضرة':'امتحان '+(existing.length+1));
+ const minutes=digits(val('assessmentMinutes')),opens=val('assessmentOpens'),closes=val('assessmentCloses');
+ try{
+  const item=await rpc('create_assessment',{
+   p_lecture_id:activeLecture,p_kind:kind,p_title:title,
+   p_exam_minutes:kind==='exam'&&minutes?+minutes:null,
+   p_exam_opens:kind==='exam'&&opens?new Date(opens).toISOString():null,
+   p_exam_closes:kind==='exam'&&closes?new Date(closes).toISOString():null
+  });
+  activeAssessmentId=item.id;activeAssessment=item;$('assessmentTitle').value='';
+  await renderContent();
+ }catch(e){alert(kind==='hw'&&/homework already exists/.test(e.message)?'المحاضرة فيها واجب بالفعل.':'تعذر إنشاء التقييم: '+e.message)}
+}
+async function selectAssessment(){
+ activeAssessmentId=Number($('assessmentPick').value)||null;
+ activeAssessment=activeAssessmentId?(await get('assessments','&id=eq.'+activeAssessmentId))[0]||null:null;
+ if(activeAssessment){$('qType').value=activeAssessment.kind;resetBlocks();}
+ await renderContent();
+}
 async function renderContent(){
- const q='&order=id&course_id=eq.'+editing;
- const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
+ const [lectures,posts,codes]=await Promise.all([
+  get('lectures','&course_id=eq.'+editing+'&order=position,id'),
+  get('posts','&order=id&course_id=eq.'+editing),
+  isAdmin()?get('codes','&course_id=eq.'+editing):[]
+ ]);
+ if(!lectures.length)return alert('الكورس محتاج محاضرة أولى. حدّث الصفحة أو تواصل مع الدعم.');
+ if(!lectures.some(l=>l.id===activeLecture))activeLecture=lectures[0].id;
+ const lecture=lectures.find(l=>l.id===activeLecture);
+ $('lectureAdminList').innerHTML=lectures.map(l=>'<button class="chip '+(l.id===activeLecture?'on':'')+'" onclick="activeLecture='+l.id+';activeAssessmentId=null;activeAssessment=null;renderContent()">'+esc(l.title)+'</button>').join('');
+ $('activeLectureHeading').textContent=lecture.title;
+ const [lessons,assessments]=await Promise.all([
+  get('lessons','&order=position,id&lecture_id=eq.'+activeLecture),
+  get('assessments','&order=position,id&lecture_id=eq.'+activeLecture)
+ ]);
  adminLessons=lessons;$('saveAllBtn').hidden=!lessons.some(l=>l.video_path);
- $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}${l.video_path?`<button onclick="saveVideo(${l.id})">⬇ حفظ</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
- $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'} · ${x.points??1} درجة: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
- $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()?`<button onclick="delItem('posts',${p.id})">حذف</button>`:''}</div>`).join('')||empty('لا توجد أسئلة.');
- await renderEssays();
- await renderReport();
- $('codeList').innerHTML=codes.map(c=>`<div class="course-line"><span class="code">${esc(c.code)}</span><span class="muted">${c.used_by?'مستخدم':'متاح'}</span></div>`).join('')||empty('لا توجد أكواد.');
+ $('lessonAdminList').innerHTML=lessons.map((l,i)=>'<div class="course-line"><span>'+(i+1)+'. '+esc(l.title)+'</span><span>'+
+  (l.video_path?'<button onclick="saveVideo('+l.id+')">⬇ حفظ</button> ':'')+
+  '<button onclick="editLesson('+l.id+')">تعديل</button> <button onclick="delItem(\\'lessons\\','+l.id+')">حذف</button></span></div>'
+ ).join('')||empty('لا توجد فيديوهات في هذه المحاضرة.');
+ $('assessmentPick').innerHTML=assessments.map(x=>'<option value="'+x.id+'">'+(x.kind==='hw'?'الواجب':'امتحان')+' — '+esc(x.title)+'</option>').join('');
+ if(!assessments.some(x=>x.id===activeAssessmentId))activeAssessmentId=assessments[0]?.id||null;
+ activeAssessment=assessments.find(x=>x.id===activeAssessmentId)||null;
+ $('assessmentPick').value=activeAssessmentId||'';
+ $('homeworkAddBtn').hidden=assessments.some(x=>x.kind==='hw');
+ $('qType').value=activeAssessment?.kind||'hw';
+ const qs=activeAssessment?await get('questions','&order=id&assessment_id=eq.'+activeAssessment.id):[];
+ $('qList').innerHTML=assessments.map(x=>'<div class="course-line"><span><b>'+(x.kind==='hw'?'الواجب':'امتحان')+':</b> '+esc(x.title)+'</span><span><button onclick="activeAssessmentId='+x.id+';renderContent()">فتح</button></span></div>').join('')||empty('أضف واجبًا أو امتحانًا للمحاضرة.');
+ $('qList').innerHTML+=qs.map(x=>'<div class="course-line"><span>'+(x.options.length?'اختيار':'مقالي')+' · '+(x.points??1)+' درجة: '+esc(x.q)+'</span><span><button onclick="editQuestion('+x.id+')">تعديل</button> <button onclick="delItem(\\'questions\\','+x.id+')">حذف</button></span></div>').join('');
+ $('postAdminList').innerHTML=posts.map(x=>'<div class="course-line"><span><b>'+esc(x.author)+':</b> '+esc(x.body)+'</span>'+(isAdmin()?'<button onclick="delItem(\\'posts\\','+x.id+')">حذف</button>':'')+'</div>').join('')||empty('لا توجد أسئلة.');
+ await renderEssays();await renderReport();
+ $('codeList').innerHTML=codes.map(x=>'<div class="course-line"><span class="code">'+esc(x.code)+'</span><span class="muted">'+(x.used_by?'مستخدم':'متاح')+'</span></div>').join('')||empty('لا توجد أكواد.');
 }
 async function renderReport(){
  const box=$('reportList');box.innerHTML=empty('لحظة...');
