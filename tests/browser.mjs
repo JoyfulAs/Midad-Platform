@@ -220,9 +220,11 @@ try {
   assert.match(await adminPage.locator("#lectureAdminList").innerText(), /Lecture Two/, "teachers/admins should add lectures");
   await adminPage.locator("#assessmentTitle").fill("Homework Two");
   await adminPage.locator("#homeworkAddBtn").click();
+  await adminPage.waitForFunction(() => document.getElementById("homeworkAddBtn").hidden);
   assert.equal(await adminPage.locator("#homeworkAddBtn").isHidden(), true, "a lecture must not allow a second homework");
   await adminPage.locator("#assessmentTitle").fill("Exam Two");
   await adminPage.locator('#contentModal button:has-text("امتحان جديد")').click();
+  await adminPage.waitForFunction(() => [...document.querySelectorAll("#assessmentPick option")].some((x) => x.textContent.includes("Exam Two")));
   assert.equal(assessments.filter((x) => x.lecture_id === 502 && x.kind === "exam").length, 1, "lectures should support multiple exam assessments");
   await adminPage.locator("#contentModal .close").click();
   await adminPage.locator("#teacherModal .menu-btn").click();
