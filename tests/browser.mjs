@@ -212,6 +212,7 @@ try {
   await adminPage.locator('#panelNav button[data-view="coursesView"]').click();
   await adminPage.locator("#adminCourses button").first().click();
   await adminPage.waitForSelector("#contentModal:not([hidden])");
+  await adminPage.waitForFunction(() => document.getElementById("lectureAdminList").innerText.includes("Lecture One"));
   assert.match(await adminPage.locator("#lectureAdminList").innerText(), /Lecture One/, "course manager should show its default lecture");
   await adminPage.locator("#lectureNewTitle").fill("Lecture Two");
   await adminPage.locator('#contentModal button:has-text("إضافة محاضرة")').click();
