@@ -130,6 +130,7 @@ try {
   const studentPage = await context.newPage();
   await studentPage.addInitScript(() => {
     localStorage.setItem("almagic_auth", JSON.stringify({ access: "mock-student", refresh: "mock-refresh", id: "student-uuid" }));
+    localStorage.setItem("almagic_last-course:student-uuid", JSON.stringify(31));
     window.__alerts = [];
     window.alert = (message) => window.__alerts.push(String(message));
   });
