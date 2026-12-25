@@ -398,20 +398,19 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
 <div id="contentModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('contentModal')">×</button>
  <h2 id="contentHeading"></h2>
- <label>عنوان المحاضرة (لو سبته فاضي مع فيديو، هيستخدم اسم الملف)</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
+ <div class="box"><h3>محاضرات الكورس</h3><div id="lectureAdminList" class="row"></div><div class="row"><input id="lectureNewTitle" class="field" placeholder="اسم المحاضرة الجديدة"><button class="secondary" onclick="addLecture()">+ إضافة محاضرة</button></div></div>
+ <h3 id="activeLectureHeading"></h3>
+ <label>عنوان الفيديو (لو سبته فاضي مع فيديو، هيستخدم اسم الملف)</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
  <label for="lessonFile">أو ارفع فيديو أو أكتر من جهازك (MP4 أو WebM)</label>
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
  <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm" multiple onchange="checkFiles()"><p id="videoNote" class="limit" hidden></p><progress id="uploadBar" max="100" value="0" hidden></progress>
  <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
- <div class="box"><h3>⏱ وقت ومواعيد الامتحان</h3>
-  <p class="muted">سيب أي خانة فاضية لو مش عايز تحددها. المواعيد بتوقيت جهازك.</p>
-  <label>مدة الامتحان بالدقايق<input id="xMinutes" class="field" inputmode="numeric" placeholder="مثال: 30"></label>
-  <label>يفتح يوم<input id="xOpens" class="field" type="datetime-local"></label>
-  <label>يقفل يوم<input id="xCloses" class="field" type="datetime-local"></label>
-  <button class="secondary" onclick="saveExamSettings()">حفظ المواعيد</button></div>
- <div class="box"><h3>إضافة واجب أو امتحان</h3>
-  <label>النوع</label><select id="qType" class="field"><option value="hw">واجب</option><option value="exam">امتحان</option></select>
-  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. سؤال الاختيار لازم له 4 اختيارات (درجته الافتراضية 1)، والمقالي اختياري (درجته الافتراضية 2 وإنت اللي بتصححه). غيّر درجة أي سؤال بزرار + و −.</p>
+ <div class="box"><h3>التقييمات في هذه المحاضرة</h3>
+  <div class="row"><input id="assessmentTitle" class="field" placeholder="اسم الواجب أو الامتحان"><button class="secondary" id="homeworkAddBtn" onclick="createAssessment('hw')">+ الواجب</button><button class="secondary" onclick="createAssessment('exam')">+ امتحان جديد</button></div>
+  <div class="admin-grid"><div><label>مدة الامتحان بالدقائق</label><input id="assessmentMinutes" class="field" inputmode="numeric" placeholder="اختياري"></div><div><label>يفتح يوم</label><input id="assessmentOpens" class="field" type="datetime-local"></div><div><label>يقفل يوم</label><input id="assessmentCloses" class="field" type="datetime-local"></div></div>
+  <label>اختار التقييم لإضافة الأسئلة</label><select id="assessmentPick" class="field" onchange="selectAssessment()"></select>
+  <select id="qType" class="field" hidden><option value="hw">واجب</option><option value="exam">امتحان</option></select>
+  <p class="muted">أضف أسئلة اختيار من متعدد أو مقالية. كل محاضرة لها واجب واحد ويمكن أن تحتوي على عدة امتحانات.</p>
   <div id="qBlocks"></div>
   <button class="secondary" onclick="addBlock()">+ سؤال كمان</button> <button class="primary" onclick="saveQuestions()">حفظ كل الأسئلة</button>
   <div id="qList"></div></div>
