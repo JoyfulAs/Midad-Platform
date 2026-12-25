@@ -141,11 +141,13 @@ try {
   });
 
   await page.goto(baseUrl);
-  await page.waitForSelector("#courseList .grade");
-  await page.locator("#search").fill("Math");
-  assert.equal(await page.locator("#courseList .grade").count(), 1, "course search should find a matching course");
-  await page.locator("#search").fill("no-such-course");
-  assert.equal(await page.locator("#courseList .grade").count(), 0, "course search should show no matches");
+  await page.waitForSelector("#yearPicker");
+  assert.equal(await page.locator("#courseList .grade").count(), 0, "course discovery should wait for year and teacher selection");
+  await page.locator("#yearPicker").selectOption("أولى ثانوي");
+  await page.waitForFunction(() => !document.getElementById("teacherPicker").disabled);
+  await page.locator("#teacherPicker").selectOption("9");
+  assert.equal(await page.locator("#courseList .grade").count(), 1, "choosing year and teacher should show that teacher's courses");
+  assert.match(await page.locator("#courseList").innerText(), /Math Basics/, "teacher/year selection should show matching course");
   await page.locator("#themeBtn").click();
   assert.equal(await page.locator("body").getAttribute("data-theme"), "dark", "dark mode should switch on");
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("almagic_theme"))), "dark", "dark mode should persist");
@@ -194,6 +196,7 @@ try {
     window.__alerts = [];
     window.alert = (message) => window.__alerts.push(String(message));
   });
+  await adminPage.route("https://api.github.com/repos/JoyfulAs/Midad-Platform/actions/workflows/deploy-pages.yml/runs?branch=main&per_page=1", route => route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({workflow_runs:[{status:"completed",conclusion:"success",head_sha:"abcdef0123456789",updated_at:"2026-12-25T12:00:00Z",html_url:"https://github.com/JoyfulAs/Midad-Platform/actions/runs/123"}]})}));
   await adminPage.goto(baseUrl);
   await adminPage.waitForFunction(() => {
     const button = document.getElementById("adminBtn");
@@ -201,6 +204,9 @@ try {
   });
   await adminPage.locator("#adminBtn").click();
   await adminPage.waitForSelector("#teacherModal:not([hidden])");
+  await adminPage.waitForFunction(() => document.getElementById("deployState")?.innerText.includes("ناجح"));
+  assert.equal(await adminPage.locator("#appVersion").innerText(), "1.0.1", "admin dashboard should display app version");
+  assert.match(await adminPage.locator("#deployState").innerText(), /Commit abcdef0/, "admin dashboard should show deployed commit");
   await adminPage.locator('#panelNav button[data-view="usersView"]').click();
   await adminPage.waitForSelector("#directoryList .directory-row");
   const directoryText = await adminPage.locator("#directoryList").innerText();
