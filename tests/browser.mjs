@@ -178,6 +178,12 @@ try {
   await studentPage.locator("#continueCard button").click();
   await studentPage.waitForSelector("#lessonArea:not([hidden]) .student-back");
   assert.match(await studentPage.locator("#lessonArea").innerText(), /Math Basics/, "opening a course should navigate to a full course page");
+  assert.match(await studentPage.locator("#lessonArea").innerText(), /Lecture One/, "course pages should group content under lectures");
+  assert.match(await studentPage.locator("#lessonArea").innerText(), /Homework One/, "lecture homework should be visible inside the course");
+  assert.match(await studentPage.locator("#lessonArea").innerText(), /Exam One/, "lecture exams should be visible inside the course");
+  await studentPage.locator('#lessonArea button:has-text("فتح الامتحان")').click();
+  await studentPage.waitForFunction(() => document.getElementById("lessonArea").innerText.includes("ابدأ الامتحان"));
+  await studentPage.locator("#lessonArea .student-back").click();
   assert.equal(await studentPage.locator("#myCoursesPane").isHidden(), true, "course page should replace the course list");
   await studentPage.locator("#lessonArea .student-back").click();
   assert.equal(await studentPage.locator("#myCoursesPane").isHidden(), false, "back should return to My courses");
@@ -223,7 +229,7 @@ try {
   await adminPage.locator("#gm77_0 .rt[data-v='1.5']").click();
   await adminPage.locator("#feedback_gm77_0").fill("Clear explanation.");
   await adminPage.locator("#essayAll button.confirm").click();
-  await adminPage.waitForFunction(() => window.__alerts.length === 0);
+  await adminPage.waitForFunction(() => document.getElementById("essayAll").innerText.includes("مفيش إجابات"));
   const gradeCall = rpcCalls.find((call) => call.name === "grade_written_answer");
   assert.equal(gradeCall?.body.p_mark, 1.5, "written grading should submit the selected half-point mark");
   assert.equal(gradeCall?.body.p_feedback, "Clear explanation.", "written grading should save teacher feedback");
