@@ -441,7 +441,7 @@ const price=c=>c.price===0?'مجاني':c.price+' جنيه';
 const store={get(k){try{return JSON.parse(localStorage.getItem('almagic_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('almagic_'+k,JSON.stringify(v))}catch{}}};
 
 let news=[],preview=false,editingCourse=null,myLessons=[],myAssessments=[],studentCounts={},lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
-let stageFilter='',teacherFilter=0,editing=null,opened=null,regMode=false,shown={hw:[],exam:[]};
+let stageFilter='',teacherFilter=0,editing=null,opened=null,activeLecture=null,activeAssessmentId=null,activeAssessment=null,regMode=false,shown={hw:[],exam:[]};
 
 function setSession(d){session=d?{access:d.access_token,refresh:d.refresh_token,id:d.user.id}:null;store.set('auth',session)}
 async function api(path,{method='GET',body,prefer}={},retry=true){
@@ -719,7 +719,7 @@ async function openCourse(id){
     const prior=results.filter(r=>r.assessment_id===a.id).sort((x,y)=>y.id-x.id),label=a.kind==='hw'?'الواجب':'الامتحان';
     return '<div class="course-line"><span><b>'+label+':</b> '+esc(a.title)+' · '+(prior.length?'آخر نتيجة '+fmt(prior[0].score)+'/'+fmt(prior[0].total):'لم يتم الحل بعد')+'</span><button class="secondary" onclick="openAssessment('+a.id+')">'+(a.kind==='hw'?'فتح الواجب':'فتح الامتحان')+'</button></div>';
    }).join(''))+(acts.length?'':empty('لا توجد تقييمات في هذه المحاضرة.'))+'</section>';
- }).join('')||empty('لا توجد محاضرات بعد.')+
+ }).join('')||empty('لا توجد محاضرات بعد.'))+
  '<h3>المناقشة</h3>'+posts.map(p=>'<div class="course-line"><span><b>'+esc(p.author)+':</b> '+esc(p.body)+'</span>'+(isAdmin()&&!preview?'<button onclick="deletePost('+p.id+')">حذف</button>':'')+'</div>').join('')+'<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>';
  writeDraft(draft);
 }
