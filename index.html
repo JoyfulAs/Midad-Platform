@@ -1148,7 +1148,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','toggleBypass','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes','startDeleteCourse','confirmDeleteCourse','loadDirectory']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','toggleBypass','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes','startDeleteCourse','confirmDeleteCourse','loadDirectory']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
@@ -1161,7 +1161,7 @@ new MutationObserver(()=>{
  else if(!open&&pushed)history.back();
 }).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
 addEventListener('popstate',closeTop);
-const enter={authPhone:'submitAuth',authPass:'submitAuth',name1:'submitAuth',name2:'submitAuth',name3:'submitAuth',name4:'submitAuth',fatherPhone:'submitAuth',joinName:'joinTeam',joinPhone:'joinTeam',codeInput:'redeem',postText:'addPost',replyText:'reply',rPhone:'resetPassword',rPass:'resetPassword',newPass:'changePassword',newPass2:'changePassword',adminPhone:'makeAdmin'};
+const enter={authPhone:'submitAuth',authPass:'submitAuth',name1:'submitAuth',name2:'submitAuth',name3:'submitAuth',name4:'submitAuth',fatherPhone:'submitAuth',joinName:'joinTeam',joinPhone:'joinTeam',codeInput:'redeem',postText:'addPost',replyText:'reply',rPhone:'resetPassword',rPass:'resetPassword',newPass:'changePassword',newPass2:'changePassword',adminPhone:'makeAdmin',directorySearch:'loadDirectory'};
 addEventListener('keydown',e=>{
  if(e.key==='Escape')closeTop();
  else if(e.key==='Enter'&&!e.repeat&&!e.isComposing&&enter[e.target.id]){e.preventDefault();window[enter[e.target.id]]()}
