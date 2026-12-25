@@ -754,7 +754,7 @@ async function submitTest(type,timeUp){
  const score=activeAssessmentId?await rpc('submit_assessment',{p_assessment_id:activeAssessmentId,answers}):await rpc('submit_test',{c:opened,k:type,answers});
  const submitted=activeAssessmentId;$('lessonArea').dataset.course='';
  await load();await openCourse(opened);if(submitted)await openAssessment(submitted);
- alert((timeUp?'الوقت خلص. ':'')+(preview?'(تجربة وهتتمسح بعد 10 دقايق) ':'')+'درجتك: '+score;
+ alert((timeUp?'الوقت خلص. ':'')+(preview?'(تجربة وهتتمسح بعد 10 دقايق) ':'')+'درجتك: '+score);
 }
 async function addPost(){if(blocked())return;const body=val('postText');if(!body)return;await add('posts',{course_id:opened,body});await openCourse(opened)}
 function route(){
