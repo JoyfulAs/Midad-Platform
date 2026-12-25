@@ -404,7 +404,7 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
  <label for="lessonFile">أو ارفع فيديو أو أكتر من جهازك (MP4 أو WebM)</label>
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
  <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm" multiple onchange="checkFiles()"><p id="videoNote" class="limit" hidden></p><progress id="uploadBar" max="100" value="0" hidden></progress>
- <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
+ <button class="primary" onclick="addLesson()">+ إضافة فيديو للمحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
  <div class="box"><h3>التقييمات في هذه المحاضرة</h3>
   <div class="row"><input id="assessmentTitle" class="field" placeholder="اسم الواجب أو الامتحان"><button class="secondary" id="homeworkAddBtn" onclick="createAssessment('hw')">+ الواجب</button><button class="secondary" onclick="createAssessment('exam')">+ امتحان جديد</button></div>
   <div class="admin-grid"><div><label>مدة الامتحان بالدقائق</label><input id="assessmentMinutes" class="field" inputmode="numeric" placeholder="اختياري"></div><div><label>يفتح يوم</label><input id="assessmentOpens" class="field" type="datetime-local"></div><div><label>يقفل يوم</label><input id="assessmentCloses" class="field" type="datetime-local"></div></div>
