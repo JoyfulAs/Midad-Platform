@@ -134,7 +134,7 @@ try {
     window.alert = (message) => window.__alerts.push(String(message));
   });
   await studentPage.goto(baseUrl);
-  await studentPage.waitForFunction(() => document.getElementById("accountBtn") && !document.getElementById("accountBtn").disabled);
+  await studentPage.waitForSelector("#courseList .grade");
   await studentPage.locator("#accountBtn").click();
   await studentPage.waitForSelector("#studentModal.student-workspace:not([hidden])");
   assert.equal(await studentPage.locator("#studentModal").evaluate((el) => el.classList.contains("modal")), false, "student area must not be a modal");
