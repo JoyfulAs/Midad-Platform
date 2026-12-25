@@ -997,7 +997,7 @@ async function renderContent(){
  adminLessons=lessons;$('saveAllBtn').hidden=!lessons.some(l=>l.video_path);
  $('lessonAdminList').innerHTML=lessons.map((l,i)=>'<div class="course-line"><span>'+(i+1)+'. '+esc(l.title)+'</span><span>'+
   (l.video_path?'<button onclick="saveVideo('+l.id+')">⬇ حفظ</button> ':'')+
-  '<button onclick="editLesson('+l.id+')">تعديل</button> <button onclick="delItem(\\'lessons\\','+l.id+')">حذف</button></span></div>'
+  '<button onclick="editLesson('+l.id+')">تعديل</button> <button onclick="delItem(&quot;lessons&quot;,'+l.id+')">حذف</button></span></div>'
  ).join('')||empty('لا توجد فيديوهات في هذه المحاضرة.');
  $('assessmentPick').innerHTML=assessments.map(x=>'<option value="'+x.id+'">'+(x.kind==='hw'?'الواجب':'امتحان')+' — '+esc(x.title)+'</option>').join('');
  if(!assessments.some(x=>x.id===activeAssessmentId))activeAssessmentId=assessments[0]?.id||null;
@@ -1007,8 +1007,8 @@ async function renderContent(){
  $('qType').value=activeAssessment?.kind||'hw';
  const qs=activeAssessment?await get('questions','&order=id&assessment_id=eq.'+activeAssessment.id):[];
  $('qList').innerHTML=assessments.map(x=>'<div class="course-line"><span><b>'+(x.kind==='hw'?'الواجب':'امتحان')+':</b> '+esc(x.title)+'</span><span><button onclick="activeAssessmentId='+x.id+';renderContent()">فتح</button></span></div>').join('')||empty('أضف واجبًا أو امتحانًا للمحاضرة.');
- $('qList').innerHTML+=qs.map(x=>'<div class="course-line"><span>'+(x.options.length?'اختيار':'مقالي')+' · '+(x.points??1)+' درجة: '+esc(x.q)+'</span><span><button onclick="editQuestion('+x.id+')">تعديل</button> <button onclick="delItem(\\'questions\\','+x.id+')">حذف</button></span></div>').join('');
- $('postAdminList').innerHTML=posts.map(x=>'<div class="course-line"><span><b>'+esc(x.author)+':</b> '+esc(x.body)+'</span>'+(isAdmin()?'<button onclick="delItem(\\'posts\\','+x.id+')">حذف</button>':'')+'</div>').join('')||empty('لا توجد أسئلة.');
+ $('qList').innerHTML+=qs.map(x=>'<div class="course-line"><span>'+(x.options.length?'اختيار':'مقالي')+' · '+(x.points??1)+' درجة: '+esc(x.q)+'</span><span><button onclick="editQuestion('+x.id+')">تعديل</button> <button onclick="delItem(&quot;questions&quot;,'+x.id+')">حذف</button></span></div>').join('');
+ $('postAdminList').innerHTML=posts.map(x=>'<div class="course-line"><span><b>'+esc(x.author)+':</b> '+esc(x.body)+'</span>'+(isAdmin()?'<button onclick="delItem(&quot;posts&quot;,'+x.id+')">حذف</button>':'')+'</div>').join('')||empty('لا توجد أسئلة.');
  await renderEssays();await renderReport();
  $('codeList').innerHTML=codes.map(x=>'<div class="course-line"><span class="code">'+esc(x.code)+'</span><span class="muted">'+(x.used_by?'مستخدم':'متاح')+'</span></div>').join('')||empty('لا توجد أكواد.');
 }
