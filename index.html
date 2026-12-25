@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#18324d">
-<title>مِداد | منصة التاريخ للمرحلة الثانوية</title>
-<meta name="description" content="مِداد مساحة تعليمية لطلاب المرحلة الثانوية تجمع الشرح والواجبات والامتحانات ومتابعة التقدم.">
-<meta property="og:title" content="مِداد | تعلّم التاريخ بوضوح">
+<title>مِداد | منصة تعليمية تجمع الطلاب والمعلمين</title>
+<meta name="description" content="مِداد منصة تعليمية لجميع المواد، تربط الطلاب بالمعلمين وتجمع الشرح والواجبات والامتحانات ومتابعة التقدم.">
+<meta property="og:title" content="مِداد | تعلّم، تواصل، وتقدّم">
 <meta property="og:description" content="شرح وممارسة ومتابعة للتقدم في مكان واحد.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,17 +217,17 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <main class="wrap" id="mainContent" tabindex="-1">
  <div class="hero">
   <div>
-   <span class="eyebrow">تاريخ المرحلة الثانوية</span>
-   <h1>افهم التاريخ،<br><span>وتقدّم بثقة.</span></h1>
-   <p class="lead">مِداد مساحة تعليمية لطلاب المرحلة الثانوية تجمع المحاضرات والواجبات والامتحانات ومتابعة التقدم في تجربة واحدة واضحة.</p>
+   <span class="eyebrow">منصة لكل المواد الدراسية</span>
+   <h1>تعلّم بوضوح،<br><span>وتقدّم بثقة.</span></h1>
+   <p class="lead">مِداد مساحة تعليمية تجمع الطلاب والمعلمين في مكان واحد، وتدعم التعلّم في جميع المواد بالمحاضرات والواجبات والامتحانات ومتابعة التقدم.</p>
    <div class="ctas"><a class="primary" href="#courses">استكشف الكورسات</a><button class="secondary" onclick="profile?openStudent():openAuth()">لديك كود؟ فعّله</button></div>
   </div>
-  <div class="hero-art" aria-hidden="true"><div class="hero-card"><img src="logo.svg" alt=""><strong>مِداد</strong><span>تعلّم · راجع · تقدّم</span><div class="hero-rules"><i></i><i></i><i></i></div><small>مساحتك لفهم التاريخ</small></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-card"><img src="logo.svg" alt=""><strong>مِداد</strong><span>تعلّم · راجع · تقدّم</span><div class="hero-rules"><i></i><i></i><i></i></div><small>مساحتك للتعلّم والتواصل</small></div></div>
  </div>
  <div id="loadError" class="box" role="alert" hidden><p>ما قدرناش نحمّل البيانات. اتأكد من النت وحاول تاني.</p><button class="secondary" onclick="load()">إعادة المحاولة</button></div>
  <div id="newsList"></div>
  <section id="courses">
-  <div class="section-head"><div><h2>كورسات التاريخ</h2><p>اختار صفك أو ابحث باسم الكورس أو المدرس.</p></div><input class="search" id="search" type="search" aria-label="ابحث باسم الكورس أو المعلّم" placeholder="ابحث باسم الكورس أو المعلّم" oninput="renderCourses()"></div>
+  <div class="section-head"><div><h2>المواد والكورسات</h2><p>اختار صفك أو ابحث باسم الكورس أو المدرس.</p></div><input class="search" id="search" type="search" aria-label="ابحث باسم الكورس أو المعلّم" placeholder="ابحث باسم الكورس أو المعلّم" oninput="renderCourses()"></div>
   <div class="chips" id="chips"></div>
   <div class="grades" id="courseList"><p class="muted">بنحمّل الكورسات...</p></div>
  </section>
@@ -246,7 +246,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
  </section>
  <section id="aboutPage">
   <h1>عن <span>مِداد</span></h1>
-  <p class="lead">مِداد منصة تعليمية تركّز على فهم التاريخ للمرحلة الثانوية، من خلال محاضرات منظّمة وتدريبات وامتحانات ومتابعة للتقدّم.</p>
+  <p class="lead">مِداد منصة تعليمية لجميع المواد والمراحل الدراسية، هدفها دعم الطلاب وتسهيل التواصل بينهم وبين المعلمين من خلال المحاضرات والواجبات والامتحانات ومتابعة التقدّم.</p>
   <div class="feature-row">
    <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-cap"/></svg></div><h3>للطالب</h3><p>محاضرات، متابعة لتقدمك، واجب وامتحانات، ومراجعة لإجاباتك.</p></article>
    <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-teacher"/></svg></div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
@@ -376,7 +376,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>مِداد</b> — مساحة لفهم التاريخ</span><span>© 2026 مِداد</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>مِداد</b> — تعلّم وتواصل لكل المواد</span><span>© 2026 مِداد</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — حل الواجب والامتحان تجربة بتتمسح بعد 10 دقايق</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
