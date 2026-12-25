@@ -28,6 +28,7 @@ const teacher = { id: 9, user_id: "teacher-uuid", name: "Teacher Demo", bio: "Te
 const course = { id: 31, teacher_id: 9, title: "Math Basics", description: "Practice course", stage: "أولى ثانوي", price: 0 };
 const adminProfile = { id: "admin-uuid", full_name: "Admin Demo", phone: "01111111111", father_phone: null, role: "admin", is_head: true, stage: null, gov: null };
 const teacherProfile = { id: "teacher-uuid", full_name: "Teacher Demo", phone: "01222222222", father_phone: null, role: "teacher", is_head: false, stage: null, gov: null };
+const studentProfile = { id: "student-uuid", full_name: "Student Demo", phone: "01133333333", father_phone: "01244444444", role: "student", is_head: false, stage: "أولى ثانوي", gov: "الغربية" };
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -57,6 +58,9 @@ try {
       body: JSON.stringify(body)
     });
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers });
+    if (path === "/rest/v1/rpc/course_counts") return reply({ lessons: 2, hw: 1, exam: 1 });
+    if (path === "/rest/v1/rpc/exam_state") return reply({ state: "ready", remaining: null, minutes: 30, opens: null, closes: null });
+    if (path === "/rest/v1/rpc/get_questions") return reply([]);
     if (path === "/rest/v1/rpc/admin_dashboard_summary") return reply({ accounts: 2, students: 1, teachers: 1, enrollments: 1, used_codes: 0, total_codes: 0 });
     if (path === "/rest/v1/rpc/admin_directory") return reply([{
       full_name: "Student Demo",
@@ -91,12 +95,17 @@ try {
     }
     if (path === "/rest/v1/teachers") return reply([teacher]);
     if (path === "/rest/v1/courses") return reply(courseDeleted ? [] : [course]);
-    if (path === "/rest/v1/outlets" || path === "/rest/v1/announcements" || path === "/rest/v1/enrollments" || path === "/rest/v1/progress" || path === "/rest/v1/results" || path === "/rest/v1/join_requests") return reply([]);
+    if (path === "/rest/v1/enrollments") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ course_id: 31 }] : []);
+    if (path === "/rest/v1/progress") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ lesson_id: 101 }] : []);
+    if (path === "/rest/v1/results") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ id: 7, course_id: 31, kind: "hw", score: 5, total: 5 }] : []);
+    if (path === "/rest/v1/lessons") return reply([{ id: 101, course_id: 31, title: "Lesson One", position: 1, url: "", video_path: null }, { id: 102, course_id: 31, title: "Lesson Two", position: 2, url: "", video_path: null }]);
+    if (path === "/rest/v1/posts" || path === "/rest/v1/outlets" || path === "/rest/v1/announcements" || path === "/rest/v1/join_requests") return reply([]);
     if (path === "/rest/v1/profiles") {
       const id = url.searchParams.get("id");
       const role = url.searchParams.get("role");
       if (id === "eq.admin-uuid") return reply([adminProfile]);
       if (id === "eq.teacher-uuid") return reply([teacherProfile]);
+      if (id === "eq.student-uuid") return reply([studentProfile]);
       if (role === "eq.admin") return reply([adminProfile]);
       if (role === "eq.student") return reply([{ id: "student-uuid" }]);
       return reply([adminProfile, teacherProfile]);
@@ -117,6 +126,33 @@ try {
   assert.ok(widthCheck, "mobile homepage should not overflow horizontally");
   await page.reload();
   assert.equal(await page.locator("body").getAttribute("data-theme"), "dark", "dark mode should survive reload");
+
+  const studentPage = await context.newPage();
+  await studentPage.addInitScript(() => {
+    localStorage.setItem("almagic_auth", JSON.stringify({ access: "mock-student", refresh: "mock-refresh", id: "student-uuid" }));
+    localStorage.setItem("almagic_last-course:student-uuid", JSON.stringify(31));
+    window.__alerts = [];
+    window.alert = (message) => window.__alerts.push(String(message));
+  });
+  await studentPage.goto(baseUrl);
+  await studentPage.waitForSelector("#courseList .grade");
+  await studentPage.locator("#accountBtn").click();
+  await studentPage.waitForSelector("#studentModal.student-workspace:not([hidden])");
+  assert.equal(await studentPage.locator("#studentModal").evaluate((el) => el.classList.contains("modal")), false, "student area must not be a modal");
+  assert.equal(await studentPage.locator("#myCourses .student-course-card").count(), 1, "My courses should list enrolled courses only");
+  assert.match(await studentPage.locator("#continueCard").innerText(), /Math Basics/, "Continue should target the last or first enrolled course");
+  await studentPage.locator("#tabProgress").click();
+  const progressText = await studentPage.locator("#progressSummary").innerText();
+  assert.match(progressText, /1\/2/, "lesson progress should show completed lessons over total lessons");
+  assert.match(progressText, /1\/1/, "submitted homework should count as completed");
+  assert.match(progressText, /0\/1/, "unattempted exams should remain incomplete");
+  await studentPage.locator("#tabCourses").click();
+  await studentPage.locator("#continueCard button").click();
+  await studentPage.waitForSelector("#lessonArea:not([hidden]) .student-back");
+  assert.match(await studentPage.locator("#lessonArea").innerText(), /Math Basics/, "opening a course should navigate to a full course page");
+  assert.equal(await studentPage.locator("#myCoursesPane").isHidden(), true, "course page should replace the course list");
+  await studentPage.locator("#lessonArea .student-back").click();
+  assert.equal(await studentPage.locator("#myCoursesPane").isHidden(), false, "back should return to My courses");
 
   const adminPage = await context.newPage();
   await adminPage.addInitScript(() => {
