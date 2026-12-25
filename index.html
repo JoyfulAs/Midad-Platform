@@ -733,7 +733,7 @@ async function renderAdmin(){
   await renderAdmins();
   $('backupBox').hidden=!isHead();
   const [req,summary]=await Promise.all([get('join_requests','&order=id.desc'),rpc('admin_dashboard_summary',{})]);
-  $('summary').textContent=\`الحسابات: \${summary.accounts} · الطلاب: \${summary.students} · المدرسون: \${summary.teachers} · الاشتراكات: \${summary.enrollments} · الأكواد المستخدمة: \${summary.used_codes} من \${summary.total_codes}\`;
+  $('summary').textContent=`الحسابات: ${summary.accounts} · الطلاب: ${summary.students} · المدرسون: ${summary.teachers} · الاشتراكات: ${summary.enrollments} · الأكواد المستخدمة: ${summary.used_codes} من ${summary.total_codes}`;
   $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><button onclick="approveTeacher(${j.id})"><svg class="ic"><use href="#i-ok"/></svg> قبول وإنشاء حساب</button><button onclick="rejectTeacher(${j.id})"><svg class="ic"><use href="#i-no"/></svg> رفض</button></div>`).join('')||empty('لا توجد طلبات.');
  }
 }
@@ -747,8 +747,8 @@ async function loadDirectory(reset=true){
   const rows=await rpc('admin_directory',{p_limit:50,p_offset:directoryPage*50,p_search:val('directorySearch')});
   directoryTotal=rows.length?Number(rows[0].total_count):0;
   const roleName={student:'طالب',teacher:'مدرس',admin:'أدمن'};
-  box.innerHTML=rows.map(u=>{const last=u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'لم يسجل الدخول بعد';return \`<article class="directory-row"><span><b>\${esc(u.full_name||'بدون اسم')}</b><small>\${roleName[u.role]||esc(u.role)} · \${esc(stageName(u.stage)||'—')} · \${esc(u.gov||'—')}</small><small>آخر دخول: \${esc(last)}</small></span><span class="directory-contact"><span>رقم الحساب: <bdi>\${esc(u.phone_masked)}</bdi></span><span>رقم ولي الأمر: <bdi>\${esc(u.father_phone_masked)}</bdi></span></span></article>\`}).join('')||empty('لا توجد حسابات مطابقة.');
-  $('directoryMeta').textContent=\`إجمالي الحسابات المطابقة: \${directoryTotal} · صفحة \${directoryTotal?directoryPage+1:0} من \${Math.max(1,Math.ceil(directoryTotal/50))}\`;
+  box.innerHTML=rows.map(u=>{const last=u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'لم يسجل الدخول بعد';return `<article class="directory-row"><span><b>${esc(u.full_name||'بدون اسم')}</b><small>${roleName[u.role]||esc(u.role)} · ${esc(stageName(u.stage)||'—')} · ${esc(u.gov||'—')}</small><small>آخر دخول: ${esc(last)}</small></span><span class="directory-contact"><span>رقم الحساب: <bdi>${esc(u.phone_masked)}</bdi></span><span>رقم ولي الأمر: <bdi>${esc(u.father_phone_masked)}</bdi></span></span></article>`}).join('')||empty('لا توجد حسابات مطابقة.');
+  $('directoryMeta').textContent=`إجمالي الحسابات المطابقة: ${directoryTotal} · صفحة ${directoryTotal?directoryPage+1:0} من ${Math.max(1,Math.ceil(directoryTotal/50))}`;
   $('directoryPrev').disabled=directoryPage===0;
   $('directoryNext').disabled=(directoryPage+1)*50>=directoryTotal;
  }catch(e){box.innerHTML=empty('تعذر تحميل الحسابات. حاول مرة أخرى.');$('directoryMeta').textContent=e.message}
@@ -794,7 +794,7 @@ function startDeleteCourse(id){
  if(!isAdmin())return alert('هذه العملية للأدمن فقط.');
  const course=findCourse(id);if(!course)return alert('الكورس غير موجود أو تم حذفه.');
  pendingDeleteCourse=id;deleteCoursePreview=null;
- $('deleteCourseQuestion').textContent=\`هل أنت متأكد أنك تريد حذف «\${course.title}»؟\`;
+ $('deleteCourseQuestion').textContent=`هل أنت متأكد أنك تريد حذف «${course.title}»؟`;
  $('deleteStep1').hidden=false;$('deleteStep2').hidden=true;$('deleteStep3').hidden=true;
  $('deleteTeacherInput').value='';$('deleteFinalBtn').disabled=true;
  $('deleteCourseModal').hidden=false;
@@ -807,7 +807,7 @@ async function deleteCourseStep2(){
   $('deleteTeacherName').textContent=deleteCoursePreview.teacher_name;
   $('deleteStudentCount').textContent=deleteCoursePreview.student_count;
   const students=deleteCoursePreview.students||[];
-  $('deleteStudentList').innerHTML=students.map(s=>\`<li>\${esc(s.name||'بدون اسم')}</li>\`).join('')||'<li>لا يوجد طلاب مسجلون في هذا الكورس.</li>';
+  $('deleteStudentList').innerHTML=students.map(s=>`<li>${esc(s.name||'بدون اسم')}</li>`).join('')||'<li>لا يوجد طلاب مسجلون في هذا الكورس.</li>';
   $('deleteStep1').hidden=true;$('deleteStep2').hidden=false;
  }catch(e){alert('تعذر تحميل تفاصيل الكورس: '+e.message)}
 }
@@ -833,7 +833,7 @@ async function confirmDeleteCourse(){
   const failed=cleanup.filter(Boolean).length;
   closeModal('deleteCourseModal');pendingDeleteCourse=null;deleteCoursePreview=null;
   await load();await renderAdmin();
-  alert(failed?\`تم حذف الكورس وبياناته من قاعدة البيانات، لكن تعذر حذف \${failed} ملف فيديو من التخزين. يحتاج مراجعة إدارية.\`:'تم حذف الكورس ومحتواه وبياناته المرتبطة بنجاح.');
+  alert(failed?`تم حذف الكورس وبياناته من قاعدة البيانات، لكن تعذر حذف ${failed} ملف فيديو من التخزين. يحتاج مراجعة إدارية.`:'تم حذف الكورس ومحتواه وبياناته المرتبطة بنجاح.');
  }catch(e){$('deleteFinalBtn').disabled=false;alert('لم يتم الحذف: '+e.message)}
 }
 async function addOutlet(){if(!val('oName')||!val('oAddr'))return alert('اكتب الاسم والعنوان');const o={gov:$('oGov').value,name:val('oName')},a=val('oAddr');
