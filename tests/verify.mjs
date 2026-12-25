@@ -34,6 +34,13 @@ assert.match(html, /rpc\('create_lecture'/, "teachers must be able to add lectur
 assert.match(html, /rpc\('create_assessment'/, "teachers must be able to add lecture assessments");
 assert.match(html, /rpc\('submit_assessment'/, "students must submit a specific lecture assessment");
 assert.match(html, /rpc\('grade_written_answer'/, "written grading must save marks and feedback");
+assert.match(html, /const APP_VERSION='1\.0\.1'/, "admin build version must be set");
+assert.match(html, /id="deploymentInfo"/, "admin dashboard must show deployment status");
+assert.match(html, /actions\/workflows\/deploy-pages\.yml\/runs\?branch=main&per_page=1/, "deployment status must read latest Pages workflow run");
+assert.match(html, /run\.head_sha\.slice\(0,7\)/, "deployment status must identify the deployed commit");
+assert.doesNotMatch(html, /id="search"/, "course discovery should not use a search box");
+assert.match(html, /id="yearPicker"/, "students must select school year first");
+assert.match(html, /id="teacherPicker"/, "students must then select a teacher");
 
 for (const name of ["admin_dashboard_summary", "admin_course_delete_preview", "admin_directory", "admin_delete_course"]) {
   assert.ok(migration.includes("function public." + name), "missing database function " + name);

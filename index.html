@@ -270,9 +270,12 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
  <div id="loadError" class="box" role="alert" hidden><p>ما قدرناش نحمّل البيانات. اتأكد من النت وحاول تاني.</p><button class="secondary" onclick="load()">إعادة المحاولة</button></div>
  <div id="newsList"></div>
  <section id="courses">
-  <div class="section-head"><div><h2>المواد والكورسات</h2><p>اختار صفك أو ابحث باسم الكورس أو المدرس.</p></div><input class="search" id="search" type="search" aria-label="ابحث باسم الكورس أو المعلّم" placeholder="ابحث باسم الكورس أو المعلّم" oninput="renderCourses()"></div>
-  <div class="chips" id="chips"></div>
-  <div class="grades" id="courseList"><p class="muted">بنحمّل الكورسات...</p></div>
+  <div class="section-head"><div><h2>المواد والكورسات</h2><p>اختار السنة الدراسية، وبعدها المدرس عشان تشوف كورساته.</p></div></div>
+  <div class="row" style="margin-bottom:18px">
+   <label style="flex:1;min-width:220px">السنة الدراسية<select class="field" id="yearPicker" onchange="setStage(this.value)"><option value="">اختار السنة</option></select></label>
+   <label style="flex:1;min-width:220px">المدرس<select class="field" id="teacherPicker" onchange="setTeacher(this.value)" disabled><option value="">اختار السنة أولًا</option></select></label>
+  </div>
+  <div class="grades" id="courseList"><p class="muted">اختار السنة والمدرس لعرض الكورسات.</p></div>
  </section>
  <section id="teachers"><div class="section-head"><div><h2>المعلّمون</h2><p>اضغط على المدرس عشان تشوف كورساته.</p></div></div><div class="grades" id="teacherList"></div></section>
  <section id="how"><div class="section-head"><div><h2>كيف تبدأ؟</h2></div></div><div class="steps">
@@ -355,7 +358,7 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
   <button class="adminOnly" data-view="usersView" onclick="showView('usersView');loadDirectory(true)"><svg class="ic"><use href="#i-users"/></svg> الحسابات المسجلة</button>
   <button class="adminOnly" data-view="passView" onclick="showView('passView')"><svg class="ic"><use href="#i-key"/></svg> تغيير كلمة سر حساب</button>
  </nav>
- <div class="view" id="panelHome" hidden><div class="box" id="summary"></div><div class="box" id="backupBox" hidden><h3 style="margin-top:0"><svg class="ic"><use href="#i-save"/></svg> النسخة الاحتياطية</h3><p class="muted">فيها أرقام الطلاب وأولياء الأمور، فاحفظها في مكان خاص. نزّلها مرة كل أسبوع.</p><button class="secondary" onclick="downloadBackup()">تنزيل نسخة دلوقتي</button></div></div>
+ <div class="view" id="panelHome" hidden><div class="box" id="summary"></div><div class="box" id="deploymentInfo" hidden><h3 style="margin-top:0">إصدار المنصة والنشر</h3><p class="muted">الإصدار الحالي: <b id="appVersion" class="code">—</b></p><p id="deployState" class="muted">جارٍ التحقق من آخر عملية نشر…</p><a id="deployRunLink" class="secondary" href="https://github.com/JoyfulAs/Midad-Platform/actions/workflows/deploy-pages.yml" target="_blank" rel="noopener">فتح سجل النشر</a><button class="secondary" onclick="renderDeploymentInfo()">تحديث الحالة</button></div><div class="box" id="backupBox" hidden><h3 style="margin-top:0"><svg class="ic"><use href="#i-save"/></svg> النسخة الاحتياطية</h3><p class="muted">فيها أرقام الطلاب وأولياء الأمور، فاحفظها في مكان خاص. نزّلها مرة كل أسبوع.</p><button class="secondary" onclick="downloadBackup()">تنزيل نسخة دلوقتي</button></div></div>
  <div class="view" id="newTeacherView" hidden><h3>إضافة مدرس</h3><div class="row"><input id="tName" class="field" placeholder="اسم المدرس"><input id="tBio" class="field" placeholder="نبذة قصيرة"><input id="tPhone" class="field" placeholder="موبايل حسابه (اختياري)"><button class="secondary" onclick="addTeacher()">إضافة</button></div></div>
  <div class="view" id="newCourseView" hidden><h3>إضافة كورس</h3><div class="admin-grid">
   <div><label>اسم الكورس</label><input id="newTitle" class="field" placeholder="مثال: الشهر الأول"></div>
@@ -500,6 +503,7 @@ $('themeBtn').onclick=()=>{const d=document.body.dataset.theme==='dark';document
 if(store.get('theme')==='dark'){document.body.dataset.theme='dark';$('themeBtn').innerHTML='<svg class="ic"><use href="#i-sun"/></svg>'}
 const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
 $('authStage').innerHTML=$('newStage').innerHTML=$('eStage').innerHTML=stageOpts;
+$('yearPicker').innerHTML='<option value="">اختار السنة</option>'+stageOpts;
 $('authGov').innerHTML=$('oGov').innerHTML=opts(GOVS);
 $('govFilter').innerHTML='<option value="">كل المحافظات</option>'+opts(GOVS);
 
@@ -528,16 +532,39 @@ async function showLocked(c){
 }
 
 const blocked=()=>{if(preview)alert('أنت في وضع المعاينة، مفيش حاجة بتتسجل.');return preview};
-function setStage(i){stageFilter=i<0?'':STAGES[i];renderCourses()}
-function setTeacher(id){teacherFilter=id;renderCourses();$('courses').scrollIntoView({behavior:'smooth'})}
+function setStage(value){
+ stageFilter=STAGES.includes(value)?value:'';
+ teacherFilter=0;
+ renderCourses();
+}
+function setTeacher(value){
+ teacherFilter=Number(value)||0;
+ renderCourses();
+ $('courses').scrollIntoView({behavior:'smooth'});
+}
 function renderCourses(){
- $('chips').innerHTML=['الكل',...STAGES].map((s,i)=>`<button class="chip ${(i?s:'')===stageFilter?'on':''}" onclick="setStage(${i-1})">${i?stageName(s):s}</button>`).join('')+(teacherFilter?`<button class="chip on" onclick="teacherFilter=0;renderCourses()">${esc(tname(teacherFilter))} ×</button>`:'');
- const q=val('search');
- const list=courses.filter(c=>(!stageFilter||c.stage===stageFilter)&&(!teacherFilter||c.teacher_id===teacherFilter)&&norm(c.title+' '+tname(c.teacher_id)+' '+c.stage).includes(norm(q)));
- $('courseList').innerHTML=list.map(c=>`<article class="grade">${isAdmin()&&!preview?`<button class="edit-course" onclick="editCourse(${c.id})"><svg class="ic"><use href="#i-edit"/></svg> تعديل الكورس</button>`:''}<span class="num">${stageName(c.stage)} · ${esc(tname(c.teacher_id))}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="tag">${price(c)}</span><button class="primary" onclick="enroll(${c.id})">${canOpen(c.id)?'ادخل الكورس':'اشترك الآن'}</button></article>`).join('')||empty('مفيش كورسات مطابقة.');
+ const year=$('yearPicker'),teacher=$('teacherPicker');
+ if(year)year.value=stageFilter;
+ if(teacher){
+  const available=teachers.filter(t=>courses.some(c=>c.teacher_id===t.id&&(!stageFilter||c.stage===stageFilter)));
+  teacher.innerHTML='<option value="">اختار المدرس</option>'+available.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  teacher.disabled=!stageFilter||!available.length;
+  if(teacherFilter&&available.some(t=>t.id===teacherFilter))teacher.value=String(teacherFilter);
+  else teacherFilter=0;
+ }
+ if(!stageFilter||!teacherFilter){
+  $('courseList').innerHTML=empty(!stageFilter?'اختار السنة الدراسية أولًا.':'اختار المدرس لعرض كورساته.');
+  return;
+ }
+ const list=courses.filter(c=>c.stage===stageFilter&&c.teacher_id===teacherFilter);
+ $('courseList').innerHTML=list.map(c=>`<article class="grade">${isAdmin()&&!preview?`<button class="edit-course" onclick="editCourse(${c.id})"><svg class="ic"><use href="#i-edit"/></svg> تعديل الكورس</button>`:''}<span class="num">${stageName(c.stage)} · ${esc(tname(c.teacher_id))}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="tag">${price(c)}</span><button class="primary" onclick="enroll(${c.id})">${canOpen(c.id)?'ادخل الكورس':'اشترك الآن'}</button></article>`).join('')||empty('المدرس ده مضاف له كورسات تانية، لكن مفيش كورس متاح للسنة المختارة.');
 }
 function renderTeachers(){
- $('teacherList').innerHTML=teachers.map(t=>`<article class="grade"><div class="avatar">${esc(t.name[0])}</div><h3>${esc(t.name)}</h3><p>${esc(t.bio)}</p><button class="secondary" onclick="setTeacher(${t.id})">كورسات المدرس</button></article>`).join('')||empty('المدرسين هيتضافوا قريب.');
+ $('teacherList').innerHTML=teachers.map(t=>{
+  const offered=courses.filter(c=>c.teacher_id===t.id);
+  const grouped=STAGES.map(stage=>{const list=offered.filter(c=>c.stage===stage);return list.length?`<div class="course-line"><b>${stageName(stage)}</b><span>${list.map(c=>esc(c.title)).join('، ')}</span></div>`:''}).join('');
+  return `<article class="grade"><div class="avatar">${esc(t.name[0])}</div><h3>${esc(t.name)}</h3><p>${esc(t.bio)}</p><div style="width:100%">${grouped||empty('لم يضف المدرس كورسات بعد.')}</div><button class="secondary" onclick="setTeacher(${t.id})">اختار المدرس</button></article>`;
+ }).join('')||empty('المدرسين هيتضافوا قريب.');
  $('newTeacher').innerHTML=teachers.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
 }
 function renderOutlets(){
@@ -787,7 +814,22 @@ function openTeacher(){
  document.querySelectorAll('.adminOnly').forEach(x=>x.hidden=!isAdmin());
  $('teacherModal').hidden=false;return renderAdmin();
 }
+const APP_VERSION='1.0.1';
+async function renderDeploymentInfo(){
+ const box=$('deploymentInfo');if(!box||!isAdmin())return;box.hidden=false;$('appVersion').textContent=APP_VERSION;$('deployState').textContent='جارٍ التحقق من آخر عملية نشر…';
+ try{
+  const response=await fetch('https://api.github.com/repos/JoyfulAs/Midad-Platform/actions/workflows/deploy-pages.yml/runs?branch=main&per_page=1',{headers:{Accept:'application/vnd.github+json'}});
+  if(!response.ok)throw new Error('GitHub status '+response.status);
+  const data=await response.json(),run=data.workflow_runs?.[0];
+  if(!run){$('deployState').textContent='لم يتم العثور على عملية نشر بعد.';return}
+  const labels={success:'ناجح — اكتمل النشر',failure:'فشل — لم يكتمل النشر',cancelled:'تم إلغاء النشر',in_progress:'النشر جارٍ الآن',queued:'النشر في قائمة الانتظار',requested:'تم طلب النشر'};
+  const status=run.status==='completed'?(labels[run.conclusion]||run.conclusion):(labels[run.status]||run.status);
+  $('deployState').textContent=`آخر نشر: ${status} · Commit ${run.head_sha.slice(0,7)} · ${new Date(run.updated_at||run.created_at).toLocaleString()}`;
+  $('deployRunLink').href=run.html_url;
+ }catch(e){$('deployState').textContent='تعذر جلب حالة النشر من GitHub. افتح سجل النشر للتحقق يدويًا.';console.warn('Deployment status unavailable',e)}
+}
 async function renderAdmin(){
+ renderDeploymentInfo();
  renderNewsAdmin();
  $('adminCourses').innerHTML=courses.filter(manages).map(c=>`<div class="course-line"><span><b>${esc(c.title)}</b> · ${stageName(c.stage)} · ${esc(tname(c.teacher_id))} · ${price(c)}</span><span><button onclick="manage(${c.id})">المحتوى</button> ${isAdmin()?`<button onclick="editCourse(${c.id})">تعديل</button>`:''} ${isAdmin()?`<button class="danger-btn" onclick="startDeleteCourse(${c.id})">حذف</button>`:''}</span></div>`).join('')||empty('لا توجد كورسات.');
  const line=(table,x)=>`<div class="course-line"><span>${esc(x.name)}</span><span><button onclick="editMain('${table}',${x.id})">تعديل</button> <button onclick="delMain('${table}',${x.id})">حذف</button></span></div>`;
