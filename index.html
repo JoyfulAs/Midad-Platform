@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#121212">
-<title>AL MAGIC v0.298 | الماجيك - تاريخ الثانوية</title>
-<meta name="description" content="الماجيك: كورسات تاريخ المرحلة الثانوية، محاضرات وواجبات وامتحانات.">
-<meta property="og:title" content="AL MAGIC | الماجيك - تاريخ الثانوية">
-<meta property="og:description" content="محاضرات وواجبات وامتحانات تاريخ المرحلة الثانوية.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fe2c55'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#18324d">
+<title>مِداد | منصة التاريخ للمرحلة الثانوية</title>
+<meta name="description" content="مِداد مساحة تعليمية لطلاب المرحلة الثانوية تجمع الشرح والواجبات والامتحانات ومتابعة التقدم.">
+<meta property="og:title" content="مِداد | تعلّم التاريخ بوضوح">
+<meta property="og:description" content="شرح وممارسة ومتابعة للتقدم في مكان واحد.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 .modal{position:fixed;inset:0;z-index:20;background:#0009;display:grid;place-items:center;padding:16px;overflow:auto}.modal[hidden]{display:none}.modal-card{position:relative;width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.modal-card.wide{width:min(720px,100%)}.modal-card h2{margin:0 0 6px}.muted{color:var(--muted)}.close{position:absolute;left:16px;top:12px;border:0;background:var(--surface2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:22px;cursor:pointer}.field{display:block;width:100%;padding:12px 13px;margin:7px 0 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);outline:none}.modal-card label{font-weight:700;font-size:14px}.full{width:100%;margin:6px 0 12px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.course-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.course-line button{border:0;background:var(--surface2);color:var(--text);border-radius:9px;padding:8px 11px;cursor:pointer}.tag{display:inline-block;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--cyan) 20%,var(--surface));margin-inline-start:6px}
 :root{--bg:#fff;--surface:#f8f8f8;--surface2:#f1f1f2;--text:#161823;--muted:#70717a;--line:#e8e8eb;--pink:#fe2c55;--cyan:#25f4ee;--shadow:0 12px 35px #16182312}
@@ -112,60 +112,154 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
 .panel-nav button .ic,.chip .ic{margin-inline-end:6px}
 .panel-nav button{display:flex;align-items:center}
 .news .ic{color:var(--pink)}
+
+/* مِداد — visual system */
+:root{--bg:#fbf9f4;--surface:#fffefa;--surface2:#f1ece3;--text:#1c3048;--muted:#586a7d;--line:#e3ddcf;--pink:#1c3b58;--cyan:#b77c45;--shadow:0 18px 46px rgba(26,48,70,.085);--brand:#1c3b58;--brand-deep:#132b43;--accent:#b77c45;--focus:#a85f24}
+[data-theme="dark"]{--bg:#111d2b;--surface:#17283a;--surface2:#20354a;--text:#f8f3e9;--muted:#c2cbd4;--line:#34485b;--pink:#d6e2ec;--cyan:#dfa96f;--shadow:0 18px 46px rgba(0,0,0,.28);--brand:#d6e2ec;--brand-deep:#e6edf3;--accent:#dfa96f;--focus:#f1bd83}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.8;font-size:16px;letter-spacing:0}
+button,input,select,textarea{font-family:inherit}
+a{transition:color .16s ease}
+header{background:color-mix(in srgb,var(--bg) 94%,transparent);border-color:var(--line)}
+.nav{min-height:76px;height:auto;padding-block:10px}
+.brand{gap:11px;font-size:24px;letter-spacing:0;color:var(--text)}
+.brand-icon{display:block;width:42px;height:42px;object-fit:contain;border-radius:12px;box-shadow:0 4px 12px #17283a20}
+.brand .name{font-weight:800;letter-spacing:0}
+.links{gap:20px;color:var(--muted);font-size:13px}.links a:hover{color:var(--accent)}
+.actions{position:relative;gap:8px}
+.iconbtn,.login{min-height:44px;border-radius:12px;padding:9px 13px;font-weight:700}
+.iconbtn{background:var(--surface);border-color:var(--line)}
+.login,.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 7px 18px rgba(22,49,74,.12)}
+[data-theme="dark"] .login,[data-theme="dark"] .primary{color:#102238}
+.login:hover,.primary:hover{background:var(--brand-deep);border-color:var(--brand-deep);filter:brightness(1.04)}
+.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.primary,.secondary{min-height:46px;padding:12px 20px;border-radius:13px;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.hero{padding:66px 0 52px;gap:42px}
+.eyebrow{background:#b77c4517;color:var(--accent);border:1px solid #b77c4530;padding:8px 14px;font-size:12px}
+h1{font-size:clamp(34px,4.7vw,56px);line-height:1.45;letter-spacing:-.8px;color:var(--text)}h1 span{color:var(--accent)}
+.lead{font-size:17px;line-height:2;color:var(--muted);max-width:620px}
+.hero-art{min-height:340px;border-radius:28px;background:radial-gradient(circle at 75% 18%,#b77c4520,transparent 40%),linear-gradient(145deg,#e9e1d2,#f7f2e8);border:1px solid #e3d8c7;display:grid;place-items:center;position:relative}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #b77c4545;border-radius:50%;width:280px;height:280px}
+.hero-art:after{width:330px;height:330px;border-color:#1c3b5819}
+.hero-card{position:relative;z-index:1;width:min(290px,78%);min-height:290px;padding:28px 22px;border:1px solid #e7dccb;border-radius:22px;background:#fffdf8;box-shadow:0 20px 45px #17283a18;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1c3048}
+.hero-card img{width:92px;height:92px;object-fit:contain;margin-bottom:10px}.hero-card strong{font-size:28px;font-weight:800}
+.hero-card>span{font-size:12px;color:#677789;margin-top:2px}.hero-card>small{font-size:11px;color:#677789;margin-top:14px}
+.hero-rules{width:68%;display:grid;gap:6px;margin-top:17px}.hero-rules i{height:3px;border-radius:9px;background:#e8e1d6}
+.hero-rules i:nth-child(2){width:78%;margin-inline:auto}.hero-rules i:nth-child(3){width:56%;margin-inline:auto}
+section{padding:38px 0 58px}.section-head{margin-bottom:22px}
+.section-head h2{font-size:24px;font-weight:800;letter-spacing:0}.section-head p{font-size:13px;color:var(--muted)}
+.search,.field{background:var(--surface);border:1px solid var(--line);color:var(--text);min-height:46px;border-radius:12px;padding:11px 14px}
+.search:focus,.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b77c4520;outline:none}
+.grades{gap:16px}.grade{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 2px 10px rgba(26,48,70,.025);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.grade:hover{border-color:#b77c4570;box-shadow:var(--shadow);transform:translateY(-2px)}
+.grade .num,.grade a{color:var(--accent)}.grade h3{font-weight:800;font-size:19px}.grade p{font-size:13px;line-height:1.9;color:var(--muted)}.grade:after{background:var(--accent);opacity:.07}
+.chip{min-height:42px;padding:8px 16px;border-radius:999px;background:var(--surface);border-color:var(--line);font-size:13px}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+[data-theme="dark"] .chip.on{color:#102238}
+.feature{background:var(--surface);border-color:var(--line);border-radius:18px;padding:22px}
+.feature h3{font-size:17px;font-weight:800}.feature p{font-size:13px;line-height:2;color:var(--muted)}
+.stepno{background:var(--brand);color:#fff}[data-theme="dark"] .stepno{color:#102238}
+details{background:var(--surface);border-color:var(--line);border-radius:14px;padding:16px 18px}
+summary{font-size:14px}details p{font-size:13px;line-height:1.9;color:var(--muted)}
+.news{border:1px solid #b77c4540;background:#b77c4510;border-radius:14px;padding:14px 17px;line-height:1.9}
+.modal{background:rgba(13,27,41,.68);backdrop-filter:blur(5px)}
+.modal-card{background:var(--surface);border-color:var(--line);border-radius:20px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.modal-card h2{font-size:20px;font-weight:800}
+.close{width:44px;height:44px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-size:23px}
+.field{margin:7px 0 14px}.box{background:var(--surface);border-color:var(--line)}
+.panel-nav{background:var(--surface);border-left:1px solid var(--line)}
+.panel-nav button{min-height:46px;background:var(--surface2);border:1px solid var(--line);border-radius:11px}
+.panel-nav button[aria-current]{background:var(--brand);border-color:var(--brand);color:#fff}
+[data-theme="dark"] .panel-nav button[aria-current]{color:#102238}
+.course-line{border-color:var(--line)}.course-line button{min-height:40px;background:var(--surface2);border:1px solid var(--line)}
+.stepper{border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text)}
+.stepper button{background:var(--surface);color:var(--text);border:0}
+.stepper button:first-child,.stepper button:last-child{border-color:var(--line)}.stepper output{color:var(--text)}
+.ruler{border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--text)}
+.ruler .rb{border:1px solid var(--line);color:var(--text);background:var(--surface);min-height:42px}
+.ruler .rt i::before{background:var(--muted);opacity:.35}.ruler .rt i::after{background:var(--text)}
+.ruler .rt.sel span{background:var(--brand);color:#fff}
+.preview-bar{background:var(--brand-deep);border:1px solid #ffffff24;box-shadow:var(--shadow)}
+footer{border-color:var(--line);padding:28px 0;color:var(--muted)}footer b{color:var(--text);font-size:16px}
+.a11y-panel{position:absolute;z-index:50;top:calc(100% + 10px);left:0;width:min(270px,88vw);padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);display:grid;gap:8px}
+.a11y-panel[hidden]{display:none}.a11y-panel p{margin:0 0 3px;font-size:13px;font-weight:800;color:var(--text)}
+.a11y-panel button{width:100%;min-height:44px;border-radius:10px;padding:9px 12px;background:var(--surface2);color:var(--text);border:1px solid var(--line);text-align:start;font-size:12px}
+.a11y-panel button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--surface))}
+.skip-link{position:fixed;z-index:100;top:10px;right:10px;transform:translateY(-160%);padding:12px 16px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px!important}
+button,a,select,input,textarea{touch-action:manipulation}button,.iconbtn,.chip,.panel-nav button{min-height:42px}button:disabled{opacity:.55;cursor:not-allowed}
+body.large-text{font-size:18px}
+body.large-text p,body.large-text label,body.large-text input,body.large-text select,body.large-text textarea,body.large-text button,body.large-text summary,body.large-text .muted,body.large-text .grade p,body.large-text .feature p{font-size:1.08em}
+body.high-contrast{--bg:#fff;--surface:#fff;--surface2:#f2f2f2;--text:#000;--muted:#202020;--line:#555;--pink:#000;--brand:#000;--brand-deep:#000;--accent:#6b3900;--focus:#000;--shadow:none}
+body.high-contrast [data-theme="dark"]{--bg:#fff;--surface:#fff;--surface2:#f2f2f2;--text:#000;--muted:#202020;--line:#555;--brand:#000;--accent:#6b3900}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:900px){.hero{padding-top:42px;gap:26px}.hero-art{min-height:300px}.links{font-size:12px;gap:14px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-art{min-height:280px}.hero-card{min-height:250px}.hero-card img{width:78px;height:78px}.brand{font-size:21px}.brand .name{display:inline}.actions{gap:5px}.links{gap:16px}.links a{font-size:12px}.section-head h2{font-size:21px}.a11y-panel{left:auto;right:0}}
+
 </style>
 </head>
-<body data-theme="light"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-teacher" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3M19 4l2 2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-8v18L3 13Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 8 5 5 5-8 5 8 5-5-2 12H4Z"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4Z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1.5h14a1 1 0 0 0 1-1.5l-6-11V3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.1 6.3L21 12l-6.9 2.7L12 21l-2.1-6.3L3 12l6.9-2.7Z"/></symbol></svg>
+<body data-theme="light">
+<a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-teacher" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3M19 4l2 2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-8v18L3 13Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 8 5 5 5-8 5 8 5-5-2 12H4Z"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4Z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 1 1.5h14a1 1 0 0 0 1-1.5l-6-11V3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.1 6.3L21 12l-6.9 2.7L12 21l-2.1-6.3L3 12l6.9-2.7Z"/></symbol></svg>
 <header><div class="wrap nav">
- <a class="brand" href="#"><span class="mark">M</span><span class="name">AL MAGIC</span></a>
+ <a class="brand" href="#" aria-label="مِداد — الصفحة الرئيسية"><img class="brand-icon" src="logo.svg" alt=""><span class="name">مِداد</span></a>
  <nav class="links"><a href="#about">عن المنصة</a><a href="#courses">الكورسات</a><a href="#teachers">المدرسين</a><a href="#how">إزاي تبدأ</a><a href="#outlets">منافذ البيع</a><a href="#faq">أسئلة شائعة</a></nav>
- <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="تغيير المظهر"><svg class="ic"><use href="#i-moon"/></svg></button><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
+ <div class="actions"><button class="iconbtn" id="themeBtn" type="button" aria-label="تغيير المظهر" title="تغيير المظهر"><svg class="ic"><use href="#i-moon"/></svg></button>
+  <button class="iconbtn" id="a11yToggle" type="button" aria-label="خيارات إمكانية الوصول" aria-controls="a11yPanel" aria-expanded="false" onclick="toggleA11yPanel()"><svg class="ic"><use href="#i-eye"/></svg></button>
+  <div class="a11y-panel" id="a11yPanel" role="group" aria-label="خيارات العرض" hidden>
+   <p>خيارات العرض</p>
+   <button type="button" id="a11yFont" aria-pressed="false" onclick="toggleA11yPreference('large-text','a11yFont')">تكبير النص</button>
+   <button type="button" id="a11yContrast" aria-pressed="false" onclick="toggleA11yPreference('high-contrast','a11yContrast')">تباين أعلى</button>
+   <button type="button" id="a11yMotion" aria-pressed="false" onclick="toggleA11yPreference('reduce-motion','a11yMotion')">تقليل الحركة</button>
+  </div><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="mainContent" tabindex="-1">
  <div class="hero">
   <div>
    <span class="eyebrow">تاريخ المرحلة الثانوية</span>
-   <h1>مستقبلك يبدأ<br>من <span>الماجيك</span></h1>
-   <p class="lead">ذاكر في أي وقت ومن أي مكان: محاضرات مرتبة، واجب بعد الشرح، امتحانات تعيدها لحد ما تقفلها، ومكان تسأل فيه.</p>
-   <div class="ctas"><a class="primary" href="#courses">شوف الكورسات ←</a><button class="secondary" onclick="profile?openStudent():openAuth()">معاك كود؟ فعّله</button></div>
+   <h1>افهم التاريخ،<br><span>وتقدّم بثقة.</span></h1>
+   <p class="lead">مِداد مساحة تعليمية لطلاب المرحلة الثانوية تجمع المحاضرات والواجبات والامتحانات ومتابعة التقدم في تجربة واحدة واضحة.</p>
+   <div class="ctas"><a class="primary" href="#courses">استكشف الكورسات</a><button class="secondary" onclick="profile?openStudent():openAuth()">لديك كود؟ فعّله</button></div>
   </div>
-  <div class="hero-art"><span class="spark s1"><svg class="ic"><use href="#i-spark"/></svg></span><span class="spark s2"><svg class="ic"><use href="#i-spark"/></svg></span><div class="orbit"><div><strong>MAGIC</strong><small>LEARN • PRACTICE • GROW</small></div></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-card"><img src="logo.svg" alt=""><strong>مِداد</strong><span>تعلّم · راجع · تقدّم</span><div class="hero-rules"><i></i><i></i><i></i></div><small>مساحتك لفهم التاريخ</small></div></div>
  </div>
  <div id="loadError" class="box" role="alert" hidden><p>ما قدرناش نحمّل البيانات. اتأكد من النت وحاول تاني.</p><button class="secondary" onclick="load()">إعادة المحاولة</button></div>
  <div id="newsList"></div>
  <section id="courses">
-  <div class="section-head"><div><h2>كورسات التاريخ</h2><p>اختار صفك أو ابحث باسم الكورس أو المدرس.</p></div><input class="search" id="search" placeholder="ابحث..." oninput="renderCourses()"></div>
+  <div class="section-head"><div><h2>كورسات التاريخ</h2><p>اختار صفك أو ابحث باسم الكورس أو المدرس.</p></div><input class="search" id="search" type="search" aria-label="ابحث باسم الكورس أو المعلّم" placeholder="ابحث باسم الكورس أو المعلّم" oninput="renderCourses()"></div>
   <div class="chips" id="chips"></div>
   <div class="grades" id="courseList"><p class="muted">بنحمّل الكورسات...</p></div>
  </section>
- <section id="teachers"><div class="section-head"><div><h2>المدرسين</h2><p>اضغط على المدرس عشان تشوف كورساته.</p></div></div><div class="grades" id="teacherList"></div></section>
- <section id="how"><div class="section-head"><div><h2>إزاي تبدأ؟</h2></div></div><div class="steps">
+ <section id="teachers"><div class="section-head"><div><h2>المعلّمون</h2><p>اضغط على المدرس عشان تشوف كورساته.</p></div></div><div class="grades" id="teacherList"></div></section>
+ <section id="how"><div class="section-head"><div><h2>كيف تبدأ؟</h2></div></div><div class="steps">
   <article class="feature"><div class="stepno">1</div><h3>اعمل حساب</h3><p>باسمك ورقم موبايلك وصفك.</p></article>
   <article class="feature"><div class="stepno">2</div><h3>اشترك</h3><p>التحق بالمجاني أو فعّل كود المدفوع.</p></article>
   <article class="feature"><div class="stepno">3</div><h3>ذاكر وحل</h3><p>محاضرات، واجب، وامتحانات.</p></article>
   <article class="feature"><div class="stepno">4</div><h3>تابع واسأل</h3><p>شوف تقدمك واكتب أسئلتك.</p></article>
  </div></section>
- <section id="outlets"><div class="section-head"><div><h2>منافذ بيع الأكواد</h2><p>اعرف أقرب مكان ليك.</p></div><select class="search" id="govFilter" onchange="renderOutlets()"></select></div><div class="grades" id="outletList"></div></section>
+ <section id="outlets"><div class="section-head"><div><h2>منافذ بيع الأكواد</h2><p>اعرف أقرب مكان ليك.</p></div><select class="search" id="govFilter" aria-label="تصفية منافذ البيع حسب المحافظة" onchange="renderOutlets()"></select></div><div class="grades" id="outletList"></div></section>
  <section id="faq"><div class="section-head"><div><h2>أسئلة شائعة</h2></div></div>
   <details><summary>أشترك في كورس مدفوع إزاي؟</summary><p>هات كود الكورس، ادخل على «حسابي»، واكتبه في خانة تفعيل الكود.</p></details>
   <details><summary>الواجب بيتحل كام مرة؟</summary><p>مرة واحدة بس، فراجع إجاباتك قبل التسليم.</p></details>
   <details><summary>الامتحان ينفع أعيده؟</summary><p>أيوه، أي عدد من المرات، وبنحفظ أعلى درجة.</p></details>
  </section>
  <section id="aboutPage">
-  <h1>عن <span>الماجيك</span></h1>
-  <p class="lead">الماجيك منصة لمذاكرة تاريخ المرحلة الثانوية أونلاين: محاضرات مرتبة، واجب وامتحانات بتتصحح لوحدها، ومناقشة تسأل فيها.</p>
+  <h1>عن <span>مِداد</span></h1>
+  <p class="lead">مِداد منصة تعليمية تركّز على فهم التاريخ للمرحلة الثانوية، من خلال محاضرات منظّمة وتدريبات وامتحانات ومتابعة للتقدّم.</p>
   <div class="feature-row">
    <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-cap"/></svg></div><h3>للطالب</h3><p>محاضرات، متابعة لتقدمك، واجب وامتحانات، ومراجعة لإجاباتك.</p></article>
    <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-teacher"/></svg></div><h3>للمدرس</h3><p>ترفع محاضراتك، تعمل واجب وامتحانات، وتتابع نتائج طلابك.</p></article>
    <article class="feature"><div class="emoji"><svg class="ic"><use href="#i-key"/></svg></div><h3>الاشتراك</h3><p>كورسات مجانية، وكورسات مدفوعة بتتفعل بكود من منافذ البيع.</p></article>
   </div>
-  <div class="box" id="join"><h2 style="margin-top:0">مدرس وعايز تنضم للماجيك؟</h2><p class="muted">قدّم طلبك من شاشة الدخول. لو اتقبل، هننشئ لك الحساب ونبعتلك بياناته. لو اترفض، مش هيتعمل حساب.</p>
+  <div class="box" id="join"><h2 style="margin-top:0">معلّم وتريد الانضمام إلى مِداد؟</h2><p class="muted">قدّم طلبك من شاشة الدخول. لو اتقبل، هننشئ لك الحساب ونبعتلك بياناته. لو اترفض، مش هيتعمل حساب.</p>
    <button class="primary" onclick="openTeacherRequest()">قدّم كمدرس</button></div>
  </section>
 </main>
 
 <div id="authModal" class="modal" hidden><div class="modal-card">
  <button class="close" onclick="closeModal('authModal')">×</button>
- <h2>أهلاً بك في الماجيك</h2>
+ <h2>أهلاً بك في مِداد</h2>
  <div class="chips"><button class="chip on" id="tabLogin" onclick="authTab(false)">دخول</button><button class="chip" id="tabReg" onclick="authTab(true)">حساب جديد</button><button class="chip" id="tabTeacher" onclick="authTab('teacher')"><svg class="ic"><use href="#i-teacher"/></svg> طلب مدرس</button></div>
  <div id="regFields" hidden><div class="admin-grid"><div><label>الاسم الأول</label><input id="name1" class="field"></div><div><label>الاسم الثاني</label><input id="name2" class="field"></div><div><label>الاسم الثالث</label><input id="name3" class="field"></div><div><label>الاسم الرابع</label><input id="name4" class="field"></div></div><label>رقم موبايل ولي الأمر (الأب)</label><input id="fatherPhone" class="field" inputmode="tel" placeholder="01xxxxxxxxx"><label>الصف</label><select id="authStage" class="field"></select><label>المحافظة</label><select id="authGov" class="field"></select></div>
  <div id="loginPart">
@@ -282,7 +376,7 @@ progress{width:100%;height:12px;accent-color:var(--pink)}
  <div class="box"><h3>مناقشة الطلاب</h3><div id="postAdminList"></div><div class="row"><input id="replyText" class="field" maxlength="1000" placeholder="اكتب ردك"><button class="secondary" onclick="reply()">رد</button></div></div>
  <div class="box adminOnly"><h3>أكواد الاشتراك</h3><div class="row"><select id="codeCount" class="field"><option>5</option><option>20</option><option>50</option><option>100</option></select><button class="secondary" onclick="makeCodes()">توليد أكواد</button></div> <button class="secondary" onclick="copyCodes()">نسخ الأكواد المتاحة</button> <button class="secondary" onclick="printCodes()">طباعة كروت الأكواد</button><div id="codeList"></div></div>
 </div></div>
-<footer><div class="wrap footer-inner"><span><b>AL MAGIC</b> — منصتك في تاريخ الثانوية</span><span>© 2026 AL MAGIC · v0.298</span></div></footer>
+<footer><div class="wrap footer-inner"><span><b>مِداد</b> — مساحة لفهم التاريخ</span><span>© 2026 مِداد</span></div></footer>
 <div id="previewBar" class="preview-bar" hidden><span>بتشوف الموقع كطالب — حل الواجب والامتحان تجربة بتتمسح بعد 10 دقايق</span><button class="secondary" onclick="setPreview(false)">رجوع للأدمن</button></div>
 <div id="printArea"></div>
 <script>
@@ -915,7 +1009,7 @@ async function downloadBackup(){
  const data=await rpc('export_backup',{});
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
- a.download=`almagic-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ a.download=`midad-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 async function approveTeacher(id){
  if(!confirm('تقبل الطلب وننشئ حساب مدرس؟'))return;
@@ -934,7 +1028,7 @@ async function printCodes(){
  const list=await get('codes','&course_id=eq.'+editing+'&used_by=is.null');
  if(!list.length)return alert('مفيش أكواد متاحة.');
  const c=findCourse(editing);
- $('printArea').innerHTML=list.map(x=>`<div class="card">AL MAGIC — ${esc(c.title)}<b class="code">${esc(x.code)}</b><small>${esc(stageName(c.stage))} · ${price(c)} · يستخدم مرة واحدة</small></div>`).join('');
+ $('printArea').innerHTML=list.map(x=>`<div class="card">مِداد — ${esc(c.title)}<b class="code">${esc(x.code)}</b><small>${esc(stageName(c.stage))} · ${price(c)} · يستخدم مرة واحدة</small></div>`).join('');
  document.body.classList.add('printing');print();
 }
 addEventListener('afterprint',()=>document.body.classList.remove('printing'));
@@ -961,5 +1055,69 @@ addEventListener('keydown',e=>{
 });
 load();
 </script>
+
+<script>
+(function(){
+ const byId=id=>document.getElementById(id);
+ const prefs=[["large-text","a11yFont"],["high-contrast","a11yContrast"],["reduce-motion","a11yMotion"]];
+ prefs.forEach(([key,id])=>{
+  const enabled=localStorage.getItem("midad-a11y-"+key)==="1";
+  document.body.classList.toggle(key,enabled);byId(id)?.setAttribute("aria-pressed",String(enabled));
+ });
+ window.toggleA11yPanel=function(force){
+  const panel=byId("a11yPanel"),button=byId("a11yToggle");if(!panel||!button)return;
+  const open=typeof force==="boolean"?force:panel.hidden;
+  panel.hidden=!open;button.setAttribute("aria-expanded",String(open));if(open)panel.querySelector("button")?.focus();
+ };
+ window.toggleA11yPreference=function(key,id){
+  const enabled=!document.body.classList.contains(key);
+  document.body.classList.toggle(key,enabled);localStorage.setItem("midad-a11y-"+key,enabled?"1":"0");
+  byId(id)?.setAttribute("aria-pressed",String(enabled));
+ };
+ document.addEventListener("click",event=>{
+  const panel=byId("a11yPanel"),toggle=byId("a11yToggle");
+  if(panel&&!panel.hidden&&!panel.contains(event.target)&&!toggle?.contains(event.target))window.toggleA11yPanel(false);
+ });
+ document.querySelectorAll("label").forEach(label=>{
+  if(label.htmlFor)return;
+  const nested=label.querySelector("input,select,textarea"),next=label.nextElementSibling;
+  const field=nested||(next?.matches("input,select,textarea")?next:next?.querySelector("input,select,textarea"));
+  if(field?.id)label.htmlFor=field.id;
+ });
+ ["courseList","teacherList","newsList","authMsg","studentWelcome"].forEach(id=>byId(id)?.setAttribute("aria-live","polite"));
+ ["authPhone","joinPhone","fatherPhone"].forEach(id=>byId(id)?.setAttribute("autocomplete","tel-national"));
+ byId("authPass")?.setAttribute("autocomplete","current-password");
+ ["newPass","newPass2"].forEach(id=>byId(id)?.setAttribute("autocomplete","new-password"));
+ const modals=[...document.querySelectorAll(".modal")];
+ modals.forEach(modal=>{
+  modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
+  const heading=modal.querySelector("h2");
+  if(heading){if(!heading.id)heading.id=modal.id+"-title";modal.setAttribute("aria-labelledby",heading.id);}
+  const close=modal.querySelector(".close");
+  if(close&&!close.hasAttribute("aria-label"))close.setAttribute("aria-label","إغلاق "+(heading?.textContent.trim()||"النافذة"));
+ });
+ let returnFocus=null;
+ const observer=new MutationObserver(records=>records.forEach(record=>{
+  const modal=record.target;if(!modal.matches?.(".modal"))return;
+  if(!modal.hidden&&!modal.dataset.a11yActive){
+   modal.dataset.a11yActive="1";returnFocus=document.activeElement;
+   modal.querySelector(".close,button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])")?.focus({preventScroll:true});
+  }else if(modal.hidden&&modal.dataset.a11yActive){
+   delete modal.dataset.a11yActive;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+  }
+ }));
+ observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+ document.addEventListener("keydown",event=>{
+  if(event.key!=="Tab")return;
+  const modal=[...document.querySelectorAll(".modal:not([hidden])")].at(-1);if(!modal)return;
+  const items=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.closest("[hidden]")&&el.getClientRects().length);
+  if(!items.length){event.preventDefault();return}
+  const first=items[0],last=items[items.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+ });
+})();
+</script>
+
 </body>
 </html>
