@@ -48,7 +48,7 @@ try {
     const method = request.method();
     const headers = {
       "access-control-allow-origin": "*",
-      "access-control-allow-headers": "*",
+      "access-control-allow-headers": "apikey,authorization,content-type,prefer,x-client-info",
       "access-control-allow-methods": "GET,POST,PATCH,PUT,DELETE,OPTIONS"
     };
     const reply = (body, status = 200) => route.fulfill({
