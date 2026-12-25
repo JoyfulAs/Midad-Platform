@@ -141,13 +141,14 @@ try {
   });
 
   await page.goto(baseUrl);
-  await page.waitForSelector("#yearPicker");
-  assert.equal(await page.locator("#courseList .grade").count(), 0, "course discovery should wait for year and teacher selection");
-  await page.locator("#yearPicker").selectOption("أولى ثانوي");
-  await page.waitForFunction(() => !document.getElementById("teacherPicker").disabled);
-  await page.locator("#teacherPicker").selectOption("9");
-  assert.equal(await page.locator("#courseList .grade").count(), 1, "choosing year and teacher should show that teacher's courses");
-  assert.match(await page.locator("#courseList").innerText(), /Math Basics/, "teacher/year selection should show matching course");
+  await page.waitForSelector("#chips");
+  assert.equal(await page.locator("#courseList .grade").count(), 1, "all available courses should display by default");
+  assert.match(await page.locator("#courseList").innerText(), /Math Basics/, "course category should show available course cards");
+  assert.equal(await page.locator("#chips .chip.on").innerText(), "أولى ثانوي", "student's registered year should be selected by default");
+  page.on("dialog", dialog => dialog.accept());
+  await page.locator("#chips button").filter({hasText:"تانية ثانوي"}).click();
+  assert.equal(await page.locator("#chips .chip.on").innerText(), "تانية ثانوي", "changing category should confirm and then switch the selected year");
+  assert.equal(await page.locator("#courseList .grade").count(), 0, "selected year should show only courses in that year");
   await page.locator("#themeBtn").click();
   assert.equal(await page.locator("body").getAttribute("data-theme"), "dark", "dark mode should switch on");
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("almagic_theme"))), "dark", "dark mode should persist");
