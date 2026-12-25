@@ -943,7 +943,7 @@ function examSection(c,x,list,tries){
  if(!list.length)return past+empty('مفيش امتحان لسه.');
  // امتحان بوقت وشغال بالفعل يظهر على طول عشان العداد ماشي
  if(x.remaining==null&&!isRevealed(c.id,'exam'))return past+dates+startButton('exam','ابدأ الامتحان',list.length);
- return past+dates+(x.remaining!=null?'<p id="examTimer" class="limit" style="position:sticky;top:-26px;background:var(--bg);padding:8px 0"></p>':'')+testBody(list,'exam','صحّح الامتحان');
+ return past+dates+(x.remaining!=null?'<p id="legacyExamTimer" class="limit" style="position:sticky;top:-26px;background:var(--bg);padding:8px 0"></p>':'')+testBody(list,'exam','صحّح الامتحان');
 }
 function manage(id){
  if(editing!==id||!$('qBlocks').children.length)resetBlocks();
