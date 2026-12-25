@@ -1138,22 +1138,33 @@ async function addNews(){
 }
 async function deleteNews(id){if(!confirm('حذف الإعلان؟'))return;await del('announcements','id=eq.'+id);await reloadNews()}
 async function deletePost(id){if(!isAdmin()||!confirm('حذف التعليق؟'))return;await del('posts','id=eq.'+id);await openCourse(opened)}
-async function renderEssays(){
+async function essayCard(x,d,i,prefix){
+ const id=prefix+x.result_id+'_'+i;
+ return '<div class="box"><b>'+esc(x.full_name)+'</b> · '+(x.kind==='hw'?'واجب':'امتحان')+
+ '<p class="pre">'+esc(d.q)+'</p><p class="pre muted">'+esc(d.chosen)+'</p><p class="muted">الدرجة الكاملة: '+(d.max??5)+'</p>'+
+ ruler(id,d.max??5,0,x.result_id,i)+
+ '<label>ملاحظة للطالب (اختياري)<textarea class="field" id="feedback_'+id+'" maxlength="2000" rows="2" placeholder="اكتب ملاحظة تساعده يفهم الدرجة"></textarea></label>'+
+ '<button class="primary confirm" onclick="gradeEssay('+x.result_id+','+i+',\''+prefix+'\')">حفظ الدرجة والتعليق</button></div>';
+}
+function renderEssays(){
  const rows=await rpc('pending_essays',{c:editing});
- $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('mark'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="primary confirm" onclick="gradeEssay(${x.result_id},${i})">تأكيد الدرجة: 0 من ${fmt(d.max??5)}</button></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
+ $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?essayCard(x,d,i,'mark'):'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function renderEssaysAll(){
- const own=courses.filter(manages);
- const lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
- const html=own.map((c,n)=>{
-  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('gm'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="primary confirm" onclick="gradeEssay(${x.result_id},${i},'gm')">تأكيد الدرجة: 0 من ${fmt(d.max??5)}</button></div>`:''));
-  return items.length?`<h4>${esc(c.title)} <span class="tag">${items.length}</span></h4>`+items.join(''):'';
- }).join('');
+ const own=courses.filter(manages),lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
+ const html=own.map((c,n)=>{const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?essayCard(x,d,i,'gm'):''));return items.length?'<h4>'+esc(c.title)+' <span class="tag">'+items.length+'</span></h4>'+items.join(''):''}).join('');
  $('essayAll').innerHTML=html||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function gradeEssay(r,i,pre='mark'){
- await rpc('grade_essay',{r,i,mark:+$(`${pre}${r}_${i}`).dataset.v});
- await renderEssaysAll();if(!$('contentModal').hidden){await renderEssays();await renderReport()}
+ const el=$(pre+r+'_'+i);if(!el)return alert('الدرجة غير متاحة. حدّث قائمة التصحيح.');
+ const feedback=$('feedback_'+pre+r+'_'+i)?.value||'';
+ const button=el.parentElement?.nextElementSibling?.classList.contains('confirm')?el.parentElement.nextElementSibling:null;
+ if(button)button.disabled=true;
+ try{
+  const result=await rpc('grade_written_answer',{p_result_id:r,p_detail_index:i,p_mark:Number(el.dataset.v),p_feedback:feedback});
+  if(!result?.result_id)throw new Error('لم يرجع الخادم نتيجة التصحيح.');
+  await renderEssaysAll();if(!$('contentModal').hidden){await renderEssays();await renderReport();}
+ }catch(e){if(button)button.disabled=false;alert('لم يتم حفظ الدرجة: '+e.message)}
 }
 async function downloadBackup(){
  const data=await rpc('export_backup',{});
