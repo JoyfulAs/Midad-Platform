@@ -21,7 +21,7 @@ language plpgsql
 stable
 security definer
 set search_path = ''
-as $
+as $body$
 begin
   if not public.is_admin() then
     raise exception 'admin only';
@@ -35,7 +35,7 @@ begin
     'total_codes', (select count(*) from public.codes)
   );
 end;
-$;
+$body$;
 
 revoke all on function public.admin_dashboard_summary() from public, anon, authenticated;
 grant execute on function public.admin_dashboard_summary() to authenticated;
