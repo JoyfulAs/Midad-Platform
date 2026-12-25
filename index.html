@@ -440,7 +440,7 @@ const empty=t=>`<p class="muted">${t}</p>`;
 const price=c=>c.price===0?'مجاني':c.price+' جنيه';
 const store={get(k){try{return JSON.parse(localStorage.getItem('almagic_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('almagic_'+k,JSON.stringify(v))}catch{}}};
 
-let news=[],preview=false,editingCourse=null,myLessons=[],studentCounts={},lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
+let news=[],preview=false,editingCourse=null,myLessons=[],myAssessments=[],studentCounts={},lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
 let stageFilter='',teacherFilter=0,editing=null,opened=null,regMode=false,shown={hw:[],exam:[]};
 
 function setSession(d){session=d?{access:d.access_token,refresh:d.refresh_token,id:d.user.id}:null;store.set('auth',session)}
@@ -477,14 +477,14 @@ async function load(){
 }
 async function loadData(){
  [teachers,courses,outlets]=await Promise.all([get('teachers','&order=id'),get('courses','&order=id'),get('outlets','&order=id')]);
- profile=null;mine=[];done=[];results=[];myLessons=[];studentCounts={};
+ profile=null;mine=[];done=[];results=[];myLessons=[];myAssessments=[];studentCounts={};
  if(session){
   profile=(await get('profiles','&id=eq.'+session.id))[0]||null;
   if(profile){
    const own='&user_id=eq.'+session.id;
    const [e,p,r]=await Promise.all([get('enrollments',own),get('progress',own),get('results',own)]);
    mine=e.map(x=>x.course_id);done=p.map(x=>x.lesson_id);results=r;
-   if(mine.length)myLessons=await get('lessons',`&course_id=in.(${mine.join(',')})`);
+   if(mine.length){myLessons=await get('lessons',`&course_id=in.(${mine.join(',')})`);myAssessments=await get('assessments',`&course_id=in.(${mine.join(',')})&order=lecture_id,position,id`);}
     if(mine.length&&profile.role==='student'){
      const counts=await Promise.all(mine.map(async id=>{try{return [id,await rpc('course_counts',{c:id})]}catch{return [id,null]}}));
      studentCounts=Object.fromEntries(counts);
@@ -639,27 +639,28 @@ async function saveFather(){
 function lastStudiedCourse(){const saved=Number(store.get('last-course:'+session?.id));return mine.includes(saved)?saved:null}
 function renderMine(){
  const enrolled=courses.filter(c=>mine.includes(c.id)),last=lastStudiedCourse(),course=findCourse(last);
- $('continueCard').innerHTML=course?`<div class="continue-card"><div><p>كمّل من حيث توقفت</p><h3>${esc(course.title)}</h3><p>${percent(myLessons.filter(l=>l.course_id===course.id))}% من المحاضرات مكتمل</p></div><button class="primary" onclick="openCourse(${course.id})">متابعة التعلم</button></div>`:'';
+ $('continueCard').innerHTML=course?'<div class="continue-card"><div><p>كمّل من حيث توقفت</p><h3>'+esc(course.title)+'</h3><p>'+percent(myLessons.filter(l=>l.course_id===course.id))+'% من الفيديوهات مكتمل</p></div><button class="primary" onclick="openCourse('+course.id+')">متابعة التعلم</button></div>':'';
  $('myCourses').innerHTML=enrolled.map(c=>{
-  const lessons=myLessons.filter(l=>l.course_id===c.id),count=studentCounts[c.id]||{};
-  const hwDone=results.some(r=>r.course_id===c.id&&r.kind==='hw'),examDone=results.some(r=>r.course_id===c.id&&r.kind==='exam');
-  return `<article class="student-course-card"><div><h3>${esc(c.title)}</h3><p>${esc(tname(c.teacher_id))} · ${stageName(c.stage)}</p><p>المحاضرات ${lessons.filter(l=>done.includes(l.id)).length}/${lessons.length} · الواجب ${count.hw>0?(hwDone?'تم':'لم يُسلّم'):'لا يوجد'} · الامتحان ${count.exam>0?(examDone?'تم':'لم يُحل'):'لا يوجد'}</p></div><button class="secondary" onclick="openCourse(${c.id})">فتح الكورس</button><progress max="100" value="${percent(lessons)}" aria-label="إنجاز المحاضرات"></progress></article>`;
+  const lessons=myLessons.filter(l=>l.course_id===c.id),hwList=myAssessments.filter(a=>a.course_id===c.id&&a.kind==='hw'),examList=myAssessments.filter(a=>a.course_id===c.id&&a.kind==='exam');
+  const hwDone=hwList.filter(a=>results.some(r=>r.assessment_id===a.id)).length,examDone=examList.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+  return '<article class="student-course-card"><div><h3>'+esc(c.title)+'</h3><p>'+esc(tname(c.teacher_id))+' · '+stageName(c.stage)+'</p><p>الفيديوهات '+lessons.filter(l=>done.includes(l.id)).length+'/'+lessons.length+' · الواجبات '+hwDone+'/'+hwList.length+' · الامتحانات '+examDone+'/'+examList.length+'</p></div><button class="secondary" onclick="openCourse('+c.id+')">فتح الكورس</button><progress max="100" value="'+percent(lessons)+'" aria-label="إنجاز الفيديوهات"></progress></article>';
  }).join('')||empty('لسه ما اشتركتش في أي كورس.');
 }
 function renderProgress(){
  const enrolled=courses.filter(c=>mine.includes(c.id)),lessonTotal=myLessons.length,lessonDone=myLessons.filter(l=>done.includes(l.id)).length;
- const hwTotal=mine.filter(id=>(studentCounts[id]?.hw||0)>0).length,hwDone=mine.filter(id=>results.some(r=>r.course_id===id&&r.kind==='hw')).length;
- const examTotal=mine.filter(id=>(studentCounts[id]?.exam||0)>0).length,examDone=mine.filter(id=>results.some(r=>r.course_id===id&&r.kind==='exam')).length;
- const card=(label,finished,total)=>`<article class="progress-card"><strong>${label}</strong><b dir="ltr">${finished}/${total}</b><progress max="${Math.max(total,1)}" value="${finished}" aria-label="${label}"></progress><small class="muted">${total?Math.round(finished/total*100)+'%':'لا يوجد محتوى بعد'}</small></article>`;
- $('progressSummary').innerHTML=card('المحاضرات المكتملة',lessonDone,lessonTotal)+card('الواجبات المسلّمة',hwDone,hwTotal)+card('الامتحانات المنجزة',examDone,examTotal);
+ const hwList=myAssessments.filter(a=>a.kind==='hw'),examList=myAssessments.filter(a=>a.kind==='exam');
+ const hwTotal=hwList.length,hwDone=hwList.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+ const examTotal=examList.length,examDone=examList.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+ const card=(label,finished,total)=>'<article class="progress-card"><strong>'+label+'</strong><b dir="ltr">'+finished+'/'+total+'</b><progress max="'+Math.max(total,1)+'" value="'+finished+'" aria-label="'+label+'"></progress><small class="muted">'+(total?Math.round(finished/total*100)+'%':'لا يوجد محتوى بعد')+'</small></article>';
+ $('progressSummary').innerHTML=card('الفيديوهات المكتملة',lessonDone,lessonTotal)+card('الواجبات المسلّمة',hwDone,hwTotal)+card('الامتحانات المنجزة',examDone,examTotal);
  $('progressCourses').innerHTML=enrolled.map(c=>{
-  const lessons=myLessons.filter(l=>l.course_id===c.id),ld=lessons.filter(l=>done.includes(l.id)).length,count=studentCounts[c.id],hw=count?.hw>0,exam=count?.exam>0;
-  const hd=results.some(r=>r.course_id===c.id&&r.kind==='hw'),ed=results.some(r=>r.course_id===c.id&&r.kind==='exam');
-  const row=(label,d,t)=>`<div class="student-progress-row"><span>${label}</span><progress max="${Math.max(t,1)}" value="${d}"></progress><bdi dir="ltr">${d}/${t}</bdi></div>`;
-  return `<article class="progress-course"><h3>${esc(c.title)}</h3>${row('المحاضرات',ld,lessons.length)}${row('الواجب',hw?(hd?1:0):0,hw?1:0)}${row('الامتحان',exam?(ed?1:0):0,exam?1:0)}</article>`;
+  const lessons=myLessons.filter(l=>l.course_id===c.id),ld=lessons.filter(l=>done.includes(l.id)).length;
+  const hw= myAssessments.filter(a=>a.course_id===c.id&&a.kind==='hw'),ex=myAssessments.filter(a=>a.course_id===c.id&&a.kind==='exam');
+  const hd=hw.filter(a=>results.some(r=>r.assessment_id===a.id)).length,ed=ex.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+  const row=(label,d,t)=>'<div class="student-progress-row"><span>'+label+'</span><progress max="'+Math.max(t,1)+'" value="'+d+'"></progress><bdi dir="ltr">'+d+'/'+t+'</bdi></div>';
+  return '<article class="progress-course"><h3>'+esc(c.title)+'</h3>'+row('الفيديوهات',ld,lessons.length)+row('الواجب',hd,hw.length)+row('الامتحانات',ed,ex.length)+'</article>';
  }).join('')||empty('اشترك في كورس عشان يظهر تقدمك هنا.');
 }
-
 async function enroll(id){
  if(!profile)return openAuth();
  openStudent();$('lessonArea').innerHTML='';
