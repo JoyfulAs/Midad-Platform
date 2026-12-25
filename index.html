@@ -198,6 +198,40 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 @media(max-width:900px){.hero{padding-top:42px;gap:26px}.hero-art{min-height:300px}.links{font-size:12px;gap:14px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-art{min-height:280px}.hero-card{min-height:250px}.hero-card img{width:78px;height:78px}.brand{font-size:21px}.brand .name{display:inline}.actions{gap:5px}.links{gap:16px}.links a{font-size:12px}.section-head h2{font-size:21px}.a11y-panel{left:auto;right:0}}
 
+
+/* Dark mode refinement */
+body[data-theme="dark"]{color-scheme:dark;--bg:#0d1724;--surface:#142335;--surface2:#1c3044;--text:#f2f5f8;--muted:#b8c5d1;--line:#34495e;--pink:#dce8f1;--cyan:#e5b77f;--brand:#dce8f1;--brand-deep:#c7d8e5;--accent:#e5b77f;--focus:#f2c98f;--shadow:0 20px 55px rgba(0,0,0,.38)}
+body[data-theme="dark"] header{background:color-mix(in srgb,var(--bg) 92%,transparent);border-color:var(--line)}
+body[data-theme="dark"] .hero-art{background:radial-gradient(circle at 75% 18%,#e5b77f20,transparent 42%),linear-gradient(145deg,#172a3d,#101d2b);border-color:#40566a}
+body[data-theme="dark"] .hero-art:before{border-color:#e5b77f55}body[data-theme="dark"] .hero-art:after{border-color:#dce8f125}
+body[data-theme="dark"] .hero-card{background:#1b2d40;border-color:#40566a;color:var(--text);box-shadow:0 22px 48px #0006}
+body[data-theme="dark"] .hero-card>span,body[data-theme="dark"] .hero-card>small{color:var(--muted)}body[data-theme="dark"] .hero-rules i{background:#52677a}
+body[data-theme="dark"] .grade,body[data-theme="dark"] .feature,body[data-theme="dark"] .box,body[data-theme="dark"] details{background:var(--surface);border-color:var(--line);color:var(--text)}
+body[data-theme="dark"] .grade:hover{border-color:#e5b77f88}body[data-theme="dark"] .feature .emoji{background:#e5b77f1c;color:var(--accent)}
+body[data-theme="dark"] .tag{background:#e5b77f24;color:#f1c58f}
+body[data-theme="dark"] .modal-card,body[data-theme="dark"] .panel-nav,body[data-theme="dark"] .a11y-panel{background:var(--surface);border-color:var(--line);color:var(--text)}
+body[data-theme="dark"] .close{background:var(--surface2);border:1px solid var(--line);color:var(--text)}
+body[data-theme="dark"] .field,body[data-theme="dark"] .search,body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#102031;color:var(--text);border-color:#40566a;color-scheme:dark}
+body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#9eafbd;opacity:1}
+body[data-theme="dark"] .iconbtn,body[data-theme="dark"] .secondary,body[data-theme="dark"] .course-line button,body[data-theme="dark"] .panel-nav button,body[data-theme="dark"] .a11y-panel button{background:var(--surface2);border-color:var(--line);color:var(--text)}
+body[data-theme="dark"] .primary,body[data-theme="dark"] .login,body[data-theme="dark"] .chip.on,body[data-theme="dark"] .stepno,body[data-theme="dark"] .panel-nav button[aria-current]{background:var(--brand);border-color:var(--brand);color:#122438}
+body[data-theme="dark"] .primary:hover,body[data-theme="dark"] .login:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:#102235}
+body[data-theme="dark"] .chip{background:var(--surface);border-color:var(--line);color:var(--text)}
+body[data-theme="dark"] .opt:has(input:checked){background:#e5b77f18;border-color:var(--accent)}
+body[data-theme="dark"] .news{background:#e5b77f12;border-color:#e5b77f55}
+body[data-theme="dark"] .preview-bar{background:#142335;border:1px solid var(--line);color:var(--text)}
+body[data-theme="dark"] .skip-link{background:var(--brand);color:#122438}
+body[data-theme="dark"] .danger-btn{background:#48232a!important;border-color:#8c4651!important;color:#ffe7e9!important}
+body[data-theme="dark"] .danger-btn:hover{background:#5a2932!important}
+body[data-theme="dark"] .warning-panel{background:#382b1e;border-color:#8d6b43;color:#f5dfbd}
+.danger-btn{background:#f8e8e8!important;border:1px solid #d7a3a3!important;color:#8d2731!important;font-weight:800}
+.warning-panel{padding:14px 16px;border:1px solid #d8b77f;border-radius:14px;background:#fbf3e6;color:#69451e;line-height:1.9}
+.delete-students{max-height:220px;overflow:auto;padding:12px 30px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);line-height:2}
+.directory-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.directory-row small{display:block;color:var(--muted);font-size:12px}.directory-contact{display:grid;gap:4px;text-align:end;font-size:12px}
+.directory-contact bdi{font-family:monospace;direction:ltr;unicode-bidi:embed}
+@media(max-width:560px){.directory-row{grid-template-columns:1fr}.directory-contact{text-align:start}}
+
 </style>
 </head>
 <body data-theme="light">
@@ -312,6 +346,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
   <button class="adminOnly" data-view="outletsView" onclick="showView('outletsView')"><svg class="ic"><use href="#i-pin"/></svg> منافذ البيع الحالية</button>
   <button class="adminOnly" data-view="joinView" onclick="showView('joinView')"><svg class="ic"><use href="#i-mail"/></svg> طلبات الانضمام</button>
   <button class="adminOnly" data-view="adminsView" onclick="showView('adminsView')"><svg class="ic"><use href="#i-shield"/></svg> الأدمنز</button>
+  <button class="adminOnly" data-view="usersView" onclick="showView('usersView');loadDirectory(true)"><svg class="ic"><use href="#i-users"/></svg> الحسابات المسجلة</button>
   <button class="adminOnly" data-view="passView" onclick="showView('passView')"><svg class="ic"><use href="#i-key"/></svg> تغيير كلمة سر حساب</button>
  </nav>
  <div class="view" id="panelHome" hidden><div class="box" id="summary"></div><div class="box" id="backupBox" hidden><h3 style="margin-top:0"><svg class="ic"><use href="#i-save"/></svg> النسخة الاحتياطية</h3><p class="muted">فيها أرقام الطلاب وأولياء الأمور، فاحفظها في مكان خاص. نزّلها مرة كل أسبوع.</p><button class="secondary" onclick="downloadBackup()">تنزيل نسخة دلوقتي</button></div></div>
@@ -336,8 +371,11 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
   <p class="muted">الأدمن الرئيسي بس هو اللي يضيف أو يشيل أدمن. الأدمن يقدر يتحكم في المنصة كلها، فضيف بس اللي بتثق فيه (لازم يكون عامل حساب الأول).</p>
   <div class="row" id="adminForm"><input id="adminPhone" class="field" inputmode="tel" placeholder="رقم موبايل الحساب"><button class="primary" onclick="makeAdmin()">خليه أدمن</button></div>
   <div id="adminList"></div></div>
+ <div class="view adminOnly" id="usersView" hidden><h3>الحسابات المسجلة</h3><p class="muted">عرض إداري للحسابات وآخر تسجيل دخول. الأرقام مخفية جزئياً لحماية بيانات الطلاب وأولياء الأمور؛ هذه القائمة لا تعرض الحالة اللحظية للاتصال.</p><div class="row"><input id="directorySearch" class="field" type="search" placeholder="ابحث بالاسم"><button class="secondary" onclick="loadDirectory(true)">بحث</button></div><p id="directoryMeta" class="muted" aria-live="polite"></p><div id="directoryList"></div><div class="row"><button class="secondary" id="directoryPrev" onclick="changeDirectoryPage(-1)" disabled>السابق</button><button class="secondary" id="directoryNext" onclick="changeDirectoryPage(1)" disabled>التالي</button></div></div>
  <div class="view" id="passView" hidden><h3>تغيير كلمة سر حساب</h3><p class="muted">اتأكد من هوية صاحب الحساب قبل التغيير.</p><div class="row"><input id="rPhone" class="field" inputmode="tel" placeholder="رقم الموبايل"><input id="rPass" class="field" dir="ltr" autocomplete="off" placeholder="كلمة سر جديدة (8 على الأقل)"><button class="secondary" onclick="resetPassword()">تغيير</button></div></div>
 </div></div>
+
+<div id="deleteCourseModal" class="modal" hidden><div class="modal-card wide"><button class="close" onclick="closeModal('deleteCourseModal')">×</button><h2>حذف الكورس</h2><section id="deleteStep1"><p id="deleteCourseQuestion" class="muted"></p><p>هل أنت متأكد أنك تريد بدء حذف هذا الكورس؟</p><button class="primary full" onclick="deleteCourseStep2()">متابعة</button><button class="secondary full" onclick="closeModal('deleteCourseModal')">إلغاء</button></section><section id="deleteStep2" hidden><div class="warning-panel"><b>تحذير: هذا الإجراء لا يمكن التراجع عنه.</b><p>سيتم حذف الكورس ومحتواه واشتراكاته ونتائجه وسجل تقدّم الطلاب المرتبط به من قاعدة البيانات.</p></div><div class="box"><b>الكورس:</b> <span id="deleteCourseTitle"></span><br><b>المدرس:</b> <span id="deleteTeacherName"></span><br><b>عدد الطلاب:</b> <span id="deleteStudentCount"></span></div><b>الطلاب المسجلون في الكورس</b><ul id="deleteStudentList" class="delete-students"></ul><button class="danger-btn full" onclick="deleteCourseStep3()">أفهم، متابعة</button><button class="secondary full" onclick="closeModal('deleteCourseModal')">إلغاء</button></section><section id="deleteStep3" hidden><div class="warning-panel">للتأكيد النهائي، اكتب اسم المدرس كما يظهر أعلاه. لن يتم الحذف إذا تغيرت قائمة الطلاب منذ عرض التحذير.</div><label for="deleteTeacherInput">اكتب اسم المدرس</label><input id="deleteTeacherInput" class="field" autocomplete="off" oninput="validateDeleteTeacher()" placeholder="اسم المدرس"><button id="deleteFinalBtn" class="danger-btn full" onclick="confirmDeleteCourse()" disabled>تأكيد الحذف نهائياً</button><button class="secondary full" onclick="closeModal('deleteCourseModal')">إلغاء</button></section></div></div>
 
 <div id="courseModal" class="modal" hidden><div class="modal-card">
  <button class="close" onclick="closeModal('courseModal')">×</button>
@@ -463,7 +501,7 @@ function applyRole(){
 }
 function setPreview(on){
  preview=on&&isAdmin();opened=null;bypassed.clear();$('lessonArea').innerHTML='';$('lessonArea').dataset.course='';
- ['studentModal','teacherModal','contentModal','courseModal'].forEach(closeModal);
+ ['studentModal','teacherModal','contentModal','courseModal','deleteCourseModal'].forEach(closeModal);
  applyRole();renderCourses();renderNews();
 }
 // في وضع المعاينة الأدمن يفتح أي كورس من غير اشتراك
@@ -687,18 +725,40 @@ function openTeacher(){
 }
 async function renderAdmin(){
  renderNewsAdmin();
- $('adminCourses').innerHTML=courses.filter(manages).map(c=>`<div class="course-line"><span><b>${esc(c.title)}</b> · ${stageName(c.stage)} · ${esc(tname(c.teacher_id))} · ${price(c)}</span><span><button onclick="manage(${c.id})">المحتوى</button> ${isAdmin()?`<button onclick="editCourse(${c.id})">تعديل</button>`:''} ${isAdmin()?`<button onclick="deleteCourse(${c.id})">حذف</button>`:''}</span></div>`).join('')||empty('لا توجد كورسات.');
+ $('adminCourses').innerHTML=courses.filter(manages).map(c=>`<div class="course-line"><span><b>${esc(c.title)}</b> · ${stageName(c.stage)} · ${esc(tname(c.teacher_id))} · ${price(c)}</span><span><button onclick="manage(${c.id})">المحتوى</button> ${isAdmin()?`<button onclick="editCourse(${c.id})">تعديل</button>`:''} ${isAdmin()?`<button class="danger-btn" onclick="startDeleteCourse(${c.id})">حذف</button>`:''}</span></div>`).join('')||empty('لا توجد كورسات.');
  const line=(table,x)=>`<div class="course-line"><span>${esc(x.name)}</span><span><button onclick="editMain('${table}',${x.id})">تعديل</button> <button onclick="delMain('${table}',${x.id})">حذف</button></span></div>`;
  $('adminTeachers').innerHTML=teachers.map(t=>line('teachers',t)).join('');
  $('adminOutlets').innerHTML=outlets.map(o=>line('outlets',o)).join('');
  if(isAdmin()){
   await renderAdmins();
   $('backupBox').hidden=!isHead();
-  const [req,users,subs,codes]=await Promise.all([get('join_requests','&order=id.desc'),get('profiles','&role=eq.student'),get('enrollments'),get('codes')]);
-  $('summary').textContent=`الطلاب: ${users.length} · الاشتراكات: ${subs.length} · الأكواد المستخدمة: ${codes.filter(c=>c.used_by).length} من ${codes.length}`;
+  const [req,summary]=await Promise.all([get('join_requests','&order=id.desc'),rpc('admin_dashboard_summary',{})]);
+  $('summary').textContent=\`الحسابات: \${summary.accounts} · الطلاب: \${summary.students} · المدرسون: \${summary.teachers} · الاشتراكات: \${summary.enrollments} · الأكواد المستخدمة: \${summary.used_codes} من \${summary.total_codes}\`;
   $('joinList').innerHTML=req.map(j=>`<div class="course-line"><span style="flex-basis:100%"><b>${esc(j.name)}</b> — <span class="code">${esc(j.phone)}</span>${j.skills?`<br><span class="muted">المهارات:</span> ${esc(j.skills)}`:''}${j.offer?`<br><span class="muted">هيقدم:</span> ${esc(j.offer)}`:''}</span><button onclick="approveTeacher(${j.id})"><svg class="ic"><use href="#i-ok"/></svg> قبول وإنشاء حساب</button><button onclick="rejectTeacher(${j.id})"><svg class="ic"><use href="#i-no"/></svg> رفض</button></div>`).join('')||empty('لا توجد طلبات.');
  }
 }
+
+let directoryPage=0,directoryTotal=0;
+async function loadDirectory(reset=true){
+ if(!isAdmin())return alert('هذه الصفحة للأدمن فقط.');
+ if(reset)directoryPage=0;
+ const box=$('directoryList');box.innerHTML='<p class="muted">جارٍ تحميل الحسابات...</p>';
+ try{
+  const rows=await rpc('admin_directory',{p_limit:50,p_offset:directoryPage*50,p_search:val('directorySearch')});
+  directoryTotal=rows.length?Number(rows[0].total_count):0;
+  const roleName={student:'طالب',teacher:'مدرس',admin:'أدمن'};
+  box.innerHTML=rows.map(u=>{const last=u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'لم يسجل الدخول بعد';return \`<article class="directory-row"><span><b>\${esc(u.full_name||'بدون اسم')}</b><small>\${roleName[u.role]||esc(u.role)} · \${esc(stageName(u.stage)||'—')} · \${esc(u.gov||'—')}</small><small>آخر دخول: \${esc(last)}</small></span><span class="directory-contact"><span>رقم الحساب: <bdi>\${esc(u.phone_masked)}</bdi></span><span>رقم ولي الأمر: <bdi>\${esc(u.father_phone_masked)}</bdi></span></span></article>\`}).join('')||empty('لا توجد حسابات مطابقة.');
+  $('directoryMeta').textContent=\`إجمالي الحسابات المطابقة: \${directoryTotal} · صفحة \${directoryTotal?directoryPage+1:0} من \${Math.max(1,Math.ceil(directoryTotal/50))}\`;
+  $('directoryPrev').disabled=directoryPage===0;
+  $('directoryNext').disabled=(directoryPage+1)*50>=directoryTotal;
+ }catch(e){box.innerHTML=empty('تعذر تحميل الحسابات. حاول مرة أخرى.');$('directoryMeta').textContent=e.message}
+}
+function changeDirectoryPage(delta){
+ const next=directoryPage+delta;
+ if(next<0||next*50>=directoryTotal)return;
+ directoryPage=next;return loadDirectory(false);
+}
+
 async function addTeacher(){
  if(!val('tName'))return alert('اكتب اسم المدرس');
  let user_id=null;
@@ -728,7 +788,54 @@ async function saveCourse(){
  await load();if(!$('teacherModal').hidden)await renderAdmin();closeModal('courseModal');alert('اتحفظ.');
 }
 function courseContent(){closeModal('courseModal');return manage(editingCourse)}
-async function deleteCourse(id){if(!confirm('حذف الكورس وكل محتواه؟'))return;const old=await get('lessons','&course_id=eq.'+id);await del('courses','id=eq.'+id);await removeVideos(old.map(l=>l.video_path));await load();await renderAdmin()}
+
+let pendingDeleteCourse=null,deleteCoursePreview=null;
+function startDeleteCourse(id){
+ if(!isAdmin())return alert('هذه العملية للأدمن فقط.');
+ const course=findCourse(id);if(!course)return alert('الكورس غير موجود أو تم حذفه.');
+ pendingDeleteCourse=id;deleteCoursePreview=null;
+ $('deleteCourseQuestion').textContent=\`هل أنت متأكد أنك تريد حذف «\${course.title}»؟\`;
+ $('deleteStep1').hidden=false;$('deleteStep2').hidden=true;$('deleteStep3').hidden=true;
+ $('deleteTeacherInput').value='';$('deleteFinalBtn').disabled=true;
+ $('deleteCourseModal').hidden=false;
+}
+async function deleteCourseStep2(){
+ if(!isAdmin()||!pendingDeleteCourse)return;
+ try{
+  deleteCoursePreview=await rpc('admin_course_delete_preview',{p_course_id:pendingDeleteCourse});
+  $('deleteCourseTitle').textContent=deleteCoursePreview.title;
+  $('deleteTeacherName').textContent=deleteCoursePreview.teacher_name;
+  $('deleteStudentCount').textContent=deleteCoursePreview.student_count;
+  const students=deleteCoursePreview.students||[];
+  $('deleteStudentList').innerHTML=students.map(s=>\`<li>\${esc(s.name||'بدون اسم')}</li>\`).join('')||'<li>لا يوجد طلاب مسجلون في هذا الكورس.</li>';
+  $('deleteStep1').hidden=true;$('deleteStep2').hidden=false;
+ }catch(e){alert('تعذر تحميل تفاصيل الكورس: '+e.message)}
+}
+function deleteCourseStep3(){
+ if(!isAdmin()||!deleteCoursePreview)return;
+ $('deleteStep2').hidden=true;$('deleteStep3').hidden=false;
+ $('deleteTeacherInput').value='';$('deleteFinalBtn').disabled=true;$('deleteTeacherInput').focus();
+}
+function validateDeleteTeacher(){
+ const typed=$('deleteTeacherInput').value.trim().toLocaleLowerCase();
+ const expected=(deleteCoursePreview?.teacher_name||'').trim().toLocaleLowerCase();
+ $('deleteFinalBtn').disabled=!typed||typed!==expected;
+}
+async function confirmDeleteCourse(){
+ if(!isAdmin()||!pendingDeleteCourse||!deleteCoursePreview)return;
+ validateDeleteTeacher();if($('deleteFinalBtn').disabled)return;
+ $('deleteFinalBtn').disabled=true;
+ try{
+  const result=await rpc('admin_delete_course',{p_course_id:pendingDeleteCourse,p_teacher_confirmation:$('deleteTeacherInput').value.trim(),p_snapshot:deleteCoursePreview.snapshot});
+  if(!result?.deleted)throw new Error('لم يؤكد الخادم حذف الكورس.');
+  const paths=Array.isArray(result.video_paths)?result.video_paths:[];
+  const cleanup=await Promise.all(paths.map(async path=>{try{await api('/storage/v1/object/videos/'+filePath(path),{method:'DELETE'});return null}catch(e){return e.message}}));
+  const failed=cleanup.filter(Boolean).length;
+  closeModal('deleteCourseModal');pendingDeleteCourse=null;deleteCoursePreview=null;
+  await load();await renderAdmin();
+  alert(failed?\`تم حذف الكورس وبياناته من قاعدة البيانات، لكن تعذر حذف \${failed} ملف فيديو من التخزين. يحتاج مراجعة إدارية.\`:'تم حذف الكورس ومحتواه وبياناته المرتبطة بنجاح.');
+ }catch(e){$('deleteFinalBtn').disabled=false;alert('لم يتم الحذف: '+e.message)}
+}
 async function addOutlet(){if(!val('oName')||!val('oAddr'))return alert('اكتب الاسم والعنوان');const o={gov:$('oGov').value,name:val('oName')},a=val('oAddr');
  try{await add('outlets',{...o,address:a})}catch(e){if(!/address/.test(e.message))throw e;await add('outlets',{...o,addr:a})}$('oName').value=$('oAddr').value='';await load();await renderAdmin();alert('تمت إضافة المنفذ.')}
 const toLocal=v=>{if(!v)return'';const d=new Date(v);return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
@@ -1035,7 +1142,7 @@ addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 async function makeCodes(){await rpc('make_codes',{c:editing,n:+$('codeCount').value});await renderContent()}
 // منع الضغط المتكرر
 const busy=new Set();
-for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','toggleBypass','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes']){
+for(const n of ['submitAuth','joinTeam','enroll','redeem','toggleDone','submitTest','addPost','reply','addTeacher','addCourse','deleteCourse','saveCourse','copyCodes','resetPassword','changePassword','addOutlet','addLesson','saveQuestions','delItem','delMain','editLesson','editQuestion','editMain','saveFather','toggleBypass','renderEssaysAll','saveVideo','saveAllVideos','approveTeacher','rejectTeacher','downloadBackup','reveal','addNews','deleteNews','deletePost','gradeEssay','startExam','saveExamSettings','makeAdmin','removeAdmin','watchUpload','moveLesson','printCodes','makeCodes','startDeleteCourse','confirmDeleteCourse','loadDirectory']){
  const f=window[n];
  window[n]=async(...a)=>{if(busy.has(n))return;busy.add(n);try{return await f(...a)}finally{busy.delete(n)}};
 }
