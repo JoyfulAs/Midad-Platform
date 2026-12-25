@@ -636,7 +636,7 @@ async function saveFather(){
  if(!PHONE_RE.test(p)||p===profile.phone)return alert('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
  await rpc('set_father_phone',{p});await load();openStudent();
 }
-function lastStudiedCourse(){const saved=Number(store.get('last-course:'+session?.id));return mine.includes(saved)?saved:mine[0]}
+function lastStudiedCourse(){const saved=Number(store.get('last-course:'+session?.id));return mine.includes(saved)?saved:null}
 function renderMine(){
  const enrolled=courses.filter(c=>mine.includes(c.id)),last=lastStudiedCourse(),course=findCourse(last);
  $('continueCard').innerHTML=course?`<div class="continue-card"><div><p>كمّل من حيث توقفت</p><h3>${esc(course.title)}</h3><p>${percent(myLessons.filter(l=>l.course_id===course.id))}% من المحاضرات مكتمل</p></div><button class="primary" onclick="openCourse(${course.id})">متابعة التعلم</button></div>`:'';
