@@ -255,7 +255,7 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
    <button type="button" id="a11yFont" aria-pressed="false" onclick="toggleA11yPreference('large-text','a11yFont')">تكبير النص</button>
    <button type="button" id="a11yContrast" aria-pressed="false" onclick="toggleA11yPreference('high-contrast','a11yContrast')">تباين أعلى</button>
    <button type="button" id="a11yMotion" aria-pressed="false" onclick="toggleA11yPreference('reduce-motion','a11yMotion')">تقليل الحركة</button>
-  </div><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
+  </div><button class="iconbtn" id="myCoursesBtn" hidden onclick="openStudent();studentTab('courses')">كورساتي</button><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
 </div></header>
 <main class="wrap" id="mainContent" tabindex="-1">
  <div class="hero">
@@ -398,20 +398,19 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
 <div id="contentModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('contentModal')">×</button>
  <h2 id="contentHeading"></h2>
- <label>عنوان المحاضرة (لو سبته فاضي مع فيديو، هيستخدم اسم الملف)</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
+ <div class="box"><h3>محاضرات الكورس</h3><div id="lectureAdminList" class="row"></div><div class="row"><input id="lectureNewTitle" class="field" placeholder="اسم المحاضرة الجديدة"><button class="secondary" onclick="addLecture()">+ إضافة محاضرة</button></div></div>
+ <h3 id="activeLectureHeading"></h3>
+ <label>عنوان الفيديو (لو سبته فاضي مع فيديو، هيستخدم اسم الملف)</label><input id="lessonTitle" class="field"><label>رابط الفيديو (اختياري)</label><input id="lessonUrl" class="field" placeholder="https://...">
  <label for="lessonFile">أو ارفع فيديو أو أكتر من جهازك (MP4 أو WebM)</label>
  <p class="limit">أقصى حجم للفيديو الواحد: 50 ميجابايت. المساحة الكلية لكل الفيديوهات: 1 جيجابايت.</p>
  <input id="lessonFile" class="field" type="file" accept="video/mp4,video/webm" multiple onchange="checkFiles()"><p id="videoNote" class="limit" hidden></p><progress id="uploadBar" max="100" value="0" hidden></progress>
- <button class="primary" onclick="addLesson()">+ إضافة المحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
- <div class="box"><h3>⏱ وقت ومواعيد الامتحان</h3>
-  <p class="muted">سيب أي خانة فاضية لو مش عايز تحددها. المواعيد بتوقيت جهازك.</p>
-  <label>مدة الامتحان بالدقايق<input id="xMinutes" class="field" inputmode="numeric" placeholder="مثال: 30"></label>
-  <label>يفتح يوم<input id="xOpens" class="field" type="datetime-local"></label>
-  <label>يقفل يوم<input id="xCloses" class="field" type="datetime-local"></label>
-  <button class="secondary" onclick="saveExamSettings()">حفظ المواعيد</button></div>
- <div class="box"><h3>إضافة واجب أو امتحان</h3>
-  <label>النوع</label><select id="qType" class="field"><option value="hw">واجب</option><option value="exam">امتحان</option></select>
-  <p class="muted">اكتب مجموعة أسئلة واحفظهم مرة واحدة. سؤال الاختيار لازم له 4 اختيارات (درجته الافتراضية 1)، والمقالي اختياري (درجته الافتراضية 2 وإنت اللي بتصححه). غيّر درجة أي سؤال بزرار + و −.</p>
+ <button class="primary" onclick="addLesson()">+ إضافة فيديو للمحاضرة</button><button class="secondary" id="saveAllBtn" hidden onclick="saveAllVideos()">⬇ حفظ كل فيديوهات الكورس</button><div id="lessonAdminList"></div>
+ <div class="box"><h3>التقييمات في هذه المحاضرة</h3>
+  <div class="row"><input id="assessmentTitle" class="field" placeholder="اسم الواجب أو الامتحان"><button class="secondary" id="homeworkAddBtn" onclick="createAssessment('hw')">+ الواجب</button><button class="secondary" onclick="createAssessment('exam')">+ امتحان جديد</button></div>
+  <div class="admin-grid"><div><label>مدة الامتحان بالدقائق</label><input id="assessmentMinutes" class="field" inputmode="numeric" placeholder="اختياري"></div><div><label>يفتح يوم</label><input id="assessmentOpens" class="field" type="datetime-local"></div><div><label>يقفل يوم</label><input id="assessmentCloses" class="field" type="datetime-local"></div></div>
+  <label>اختار التقييم لإضافة الأسئلة</label><select id="assessmentPick" class="field" onchange="selectAssessment()"></select>
+  <select id="qType" class="field" hidden><option value="hw">واجب</option><option value="exam">امتحان</option></select>
+  <p class="muted">أضف أسئلة اختيار من متعدد أو مقالية. كل محاضرة لها واجب واحد ويمكن أن تحتوي على عدة امتحانات.</p>
   <div id="qBlocks"></div>
   <button class="secondary" onclick="addBlock()">+ سؤال كمان</button> <button class="primary" onclick="saveQuestions()">حفظ كل الأسئلة</button>
   <div id="qList"></div></div>
@@ -441,8 +440,8 @@ const empty=t=>`<p class="muted">${t}</p>`;
 const price=c=>c.price===0?'مجاني':c.price+' جنيه';
 const store={get(k){try{return JSON.parse(localStorage.getItem('almagic_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('almagic_'+k,JSON.stringify(v))}catch{}}};
 
-let news=[],preview=false,editingCourse=null,myLessons=[],studentCounts={},lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
-let stageFilter='',teacherFilter=0,editing=null,opened=null,regMode=false,shown={hw:[],exam:[]};
+let news=[],preview=false,editingCourse=null,myLessons=[],myAssessments=[],studentCounts={},lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
+let stageFilter='',teacherFilter=0,editing=null,opened=null,activeLecture=null,activeAssessmentId=null,activeAssessment=null,regMode=false,shown={hw:[],exam:[]};
 
 function setSession(d){session=d?{access:d.access_token,refresh:d.refresh_token,id:d.user.id}:null;store.set('auth',session)}
 async function api(path,{method='GET',body,prefer}={},retry=true){
@@ -478,14 +477,14 @@ async function load(){
 }
 async function loadData(){
  [teachers,courses,outlets]=await Promise.all([get('teachers','&order=id'),get('courses','&order=id'),get('outlets','&order=id')]);
- profile=null;mine=[];done=[];results=[];myLessons=[];studentCounts={};
+ profile=null;mine=[];done=[];results=[];myLessons=[];myAssessments=[];studentCounts={};
  if(session){
   profile=(await get('profiles','&id=eq.'+session.id))[0]||null;
   if(profile){
    const own='&user_id=eq.'+session.id;
    const [e,p,r]=await Promise.all([get('enrollments',own),get('progress',own),get('results',own)]);
    mine=e.map(x=>x.course_id);done=p.map(x=>x.lesson_id);results=r;
-   if(mine.length)myLessons=await get('lessons',`&course_id=in.(${mine.join(',')})`);
+   if(mine.length){myLessons=await get('lessons',`&course_id=in.(${mine.join(',')})`);myAssessments=await get('assessments',`&course_id=in.(${mine.join(',')})&order=lecture_id,position,id`);}
     if(mine.length&&profile.role==='student'){
      const counts=await Promise.all(mine.map(async id=>{try{return [id,await rpc('course_counts',{c:id})]}catch{return [id,null]}}));
      studentCounts=Object.fromEntries(counts);
@@ -505,6 +504,7 @@ $('authGov').innerHTML=$('oGov').innerHTML=opts(GOVS);
 $('govFilter').innerHTML='<option value="">كل المحافظات</option>'+opts(GOVS);
 
 function applyRole(){
+ $('myCoursesBtn').hidden=preview||profile?.role!=='student';
  $('adminBtn').hidden=preview||!['admin','teacher'].includes(profile?.role);
  $('previewBtn').hidden=preview||!isAdmin();
  $('previewBar').hidden=!preview;
@@ -639,27 +639,28 @@ async function saveFather(){
 function lastStudiedCourse(){const saved=Number(store.get('last-course:'+session?.id));return mine.includes(saved)?saved:null}
 function renderMine(){
  const enrolled=courses.filter(c=>mine.includes(c.id)),last=lastStudiedCourse(),course=findCourse(last);
- $('continueCard').innerHTML=course?`<div class="continue-card"><div><p>كمّل من حيث توقفت</p><h3>${esc(course.title)}</h3><p>${percent(myLessons.filter(l=>l.course_id===course.id))}% من المحاضرات مكتمل</p></div><button class="primary" onclick="openCourse(${course.id})">متابعة التعلم</button></div>`:'';
+ $('continueCard').innerHTML=course?'<div class="continue-card"><div><p>كمّل من حيث توقفت</p><h3>'+esc(course.title)+'</h3><p>'+percent(myLessons.filter(l=>l.course_id===course.id))+'% من الفيديوهات مكتمل</p></div><button class="primary" onclick="openCourse('+course.id+')">متابعة التعلم</button></div>':'';
  $('myCourses').innerHTML=enrolled.map(c=>{
-  const lessons=myLessons.filter(l=>l.course_id===c.id),count=studentCounts[c.id]||{};
-  const hwDone=results.some(r=>r.course_id===c.id&&r.kind==='hw'),examDone=results.some(r=>r.course_id===c.id&&r.kind==='exam');
-  return `<article class="student-course-card"><div><h3>${esc(c.title)}</h3><p>${esc(tname(c.teacher_id))} · ${stageName(c.stage)}</p><p>المحاضرات ${lessons.filter(l=>done.includes(l.id)).length}/${lessons.length} · الواجب ${count.hw>0?(hwDone?'تم':'لم يُسلّم'):'لا يوجد'} · الامتحان ${count.exam>0?(examDone?'تم':'لم يُحل'):'لا يوجد'}</p></div><button class="secondary" onclick="openCourse(${c.id})">فتح الكورس</button><progress max="100" value="${percent(lessons)}" aria-label="إنجاز المحاضرات"></progress></article>`;
+  const lessons=myLessons.filter(l=>l.course_id===c.id),hwList=myAssessments.filter(a=>a.course_id===c.id&&a.kind==='hw'),examList=myAssessments.filter(a=>a.course_id===c.id&&a.kind==='exam');
+  const hwDone=hwList.filter(a=>results.some(r=>r.assessment_id===a.id)).length,examDone=examList.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+  return '<article class="student-course-card"><div><h3>'+esc(c.title)+'</h3><p>'+esc(tname(c.teacher_id))+' · '+stageName(c.stage)+'</p><p>الفيديوهات '+lessons.filter(l=>done.includes(l.id)).length+'/'+lessons.length+' · الواجبات '+hwDone+'/'+hwList.length+' · الامتحانات '+examDone+'/'+examList.length+'</p></div><button class="secondary" onclick="openCourse('+c.id+')">فتح الكورس</button><progress max="100" value="'+percent(lessons)+'" aria-label="إنجاز الفيديوهات"></progress></article>';
  }).join('')||empty('لسه ما اشتركتش في أي كورس.');
 }
 function renderProgress(){
  const enrolled=courses.filter(c=>mine.includes(c.id)),lessonTotal=myLessons.length,lessonDone=myLessons.filter(l=>done.includes(l.id)).length;
- const hwTotal=mine.filter(id=>(studentCounts[id]?.hw||0)>0).length,hwDone=mine.filter(id=>results.some(r=>r.course_id===id&&r.kind==='hw')).length;
- const examTotal=mine.filter(id=>(studentCounts[id]?.exam||0)>0).length,examDone=mine.filter(id=>results.some(r=>r.course_id===id&&r.kind==='exam')).length;
- const card=(label,finished,total)=>`<article class="progress-card"><strong>${label}</strong><b dir="ltr">${finished}/${total}</b><progress max="${Math.max(total,1)}" value="${finished}" aria-label="${label}"></progress><small class="muted">${total?Math.round(finished/total*100)+'%':'لا يوجد محتوى بعد'}</small></article>`;
- $('progressSummary').innerHTML=card('المحاضرات المكتملة',lessonDone,lessonTotal)+card('الواجبات المسلّمة',hwDone,hwTotal)+card('الامتحانات المنجزة',examDone,examTotal);
+ const hwList=myAssessments.filter(a=>a.kind==='hw'),examList=myAssessments.filter(a=>a.kind==='exam');
+ const hwTotal=hwList.length,hwDone=hwList.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+ const examTotal=examList.length,examDone=examList.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+ const card=(label,finished,total)=>'<article class="progress-card"><strong>'+label+'</strong><b dir="ltr">'+finished+'/'+total+'</b><progress max="'+Math.max(total,1)+'" value="'+finished+'" aria-label="'+label+'"></progress><small class="muted">'+(total?Math.round(finished/total*100)+'%':'لا يوجد محتوى بعد')+'</small></article>';
+ $('progressSummary').innerHTML=card('الفيديوهات المكتملة',lessonDone,lessonTotal)+card('الواجبات المسلّمة',hwDone,hwTotal)+card('الامتحانات المنجزة',examDone,examTotal);
  $('progressCourses').innerHTML=enrolled.map(c=>{
-  const lessons=myLessons.filter(l=>l.course_id===c.id),ld=lessons.filter(l=>done.includes(l.id)).length,count=studentCounts[c.id],hw=count?.hw>0,exam=count?.exam>0;
-  const hd=results.some(r=>r.course_id===c.id&&r.kind==='hw'),ed=results.some(r=>r.course_id===c.id&&r.kind==='exam');
-  const row=(label,d,t)=>`<div class="student-progress-row"><span>${label}</span><progress max="${Math.max(t,1)}" value="${d}"></progress><bdi dir="ltr">${d}/${t}</bdi></div>`;
-  return `<article class="progress-course"><h3>${esc(c.title)}</h3>${row('المحاضرات',ld,lessons.length)}${row('الواجب',hw?(hd?1:0):0,hw?1:0)}${row('الامتحان',exam?(ed?1:0):0,exam?1:0)}</article>`;
+  const lessons=myLessons.filter(l=>l.course_id===c.id),ld=lessons.filter(l=>done.includes(l.id)).length;
+  const hw= myAssessments.filter(a=>a.course_id===c.id&&a.kind==='hw'),ex=myAssessments.filter(a=>a.course_id===c.id&&a.kind==='exam');
+  const hd=hw.filter(a=>results.some(r=>r.assessment_id===a.id)).length,ed=ex.filter(a=>results.some(r=>r.assessment_id===a.id)).length;
+  const row=(label,d,t)=>'<div class="student-progress-row"><span>'+label+'</span><progress max="'+Math.max(t,1)+'" value="'+d+'"></progress><bdi dir="ltr">'+d+'/'+t+'</bdi></div>';
+  return '<article class="progress-course"><h3>'+esc(c.title)+'</h3>'+row('الفيديوهات',ld,lessons.length)+row('الواجب',hd,hw.length)+row('الامتحانات',ed,ex.length)+'</article>';
  }).join('')||empty('اشترك في كورس عشان يظهر تقدمك هنا.');
 }
-
 async function enroll(id){
  if(!profile)return openAuth();
  openStudent();$('lessonArea').innerHTML='';
@@ -685,7 +686,7 @@ const ruler=(id,max,v,r,i)=>{
 function rulerSet(el,v){el.dataset.v=v;const cb=el.nextElementSibling;if(cb?.classList.contains('confirm'))cb.textContent=`تأكيد الدرجة: ${fmt(v)} من ${fmt(el.dataset.max)}`;el.querySelectorAll('.rt').forEach(t=>{const x=+t.dataset.v;t.classList.toggle('on',x<=v);t.classList.toggle('sel',x===v)})}
 function rulerStep(b,d){const el=b.closest('.ruler');rulerSet(el,Math.min(+el.dataset.max,Math.max(0,+el.dataset.v+d)))}
 function rulerPick(t){rulerSet(t.closest('.ruler'),+t.dataset.v)}
-const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'<svg class="ic"><use href="#i-hourglass"/></svg>':`<svg class="ic"><use href="#i-edit"/></svg> ${fmt(d.mark)}/${d.max??5}`):d.ok?`<svg class="ic"><use href="#i-ok"/></svg> ${d.points??1}/${d.points??1}`:`<svg class="ic"><use href="#i-no"/></svg> 0/${d.points??1}`} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span>${d.essay&&d.mark!=null?ruler('rv'+i,d.max??5,d.mark):''}</p>`).join('')}</details>`:'';
+const review=x=>x?.details?`<details><summary>راجع آخر محاولة</summary>${x.details.map((d,i)=>`<p class="pre">${d.essay?(d.mark==null?'<svg class="ic"><use href="#i-hourglass"/></svg>':`<svg class="ic"><use href="#i-edit"/></svg> ${fmt(d.mark)}/${d.max??5}`):d.ok?`<svg class="ic"><use href="#i-ok"/></svg> ${d.points??1}/${d.points??1}`:`<svg class="ic"><use href="#i-no"/></svg> 0/${d.points??1}`} ${i+1}. ${esc(d.q)}<br><span class="muted">إجابتك: ${esc(d.chosen??'—')}</span>${d.essay&&d.feedback?`<br><span class="muted">ملاحظة المدرس: ${esc(d.feedback)}</span>`:'' }${d.essay&&d.mark!=null?ruler('rv'+i,d.max??5,d.mark):''}</p>`).join('')}</details>`:'';
 const questions=(list,type)=>list.map((x,i)=>`<fieldset class="box"><legend>${i+1}. ${esc(x.q)} <span class="tag">${x.points??1} درجة</span></legend>${x.options.length?x.options.map((o,j)=>`<label class="opt"><input type="radio" name="${type}${i}" value="${j}"> ${esc(o)}</label>`).join(''):`<textarea class="field" name="${type}${i}" maxlength="3000" placeholder="اكتب إجابتك (مقالي)"></textarea>`}</fieldset>`).join('');
 const revealed=new Set(); // "رقم الكورس:النوع" اللي الطالب فتحه
 const isRevealed=(id,type)=>revealed.has(id+':'+type);
@@ -697,25 +698,47 @@ const readDraft=()=>[...$('lessonArea').querySelectorAll('input[type=radio]:chec
 function writeDraft(draft){for(const [name,radio,text] of draft){const e=$('lessonArea').querySelector(`[name="${name}"]`+(radio!==null?`[value="${radio}"]`:''));if(!e)continue;if(radio!==null)e.checked=true;else e.value=text}}
 const waiting=x=>x?.details?.some(d=>d.essay&&d.mark==null)?'<p class="muted"><svg class="ic"><use href="#i-hourglass"/></svg> المقالي لسه ما اتصححش، الدرجة هتزيد بعد التصحيح.</p>':'';
 async function openCourse(id){
- const c=findCourse(id);if(!c)return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
+ const c=findCourse(id);if(!c)return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;activeAssessmentId=null;activeAssessment=null;
  if(profile?.role==='student'&&mine.includes(id))store.set('last-course:'+session.id,id);
- if($('studentModal').hidden)openStudent();
- studentTab('courses');$('myCoursesPane').hidden=true;$('lessonArea').hidden=false;
+ if($('studentModal').hidden)openStudent();studentTab('courses');$('myCoursesPane').hidden=true;$('lessonArea').hidden=false;
  if(!unlocked(id))return showLocked(c);
- const q='&order=id&course_id=eq.'+id;
- const [exam,lessons,hwQ,examQ,posts]=await Promise.all([rpc('exam_state',{c:id}),get('lessons','&order=position,id&course_id=eq.'+id),rpc('get_questions',{c:id,k:'hw'}),rpc('get_questions',{c:id,k:'exam'}),get('posts',q)]);
- shown={hw:hwQ,exam:examQ};
- const hw=results.find(r=>r.course_id===id&&r.kind==='hw'),tries=results.filter(r=>r.course_id===id&&r.kind==='exam');
- const pct=percent(lessons);
- const draft=$('lessonArea').dataset.course===String(id)?readDraft():[];
+ const [lectures,lessons,assessments,posts]=await Promise.all([
+  get('lectures','&course_id=eq.'+id+'&order=position,id'),
+  get('lessons','&course_id=eq.'+id+'&order=lecture_id,position,id'),
+  get('assessments','&course_id=eq.'+id+'&order=lecture_id,position,id'),
+  get('posts','&order=id&course_id=eq.'+id)
+ ]);
+ const pct=percent(lessons),draft=$('lessonArea').dataset.course===String(id)?readDraft():[];
  $('lessonArea').dataset.course=id;
- $('lessonArea').innerHTML=`<button class="secondary student-back" onclick="backToMyCourses()">العودة إلى كورساتي</button><h2>${esc(c.title)}</h2>${bypassBar(id)}<p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
- (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'خلصت الفيديو ✓':'خلصت الفيديو'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
- '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${fmt(hw.score)} من ${fmt(hw.total)}</b></p>`+waiting(hw)+review(hw):hwQ.length?(isRevealed(id,'hw')?testBody(hwQ,'hw','تسليم الواجب'):startButton('hw','ابدأ الواجب',hwQ.length)):empty('مفيش واجب لسه.'))+
- '<h3>الامتحان</h3>'+examSection(c,exam,examQ,tries)+
- '<h3>المناقشة</h3>'+posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()&&!preview?`<button onclick="deletePost(${p.id})">حذف</button>`:''}</div>`).join('')+`<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>`;
+ $('lessonArea').innerHTML='<button class="secondary student-back" onclick="backToMyCourses()">العودة إلى كورساتي</button><h2>'+esc(c.title)+'</h2>'+bypassBar(id)+'<p class="muted">إنجاز الفيديوهات '+lessons.filter(l=>done.includes(l.id)).length+'/'+lessons.length+'</p><progress max="100" value="'+pct+'"></progress><h3>المحاضرات</h3>'+
+ (lectures.map((lec,idx)=>{
+  const vids=lessons.filter(l=>l.lecture_id===lec.id),acts=assessments.filter(a=>a.lecture_id===lec.id);
+  return '<section class="progress-course"><h3>'+(idx+1)+'. '+esc(lec.title)+'</h3>'+
+   (vids.map((l,i)=>'<div class="course-line"><span>'+(i+1)+'. '+esc(l.title)+' '+(done.includes(l.id)?'✓':'')+'</span><span>'+(l.video_path?'<button onclick="watchUpload('+l.id+')">▶ مشاهدة</button> ':'')+(embedUrl(l.url)&&!l.video_path?'<button onclick="play('+l.id+')">▶ مشاهدة</button> ':'')+(!embedUrl(l.url)&&/^https?:\/\//i.test(l.url)?'<a class="tag" target="_blank" rel="noopener" href="'+esc(l.url)+'">فتح الرابط</a> ':'')+'<button onclick="toggleDone('+l.id+')">'+(done.includes(l.id)?'تمت المشاهدة ✓':'تمت المشاهدة')+'</button></span></div>'+(embedUrl(l.url)||l.video_path?'<div id="video'+l.id+'" data-url="'+esc(l.url)+'" data-path="'+esc(l.video_path||'')+'"></div>':'')).join('')||empty('لا توجد فيديوهات بعد.'))+
+   (acts.map(a=>{
+    const prior=results.filter(r=>r.assessment_id===a.id).sort((x,y)=>y.id-x.id),label=a.kind==='hw'?'الواجب':'الامتحان';
+    return '<div class="course-line"><span><b>'+label+':</b> '+esc(a.title)+' · '+(prior.length?'آخر نتيجة '+fmt(prior[0].score)+'/'+fmt(prior[0].total):'لم يتم الحل بعد')+'</span><button class="secondary" onclick="openAssessment('+a.id+')">'+(a.kind==='hw'?'فتح الواجب':'فتح الامتحان')+'</button></div>';
+   }).join(''))+(acts.length?'':empty('لا توجد تقييمات في هذه المحاضرة.'))+'</section>';
+ }).join('')||empty('لا توجد محاضرات بعد.'))+
+ '<h3>المناقشة</h3>'+posts.map(p=>'<div class="course-line"><span><b>'+esc(p.author)+':</b> '+esc(p.body)+'</span>'+(isAdmin()&&!preview?'<button onclick="deletePost('+p.id+')">حذف</button>':'')+'</div>').join('')+'<div class="row"><input id="postText" class="field" maxlength="1000" placeholder="اكتب سؤالك"><button class="secondary" onclick="addPost()">نشر</button></div>';
  writeDraft(draft);
- if(exam.remaining!=null&&examQ.length&&!preview)startClock(exam.remaining,id);else clearInterval(examClock);
+}
+async function openAssessment(id){
+ const a=(await get('assessments','&id=eq.'+id))[0];if(!a)return alert('التقييم غير موجود.');
+ activeAssessmentId=id;activeAssessment=a;const type=a.kind;
+ const [list,state]=await Promise.all([rpc('get_assessment_questions',{p_assessment_id:id}),type==='exam'?rpc('assessment_state',{p_assessment_id:id}):Promise.resolve({state:'open',remaining:null})]);
+ shown[type]=list;
+ const attempts=results.filter(r=>r.assessment_id===id).sort((x,y)=>y.id-x.id),prior=attempts[0];
+ const past=attempts.length?'<p class="muted">أعلى درجة: '+fmt(Math.max(...attempts.map(r=>r.score)))+'/'+fmt(prior.total)+'</p>'+review(prior):'';
+ let body='';
+ if(type==='hw'&&prior)body=past+waiting(prior);
+ else if(type==='exam'&&state.state==='early')body=past+empty('الامتحان هيفتح '+when(state.opens));
+ else if(type==='exam'&&state.state==='closed')body=past+empty('الامتحان اتقفل '+when(state.closes));
+ else if(type==='exam'&&state.state==='ready')body=past+'<p class="muted">'+(state.minutes?'المدة '+state.minutes+' دقيقة.':'الامتحان متاح.')+'</p><button class="primary" onclick="startExam()">ابدأ الامتحان</button>';
+ else if(!list.length)body=past+empty('لسه مفيش أسئلة.');
+ else body=past+(state.remaining!=null?'<p id="examTimer" class="limit"></p>':'')+testBody(list,type,type==='hw'?'تسليم الواجب':'تسليم الامتحان');
+ $('lessonArea').innerHTML='<button class="secondary student-back" onclick="openCourse('+opened+')">العودة إلى المحاضرة</button><h2>'+esc(a.title)+'</h2><p class="muted">'+(type==='hw'?'واجب':'امتحان')+'</p>'+body;
+ if(type==='exam'&&state.remaining!=null)startClock(state.remaining,opened);
 }
 async function toggleDone(l){
  if(blocked())return;
@@ -728,9 +751,10 @@ async function submitTest(type,timeUp){
   if(!x.options.length){const text=document.querySelector(`textarea[name="${type}${i}"]`).value.trim();if(!text&&!timeUp)return alert('جاوب على كل الأسئلة الأول.');answers[x.id]=text;continue}
   const a=document.querySelector(`input[name="${type}${i}"]:checked`);if(!a){if(timeUp)continue;return alert('جاوب على كل الأسئلة الأول.')}answers[x.id]=x.options[a.value]}
  if(type==='hw'&&!confirm('متأكد؟ الواجب بيتسلّم مرة واحدة.'))return;
- const score=await rpc('submit_test',{c:opened,k:type,answers});
- revealed.delete(opened+':'+type);$('lessonArea').dataset.course='';
- await load();await openCourse(opened);alert((timeUp?'الوقت خلص. ':'')+(preview?'(تجربة وهتتمسح بعد 10 دقايق) ':'')+'درجتك: '+score);
+ const score=activeAssessmentId?await rpc('submit_assessment',{p_assessment_id:activeAssessmentId,answers}):await rpc('submit_test',{c:opened,k:type,answers});
+ const submitted=activeAssessmentId;$('lessonArea').dataset.course='';
+ await load();await openCourse(opened);if(submitted)await openAssessment(submitted);
+ alert((timeUp?'الوقت خلص. ':'')+(preview?'(تجربة وهتتمسح بعد 10 دقايق) ':'')+'درجتك: '+score);
 }
 async function addPost(){if(blocked())return;const body=val('postText');if(!body)return;await add('posts',{course_id:opened,body});await openCourse(opened)}
 function route(){
@@ -906,7 +930,8 @@ function startClock(seconds,course){
 async function startExam(){
  if(blocked())return;
  if(!confirm('الوقت هيبدأ يتحسب دلوقتي ومش هيقف. تبدأ؟'))return;
- await rpc('start_exam',{c:opened});await openCourse(opened);$('examTimer')?.scrollIntoView();
+ if(activeAssessmentId)await rpc('start_assessment',{p_assessment_id:activeAssessmentId});else await rpc('start_exam',{c:opened});
+ if(activeAssessmentId)await openAssessment(activeAssessmentId);else await openCourse(opened);$('examTimer')?.scrollIntoView();
 }
 function examSection(c,x,list,tries){
  const best=tries.length?`<p class="muted">أعلى درجة: ${fmt(Math.max(...tries.map(r=>r.score)))} · محاولاتك: ${[...tries].sort((a,b)=>a.id-b.id).map(r=>`<bdi>${fmt(r.score)}/${fmt(r.total)}</bdi>`).join('، ')}</p>`:'';
@@ -918,19 +943,74 @@ function examSection(c,x,list,tries){
  if(!list.length)return past+empty('مفيش امتحان لسه.');
  // امتحان بوقت وشغال بالفعل يظهر على طول عشان العداد ماشي
  if(x.remaining==null&&!isRevealed(c.id,'exam'))return past+dates+startButton('exam','ابدأ الامتحان',list.length);
- return past+dates+(x.remaining!=null?'<p id="examTimer" class="limit" style="position:sticky;top:-26px;background:var(--bg);padding:8px 0"></p>':'')+testBody(list,'exam','صحّح الامتحان');
+ return past+dates+(x.remaining!=null?'<p id="legacyExamTimer" class="limit" style="position:sticky;top:-26px;background:var(--bg);padding:8px 0"></p>':'')+testBody(list,'exam','صحّح الامتحان');
 }
-function manage(id){fillExamSettings(findCourse(id));if(editing!==id||!$('qBlocks').children.length)resetBlocks();editing=id;$('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent()}
+function manage(id){
+ if(editing!==id||!$('qBlocks').children.length)resetBlocks();
+ editing=id;activeLecture=null;activeAssessmentId=null;activeAssessment=null;
+ $('contentHeading').textContent='محتوى: '+findCourse(id).title;$('contentModal').hidden=false;return renderContent();
+}
+async function addLecture(){
+ const title=val('lectureNewTitle');if(!title)return alert('اكتب اسم المحاضرة.');
+ try{
+  const l=await rpc('create_lecture',{p_course_id:editing,p_title:title});
+  activeLecture=l.id;$('lectureNewTitle').value='';await renderContent();
+ }catch(e){alert('تعذر إضافة المحاضرة: '+e.message)}
+}
+async function createAssessment(kind){
+ if(!activeLecture)return alert('اختار محاضرة الأول.');
+ const existing=await get('assessments','&lecture_id=eq.'+activeLecture+'&kind=eq.exam');
+ const title=val('assessmentTitle')||(kind==='hw'?'واجب المحاضرة':'امتحان '+(existing.length+1));
+ const minutes=digits(val('assessmentMinutes')),opens=val('assessmentOpens'),closes=val('assessmentCloses');
+ try{
+  const item=await rpc('create_assessment',{
+   p_lecture_id:activeLecture,p_kind:kind,p_title:title,
+   p_exam_minutes:kind==='exam'&&minutes?+minutes:null,
+   p_exam_opens:kind==='exam'&&opens?new Date(opens).toISOString():null,
+   p_exam_closes:kind==='exam'&&closes?new Date(closes).toISOString():null
+  });
+  activeAssessmentId=item.id;activeAssessment=item;$('assessmentTitle').value='';
+  await renderContent();
+ }catch(e){alert(kind==='hw'&&/homework already exists/.test(e.message)?'المحاضرة فيها واجب بالفعل.':'تعذر إنشاء التقييم: '+e.message)}
+}
+async function selectAssessment(){
+ activeAssessmentId=Number($('assessmentPick').value)||null;
+ activeAssessment=activeAssessmentId?(await get('assessments','&id=eq.'+activeAssessmentId))[0]||null:null;
+ if(activeAssessment){$('qType').value=activeAssessment.kind;resetBlocks();}
+ await renderContent();
+}
 async function renderContent(){
- const q='&order=id&course_id=eq.'+editing;
- const [lessons,qs,posts,codes]=await Promise.all([get('lessons','&order=position,id&course_id=eq.'+editing),get('questions',q),get('posts',q),isAdmin()?get('codes','&course_id=eq.'+editing):[]]);
+ const [lectures,posts,codes]=await Promise.all([
+  get('lectures','&course_id=eq.'+editing+'&order=position,id'),
+  get('posts','&order=id&course_id=eq.'+editing),
+  isAdmin()?get('codes','&course_id=eq.'+editing):[]
+ ]);
+ if(!lectures.length)return alert('الكورس محتاج محاضرة أولى. حدّث الصفحة أو تواصل مع الدعم.');
+ if(!lectures.some(l=>l.id===activeLecture))activeLecture=lectures[0].id;
+ const lecture=lectures.find(l=>l.id===activeLecture);
+ $('lectureAdminList').innerHTML=lectures.map(l=>'<button class="chip '+(l.id===activeLecture?'on':'')+'" onclick="activeLecture='+l.id+';activeAssessmentId=null;activeAssessment=null;renderContent()">'+esc(l.title)+'</button>').join('');
+ $('activeLectureHeading').textContent=lecture.title;
+ const [lessons,assessments]=await Promise.all([
+  get('lessons','&order=position,id&lecture_id=eq.'+activeLecture),
+  get('assessments','&order=position,id&lecture_id=eq.'+activeLecture)
+ ]);
  adminLessons=lessons;$('saveAllBtn').hidden=!lessons.some(l=>l.video_path);
- $('lessonAdminList').innerHTML=lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${i?`<button aria-label="لفوق" onclick="moveLesson(${l.id},-1)">▲</button> `:''}${i<lessons.length-1?`<button aria-label="لتحت" onclick="moveLesson(${l.id},1)">▼</button> `:''}${l.video_path?`<button onclick="saveVideo(${l.id})">⬇ حفظ</button> `:''}<button onclick="editLesson(${l.id})">تعديل</button> <button onclick="delItem('lessons',${l.id})">حذف</button></span></div>`).join('')||empty('لا توجد محاضرات.');
- $('qList').innerHTML=qs.map(x=>`<div class="course-line"><span>${x.kind==='hw'?'واجب':'امتحان'}${x.options.length?'':' (مقالي)'} · ${x.points??1} درجة: ${esc(x.q)}</span><span><button onclick="editQuestion(${x.id})">تعديل</button> <button onclick="delItem('questions',${x.id})">حذف</button></span></div>`).join('');
- $('postAdminList').innerHTML=posts.map(p=>`<div class="course-line"><span><b>${esc(p.author)}:</b> ${esc(p.body)}</span>${isAdmin()?`<button onclick="delItem('posts',${p.id})">حذف</button>`:''}</div>`).join('')||empty('لا توجد أسئلة.');
- await renderEssays();
- await renderReport();
- $('codeList').innerHTML=codes.map(c=>`<div class="course-line"><span class="code">${esc(c.code)}</span><span class="muted">${c.used_by?'مستخدم':'متاح'}</span></div>`).join('')||empty('لا توجد أكواد.');
+ $('lessonAdminList').innerHTML=lessons.map((l,i)=>'<div class="course-line"><span>'+(i+1)+'. '+esc(l.title)+'</span><span>'+
+  (l.video_path?'<button onclick="saveVideo('+l.id+')">⬇ حفظ</button> ':'')+
+  '<button onclick="editLesson('+l.id+')">تعديل</button> <button onclick="delItem(&quot;lessons&quot;,'+l.id+')">حذف</button></span></div>'
+ ).join('')||empty('لا توجد فيديوهات في هذه المحاضرة.');
+ $('assessmentPick').innerHTML=assessments.map(x=>'<option value="'+x.id+'">'+(x.kind==='hw'?'الواجب':'امتحان')+' — '+esc(x.title)+'</option>').join('');
+ if(!assessments.some(x=>x.id===activeAssessmentId))activeAssessmentId=assessments[0]?.id||null;
+ activeAssessment=assessments.find(x=>x.id===activeAssessmentId)||null;
+ $('assessmentPick').value=activeAssessmentId||'';
+ $('homeworkAddBtn').hidden=assessments.some(x=>x.kind==='hw');
+ $('qType').value=activeAssessment?.kind||'hw';
+ const qs=activeAssessment?await get('questions','&order=id&assessment_id=eq.'+activeAssessment.id):[];
+ $('qList').innerHTML=assessments.map(x=>'<div class="course-line"><span><b>'+(x.kind==='hw'?'الواجب':'امتحان')+':</b> '+esc(x.title)+'</span><span><button onclick="activeAssessmentId='+x.id+';renderContent()">فتح</button></span></div>').join('')||empty('أضف واجبًا أو امتحانًا للمحاضرة.');
+ $('qList').innerHTML+=qs.map(x=>'<div class="course-line"><span>'+(x.options.length?'اختيار':'مقالي')+' · '+(x.points??1)+' درجة: '+esc(x.q)+'</span><span><button onclick="editQuestion('+x.id+')">تعديل</button> <button onclick="delItem(&quot;questions&quot;,'+x.id+')">حذف</button></span></div>').join('');
+ $('postAdminList').innerHTML=posts.map(x=>'<div class="course-line"><span><b>'+esc(x.author)+':</b> '+esc(x.body)+'</span>'+(isAdmin()?'<button onclick="delItem(&quot;posts&quot;,'+x.id+')">حذف</button>':'')+'</div>').join('')||empty('لا توجد أسئلة.');
+ await renderEssays();await renderReport();
+ $('codeList').innerHTML=codes.map(x=>'<div class="course-line"><span class="code">'+esc(x.code)+'</span><span class="muted">'+(x.used_by?'مستخدم':'متاح')+'</span></div>').join('')||empty('لا توجد أكواد.');
 }
 async function renderReport(){
  const box=$('reportList');box.innerHTML=empty('لحظة...');
@@ -991,13 +1071,14 @@ function checkFiles(){
  note([...files.filter(f=>f.size>MAX_VIDEO).map(tooBig),...files.filter(f=>!['video/mp4','video/webm'].includes(vidType(f))).map(f=>`"${f.name}" مش MP4 أو WebM، فمش هينفع ينرفع.`)]);
 }
 async function addLesson(){
- const course=editing,title=val('lessonTitle'),url=val('lessonUrl'),files=[...$('lessonFile').files];
+ const course=editing,lecture=activeLecture,title=val('lessonTitle'),url=val('lessonUrl'),files=[...$('lessonFile').files];
+ if(!lecture)return alert('اختار محاضرة الأول.');
  if(!title&&!files.length)return alert('اكتب عنوان المحاضرة');
  if(url&&!/^https?:\/\//i.test(url))return alert('الرابط لازم يبدأ بـ http:// أو https://');
  const ok=files.filter(f=>['video/mp4','video/webm'].includes(vidType(f))&&f.size<=MAX_VIDEO),problems=[];
  checkFiles();
  if(files.length&&!ok.length&&!url)return alert('مفيش فيديو صالح للرفع. اقرأ الملاحظة الحمرا.');
- let position=((await get('lessons','&order=position.desc&limit=1&course_id=eq.'+course))[0]?.position??0);
+ let position=((await get('lessons','&order=position.desc&limit=1&lecture_id=eq.'+lecture))[0]?.position??0);
  const made=[];
  for(const [i,f] of (ok.length?ok:[null]).entries()){
   const base=f?.name.replace(/\.[^.]+$/,''),name=!title?base:ok.length>1?`${title} (${i+1})`:title;let video_path=null;
@@ -1005,7 +1086,7 @@ async function addLesson(){
    try{video_path=await uploadVideo(course,f)}
    catch(e){problems.push(`"${f.name}": ${/exceeded|too large|413/i.test(e.message)?'الملف أكبر من المسموح في الخطة.':/quota|storage/i.test(e.message)?'مساحة التخزين (1 جيجا) خلصت.':e.message}`);continue}
   }
-  try{await add('lessons',{course_id:course,title:name,url:ok.length>1?'':url,video_path,position:++position});made.push(name)}
+  try{await add('lessons',{course_id:course,lecture_id:lecture,title:name,url:ok.length>1?'':url,video_path,position:++position});made.push(name)}
   catch(e){await removeVideos([video_path]);problems.push(`"${name}": ${e.message}`)}
  }
  if(made.length){$('lessonTitle').value=$('lessonUrl').value='';}
@@ -1040,17 +1121,18 @@ function resetBlocks(){$('qBlocks').replaceChildren();for(let i=0;i<3;i++)addBlo
 const fourDifferent=o=>o.length===4&&o.every(Boolean)&&new Set(o).size===4;
 async function saveQuestions(){
  const course=editing,kind=$('qType').value,rows=[];
+ if(!activeAssessmentId||!activeAssessment)return alert('أنشئ أو اختار واجبًا أو امتحانًا أولًا.');
  for(const [i,d] of [...document.querySelectorAll('.qblock')].entries()){
   const q=d.querySelector('.qq').value.trim(),o=[...d.querySelectorAll('.qo')].map(x=>x.value.trim());
-  if(d.querySelector('.qt').value==='essay'){if(q)rows.push({course_id:course,kind,q,correct:'',options:[],points:+d.querySelector('.qp').textContent});continue}
-  if(!q&&!o.some(Boolean))continue; // سؤال فاضي خالص
-  if(!q||!fourDifferent(o))return alert(`سؤال ${i+1}: اكتب السؤال و4 اختيارات مختلفة.`);
-  rows.push({course_id:course,kind,points:+d.querySelector('.qp').textContent,q,correct:o[0],options:o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
+  if(d.querySelector('.qt').value==='essay'){if(q)rows.push({course_id:course,assessment_id:activeAssessmentId,kind,q,correct:'',options:[],points:+d.querySelector('.qp').textContent});continue}
+  if(!q&&!o.some(Boolean))continue;
+  if(!q||!fourDifferent(o))return alert('سؤال '+(i+1)+': اكتب السؤال و4 اختيارات مختلفة.');
+  rows.push({course_id:course,assessment_id:activeAssessmentId,kind,points:+d.querySelector('.qp').textContent,q,correct:o[0],options:o.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
  }
- const saved=await get('questions',`&course_id=eq.${course}&kind=eq.${kind}`);
- if(!rows.length||saved.length+rows.length<2)return alert('الواجب أو الامتحان لازم يكون مجموعة أسئلة (سؤالين على الأقل).');
- await add('questions',rows); // كلهم في طلب واحد
- resetBlocks();await renderContent();alert(`اتحفظ ${rows.length} سؤال.`);
+ const saved=await get('questions','&assessment_id=eq.'+activeAssessmentId);
+ if(!rows.length)return alert('أضف سؤالًا واحدًا على الأقل.');
+ await add('questions',rows);
+ resetBlocks();await renderContent();alert('اتحفظ '+rows.length+' سؤال.');
 }
 async function delItem(table,id){if(!confirm('متأكد من الحذف؟'))return;const old=table==='lessons'?await get('lessons','&id=eq.'+id):[];await del(table,'id=eq.'+id);await removeVideos(old.map(l=>l.video_path));await renderContent()}
 async function delMain(table,id){if(!confirm('متأكد من الحذف؟'))return;if(table==='teachers'&&courses.some(c=>c.teacher_id===id))return alert('المدرس ده ليه كورسات، احذفها الأول.');await del(table,'id=eq.'+id);await load();await renderAdmin()}
@@ -1090,7 +1172,7 @@ async function editMain(table,id){
  await patch(table,id,t?{name,bio:other}:{name,address:other});await load();await renderAdmin();
 }
 async function moveLesson(id,step){
- const list=await get('lessons','&order=position,id&course_id=eq.'+editing),i=list.findIndex(l=>l.id===id),j=i+step;
+ const list=await get('lessons','&order=position,id&lecture_id=eq.'+activeLecture),i=list.findIndex(l=>l.id===id),j=i+step;
  if(i<0||!list[j])return;
  [list[i],list[j]]=[list[j],list[i]];
  await Promise.all(list.map((l,n)=>l.position===n+1?null:patch('lessons',l.id,{position:n+1})));
@@ -1137,22 +1219,33 @@ async function addNews(){
 }
 async function deleteNews(id){if(!confirm('حذف الإعلان؟'))return;await del('announcements','id=eq.'+id);await reloadNews()}
 async function deletePost(id){if(!isAdmin()||!confirm('حذف التعليق؟'))return;await del('posts','id=eq.'+id);await openCourse(opened)}
+function essayCard(x,d,i,prefix){
+ const id=prefix+x.result_id+'_'+i;
+ return '<div class="box"><b>'+esc(x.full_name)+'</b> · '+(x.kind==='hw'?'واجب':'امتحان')+
+ '<p class="pre">'+esc(d.q)+'</p><p class="pre muted">'+esc(d.chosen)+'</p><p class="muted">الدرجة الكاملة: '+(d.max??5)+'</p>'+
+ ruler(id,d.max??5,0,x.result_id,i)+
+ '<label>ملاحظة للطالب (اختياري)<textarea class="field" id="feedback_'+id+'" maxlength="2000" rows="2" placeholder="اكتب ملاحظة تساعده يفهم الدرجة"></textarea></label>'+
+ '<button class="primary confirm" onclick="gradeEssay('+x.result_id+','+i+',\''+prefix+'\')">حفظ الدرجة والتعليق</button></div>';
+}
 async function renderEssays(){
  const rows=await rpc('pending_essays',{c:editing});
- $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('mark'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="primary confirm" onclick="gradeEssay(${x.result_id},${i})">تأكيد الدرجة: 0 من ${fmt(d.max??5)}</button></div>`:'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
+ $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?essayCard(x,d,i,'mark'):'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function renderEssaysAll(){
- const own=courses.filter(manages);
- const lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
- const html=own.map((c,n)=>{
-  const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?`<div class="box"><b>${esc(x.full_name)}</b> · ${x.kind==='hw'?'واجب':'امتحان'}<p class="pre">${esc(d.q)}</p><p class="pre muted">${esc(d.chosen)}</p><p class="muted">الدرجة الكاملة: ${d.max??5}</p>${ruler('gm'+x.result_id+'_'+i,d.max??5,0,x.result_id,i)}<button class="primary confirm" onclick="gradeEssay(${x.result_id},${i},'gm')">تأكيد الدرجة: 0 من ${fmt(d.max??5)}</button></div>`:''));
-  return items.length?`<h4>${esc(c.title)} <span class="tag">${items.length}</span></h4>`+items.join(''):'';
- }).join('');
+ const own=courses.filter(manages),lists=await Promise.all(own.map(c=>rpc('pending_essays',{c:c.id})));
+ const html=own.map((c,n)=>{const items=lists[n].flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?essayCard(x,d,i,'gm'):''));return items.length?'<h4>'+esc(c.title)+' <span class="tag">'+items.length+'</span></h4>'+items.join(''):''}).join('');
  $('essayAll').innerHTML=html||empty('مفيش إجابات مستنية تصحيح.');
 }
 async function gradeEssay(r,i,pre='mark'){
- await rpc('grade_essay',{r,i,mark:+$(`${pre}${r}_${i}`).dataset.v});
- await renderEssaysAll();if(!$('contentModal').hidden){await renderEssays();await renderReport()}
+ const el=$(pre+r+'_'+i);if(!el)return alert('الدرجة غير متاحة. حدّث قائمة التصحيح.');
+ const feedback=$('feedback_'+pre+r+'_'+i)?.value||'';
+ const button=el.parentElement?.nextElementSibling?.classList.contains('confirm')?el.parentElement.nextElementSibling:null;
+ if(button)button.disabled=true;
+ try{
+  const result=await rpc('grade_written_answer',{p_result_id:r,p_detail_index:i,p_mark:Number(el.dataset.v),p_feedback:feedback});
+  if(!result?.result_id)throw new Error('لم يرجع الخادم نتيجة التصحيح.');
+  await renderEssaysAll();if(!$('contentModal').hidden){await renderEssays();await renderReport();}
+ }catch(e){if(button)button.disabled=false;alert('لم يتم حفظ الدرجة: '+e.message)}
 }
 async function downloadBackup(){
  const data=await rpc('export_backup',{});

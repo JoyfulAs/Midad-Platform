@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 const html = readFileSync("index.html", "utf8");
 const migration = readFileSync("supabase/migrations/20261225123000_admin_tools_and_course_deletion.sql", "utf8");
+const learningMigration = readFileSync("supabase/migrations/20261225131500_course_lectures_assessments_and_written_grading.sql", "utf8");
 
 assert.match(html, /<meta name="viewport"/, "mobile viewport is required");
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
@@ -26,9 +27,13 @@ assert.match(html, /rpc\('admin_directory'/, "directory data must come from the 
 assert.match(html, /phone_masked/, "the directory must render masked phone numbers");
 assert.match(html, /father_phone_masked/, "the directory must render masked guardian numbers");
 assert.match(html, /class="student-workspace"/, "student area must be a full-page workspace, not a modal");
-for (const id of ["tabCourses", "tabProgress", "continueCard", "myCourses", "progressSummary", "progressCourses"]) assert.ok(ids.includes(id), "missing student feature: " + id);
+for (const id of ["tabCourses", "tabProgress", "continueCard", "myCourses", "progressSummary", "progressCourses", "myCoursesBtn", "lectureAdminList", "activeLectureHeading", "assessmentPick", "assessmentTitle"]) assert.ok(ids.includes(id), "missing student or lecture feature: " + id);
 assert.match(html, /store\.set\('last-course:'/,"last studied course should be saved for Continue");
-assert.match(html, /studentCounts\[id\]/, "student progress should use per-course assignment and exam counts");
+assert.match(html, /myAssessments\.filter\(a=>a\.kind==='exam'\)/, "progress should count individual lecture exams");
+assert.match(html, /rpc\('create_lecture'/, "teachers must be able to add lectures");
+assert.match(html, /rpc\('create_assessment'/, "teachers must be able to add lecture assessments");
+assert.match(html, /rpc\('submit_assessment'/, "students must submit a specific lecture assessment");
+assert.match(html, /rpc\('grade_written_answer'/, "written grading must save marks and feedback");
 
 for (const name of ["admin_dashboard_summary", "admin_course_delete_preview", "admin_directory", "admin_delete_course"]) {
   assert.ok(migration.includes("function public." + name), "missing database function " + name);
@@ -36,6 +41,12 @@ for (const name of ["admin_dashboard_summary", "admin_course_delete_preview", "a
 assert.match(migration, /if not public\.is_admin\(\) then[\s\S]*?raise exception 'admin only'/, "admin RPCs must enforce authorization");
 assert.match(migration, /revoke all on function public\.admin_delete_course[\s\S]*?from public, anon, authenticated/, "course deletion must not be executable by anonymous users");
 assert.match(migration, /•••••/, "phone values must be masked in SQL");
+for (const name of ["create_lecture", "create_assessment", "get_assessment_questions", "assessment_state", "start_assessment", "submit_assessment", "grade_written_answer"]) {
+  assert.ok(learningMigration.includes("function public." + name), "missing learning function " + name);
+}
+assert.match(learningMigration, /assessments_one_homework_per_lecture/, "each lecture must have at most one homework");
+assert.match(learningMigration, /courses_create_default_lecture/, "new courses must receive a default lecture");
+assert.match(learningMigration, /foreign key \(assessment_id, course_id, kind\)/, "assessment questions must be linked to the correct course and type");
 
 function luminance(hex) {
   const channels = hex.match(/[0-9a-f]{2}/gi).map((v) => parseInt(v, 16) / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
