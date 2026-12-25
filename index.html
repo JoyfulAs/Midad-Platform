@@ -1219,7 +1219,7 @@ async function addNews(){
 }
 async function deleteNews(id){if(!confirm('حذف الإعلان؟'))return;await del('announcements','id=eq.'+id);await reloadNews()}
 async function deletePost(id){if(!isAdmin()||!confirm('حذف التعليق؟'))return;await del('posts','id=eq.'+id);await openCourse(opened)}
-async function essayCard(x,d,i,prefix){
+function essayCard(x,d,i,prefix){
  const id=prefix+x.result_id+'_'+i;
  return '<div class="box"><b>'+esc(x.full_name)+'</b> · '+(x.kind==='hw'?'واجب':'امتحان')+
  '<p class="pre">'+esc(d.q)+'</p><p class="pre muted">'+esc(d.chosen)+'</p><p class="muted">الدرجة الكاملة: '+(d.max??5)+'</p>'+
@@ -1227,7 +1227,7 @@ async function essayCard(x,d,i,prefix){
  '<label>ملاحظة للطالب (اختياري)<textarea class="field" id="feedback_'+id+'" maxlength="2000" rows="2" placeholder="اكتب ملاحظة تساعده يفهم الدرجة"></textarea></label>'+
  '<button class="primary confirm" onclick="gradeEssay('+x.result_id+','+i+',\''+prefix+'\')">حفظ الدرجة والتعليق</button></div>';
 }
-function renderEssays(){
+async function renderEssays(){
  const rows=await rpc('pending_essays',{c:editing});
  $('essayList').innerHTML=rows.flatMap(x=>x.details.map((d,i)=>d.essay&&d.mark==null?essayCard(x,d,i,'mark'):'')).join('')||empty('مفيش إجابات مستنية تصحيح.');
 }
