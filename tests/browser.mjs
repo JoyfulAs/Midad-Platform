@@ -123,7 +123,7 @@ try {
     if (path === "/rest/v1/progress") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ lesson_id: 101 }] : []);
     if (path === "/rest/v1/results") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ id: 7, course_id: 31, assessment_id: 601, kind: "hw", score: 5, total: 5 }] : []);
     if (path === "/rest/v1/lectures") return reply(lectures.filter((x) => url.searchParams.get("course_id") === "eq." + x.course_id));
-    if (path === "/rest/v1/assessments") return reply(assessments.filter((x) => { const courseFilter = url.searchParams.get("course_id") || ""; const lectureFilter = url.searchParams.get("lecture_id") || ""; return courseFilter === "eq." + x.course_id || courseFilter.includes(String(x.course_id)) || lectureFilter === "eq." + x.lecture_id; }));
+    if (path === "/rest/v1/assessments") return reply(assessments.filter((x) => { const courseFilter = url.searchParams.get("course_id") || ""; const lectureFilter = url.searchParams.get("lecture_id") || ""; const idFilter = url.searchParams.get("id") || ""; return idFilter === "eq." + x.id || courseFilter === "eq." + x.course_id || courseFilter.includes(String(x.course_id)) || lectureFilter === "eq." + x.lecture_id; }));
     if (path === "/rest/v1/questions") return reply([]);
     if (path === "/rest/v1/lessons") return reply([{ id: 101, course_id: 31, lecture_id: 501, title: "Lesson One", position: 1, url: "", video_path: null }, { id: 102, course_id: 31, lecture_id: 501, title: "Lesson Two", position: 2, url: "", video_path: null }]);
     if (path === "/rest/v1/posts" || path === "/rest/v1/outlets" || path === "/rest/v1/announcements" || path === "/rest/v1/join_requests") return reply([]);
