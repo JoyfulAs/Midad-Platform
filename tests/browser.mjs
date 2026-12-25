@@ -164,7 +164,7 @@ try {
     window.alert = (message) => window.__alerts.push(String(message));
   });
   await studentPage.goto(baseUrl);
-  await studentPage.waitForSelector("#courseList .grade");
+  await studentPage.waitForFunction(() => document.getElementById("myCoursesBtn") && !document.getElementById("myCoursesBtn").hidden);
   assert.equal(await studentPage.locator("#myCoursesBtn").isHidden(), false, "students should have direct My Courses navigation");
   await studentPage.locator("#myCoursesBtn").click();
   await studentPage.waitForSelector("#studentModal.student-workspace:not([hidden])");
@@ -279,7 +279,7 @@ try {
   assert.equal(await teacherPage.locator('#panelNav button[data-view="usersView"]').isHidden(), true, "teachers must not see the account directory");
   assert.equal(await teacherPage.locator('#panelNav button[data-view="newCourseView"]').isHidden(), true, "teachers must not see admin-only course creation");
 
-  console.log("Browser smoke tests passed: mobile layout, search, dark-mode persistence, masked admin directory, staged course deletion, and teacher/admin separation.");
+  console.log("Browser smoke tests passed: mobile layout, year/teacher course selection, dark-mode persistence, masked admin directory, staged course deletion, and teacher/admin separation.");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
