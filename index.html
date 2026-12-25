@@ -200,19 +200,19 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 
 
 /* Dark mode refinement */
-body[data-theme="dark"]{color-scheme:dark;--bg:#0d1724;--surface:#142335;--surface2:#1c3044;--text:#f2f5f8;--muted:#b8c5d1;--line:#34495e;--pink:#dce8f1;--cyan:#e5b77f;--brand:#dce8f1;--brand-deep:#c7d8e5;--accent:#e5b77f;--focus:#f2c98f;--shadow:0 20px 55px rgba(0,0,0,.38)}
+body[data-theme="dark"]{color-scheme:dark;--bg:#050b13;--surface:#0b1521;--surface2:#111f2d;--text:#f1f5f9;--muted:#a9b8c7;--line:#26384a;--pink:#dce8f1;--cyan:#d9a96f;--brand:#dce8f1;--brand-deep:#c7d8e5;--accent:#d9a96f;--focus:#edc58e;--shadow:0 22px 60px rgba(0,0,0,.52)}
 body[data-theme="dark"] header{background:color-mix(in srgb,var(--bg) 92%,transparent);border-color:var(--line)}
-body[data-theme="dark"] .hero-art{background:radial-gradient(circle at 75% 18%,#e5b77f20,transparent 42%),linear-gradient(145deg,#172a3d,#101d2b);border-color:#40566a}
-body[data-theme="dark"] .hero-art:before{border-color:#e5b77f55}body[data-theme="dark"] .hero-art:after{border-color:#dce8f125}
-body[data-theme="dark"] .hero-card{background:#1b2d40;border-color:#40566a;color:var(--text);box-shadow:0 22px 48px #0006}
-body[data-theme="dark"] .hero-card>span,body[data-theme="dark"] .hero-card>small{color:var(--muted)}body[data-theme="dark"] .hero-rules i{background:#52677a}
+body[data-theme="dark"] .hero-art{background:radial-gradient(circle at 75% 18%,#d9a96f18,transparent 42%),linear-gradient(145deg,#0b1723,#060d16);border-color:#2a3e52}
+body[data-theme="dark"] .hero-art:before{border-color:#d9a96f42}body[data-theme="dark"] .hero-art:after{border-color:#dce8f118}
+body[data-theme="dark"] .hero-card{background:#0d1a28;border-color:#2b4054;color:var(--text);box-shadow:0 22px 48px #0008}
+body[data-theme="dark"] .hero-card>span,body[data-theme="dark"] .hero-card>small{color:var(--muted)}body[data-theme="dark"] .hero-rules i{background:#354b60}
 body[data-theme="dark"] .grade,body[data-theme="dark"] .feature,body[data-theme="dark"] .box,body[data-theme="dark"] details{background:var(--surface);border-color:var(--line);color:var(--text)}
 body[data-theme="dark"] .grade:hover{border-color:#e5b77f88}body[data-theme="dark"] .feature .emoji{background:#e5b77f1c;color:var(--accent)}
 body[data-theme="dark"] .tag{background:#e5b77f24;color:#f1c58f}
 body[data-theme="dark"] .modal-card,body[data-theme="dark"] .panel-nav,body[data-theme="dark"] .a11y-panel{background:var(--surface);border-color:var(--line);color:var(--text)}
 body[data-theme="dark"] .close{background:var(--surface2);border:1px solid var(--line);color:var(--text)}
-body[data-theme="dark"] .field,body[data-theme="dark"] .search,body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#102031;color:var(--text);border-color:#40566a;color-scheme:dark}
-body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#9eafbd;opacity:1}
+body[data-theme="dark"] .field,body[data-theme="dark"] .search,body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#07111b;color:var(--text);border-color:#2a4054;color-scheme:dark}
+body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#91a3b4;opacity:1}
 body[data-theme="dark"] .iconbtn,body[data-theme="dark"] .secondary,body[data-theme="dark"] .course-line button,body[data-theme="dark"] .panel-nav button,body[data-theme="dark"] .a11y-panel button{background:var(--surface2);border-color:var(--line);color:var(--text)}
 body[data-theme="dark"] .primary,body[data-theme="dark"] .login,body[data-theme="dark"] .chip.on,body[data-theme="dark"] .stepno,body[data-theme="dark"] .panel-nav button[aria-current]{background:var(--brand);border-color:var(--brand);color:#122438}
 body[data-theme="dark"] .primary:hover,body[data-theme="dark"] .login:hover{background:var(--brand-deep);border-color:var(--brand-deep);color:#102235}
@@ -236,6 +236,11 @@ body.high-contrast[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface2:#f2f2f
 body.high-contrast[data-theme="dark"] .hero-art,body.high-contrast[data-theme="dark"] .hero-card{background:#fff;border:2px solid #000;color:#000;box-shadow:none}
 body.high-contrast[data-theme="dark"] .field,body.high-contrast[data-theme="dark"] .search,body.high-contrast[data-theme="dark"] input,body.high-contrast[data-theme="dark"] select,body.high-contrast[data-theme="dark"] textarea{background:#fff;color:#000;border-color:#000}
 body.high-contrast[data-theme="dark"] .primary,body.high-contrast[data-theme="dark"] .login,body.high-contrast[data-theme="dark"] .chip.on{background:#000;color:#fff;border-color:#000}
+ .student-workspace{position:fixed;inset:0;z-index:15;overflow-y:auto;background:var(--bg);color:var(--text);padding:clamp(18px,4vw,42px) 18px calc(36px + env(safe-area-inset-bottom))}
+.student-workspace[hidden]{display:none}.student-shell{width:min(1040px,100%);margin:0 auto}.student-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 26px;border-bottom:1px solid var(--line);margin-bottom:24px}.student-top h1{font-size:clamp(25px,4vw,36px);margin:4px 0 0;line-height:1.5}.student-kicker{color:var(--accent);font-size:12px;font-weight:800}.student-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}.student-tabs .chip{min-width:110px}.student-code{margin:0 0 22px}.student-code .field{margin:0}.student-course-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.student-course-card h3{margin:0;font-size:17px}.student-course-card p{margin:4px 0;color:var(--muted);font-size:13px}.student-course-card progress{grid-column:1/-1}.student-course-card button{grid-row:1/3;grid-column:2}.continue-card{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;margin:0 0 28px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--accent) 8%,var(--surface))}.continue-card h3{margin:3px 0;font-size:18px}.continue-card p{margin:0;color:var(--muted);font-size:12px}.progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}.progress-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px}.progress-card strong{display:block;font-size:13px;color:var(--muted)}.progress-card b{display:block;font-size:27px;margin:5px 0}.progress-card progress{height:9px}.progress-course{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px;margin:12px 0}.progress-course h3{margin:0 0 12px}.student-progress-row{display:grid;grid-template-columns:100px minmax(0,1fr) 52px;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.student-progress-row progress{height:8px}.student-back{margin-bottom:18px}.student-workspace .box{margin:16px 0}.student-workspace .section-head{margin-top:18px}
+body[data-theme="dark"] .continue-card{background:#08131e;border-color:#2b4054}
+body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{background:#0b1521;border-color:#26384a}
+@media(max-width:650px){.student-top{align-items:flex-start;flex-direction:column}.student-top>button{width:100%}.progress-grid{grid-template-columns:1fr}.continue-card{align-items:flex-start;flex-direction:column}.continue-card button{width:100%}.student-course-card{grid-template-columns:minmax(0,1fr)}.student-course-card button{grid-row:auto;grid-column:1;width:100%}.student-progress-row{grid-template-columns:80px minmax(0,1fr) 42px;gap:8px;font-size:12px}}
 </style>
 </head>
 <body data-theme="light">
@@ -317,21 +322,18 @@ body.high-contrast[data-theme="dark"] .primary,body.high-contrast[data-theme="da
  <small id="authMsg" class="muted">اختار كلمة سر مش بتستخدمها في مواقع تانية.</small>
 </div></div>
 
-<div id="studentModal" class="modal" hidden><div class="modal-card wide">
- <button class="close" onclick="closeModal('studentModal')">×</button>
- <h2>مساحة الطالب</h2><p id="studentWelcome" class="muted"></p>
- <div class="chips"><button class="chip" id="tabCourses" onclick="studentTab(false)"><svg class="ic"><use href="#i-book"/></svg> كورساتي</button><button class="chip" id="tabAccount" onclick="studentTab(true)"><svg class="ic"><use href="#i-user"/></svg> حسابي</button></div>
- <div class="box" id="fatherBox" hidden><p><b>لازم تضيف رقم موبايل الأب عشان تكمل.</b></p><div class="row"><input id="fatherAdd" class="field" inputmode="tel" placeholder="رقم موبايل الأب"><button class="primary" onclick="saveFather()">حفظ</button></div></div>
- <div id="coursesPane">
- <div class="row"><input id="codeInput" class="field code" placeholder="MG-XXXXXX"><button class="primary" onclick="redeem()">تفعيل الكود</button></div>
- <h3>كورساتي</h3><div id="myCourses"></div><div id="lessonArea"></div>
+<div id="studentModal" class="student-workspace" hidden>
+ <div class="student-shell">
+  <div class="student-top"><div><span class="student-kicker">مساحتك التعليمية</span><h1 id="studentWelcome">مساحة الطالب</h1></div><button class="secondary" onclick="closeStudentWorkspace()">العودة للمنصة</button></div>
+  <div class="box" id="fatherBox" hidden><p><b>لازم تضيف رقم موبايل الأب عشان تكمل.</b></p><div class="row"><input id="fatherAdd" class="field" inputmode="tel" placeholder="رقم موبايل الأب"><button class="primary" onclick="saveFather()">حفظ</button></div></div>
+  <nav class="student-tabs" aria-label="مساحة الطالب"><button class="chip on" id="tabCourses" onclick="studentTab('courses')">كورساتي</button><button class="chip" id="tabProgress" onclick="studentTab('progress')">التقدم</button><button class="chip" id="tabAccount" onclick="studentTab('account')">حسابي</button></nav>
+  <div id="coursesPane"><div class="student-code row"><input id="codeInput" class="field code" placeholder="MG-XXXXXX" aria-label="كود الاشتراك"><button class="primary" onclick="redeem()">تفعيل الكود</button></div>
+   <div id="myCoursesPane"><div id="continueCard"></div><div class="section-head"><div><h2>كورساتي</h2><p>كل الكورسات اللي أنت مشترك فيها.</p></div></div><div id="myCourses"></div></div><div id="lessonArea" hidden></div>
+  </div>
+  <div id="progressPane" hidden><div class="section-head"><div><h2>التقدم</h2><p>متابعة إنجازك في المحاضرات والواجبات والامتحانات.</p></div></div><div id="progressSummary" class="progress-grid"></div><div id="progressCourses"></div></div>
+  <div id="accountPane" hidden><div id="accountInfo"></div><details><summary>تغيير كلمة السر</summary><input id="newPass" class="field" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة (8 على الأقل)"><input id="newPass2" class="field" type="password" autocomplete="new-password" placeholder="اكتبها تاني"><button class="secondary" onclick="changePassword()">حفظ</button></details><p><button class="secondary" onclick="logout()">تسجيل الخروج</button></p></div>
  </div>
- <div id="accountPane" hidden>
-  <div id="accountInfo"></div>
- <details><summary>تغيير كلمة السر</summary><input id="newPass" class="field" type="password" autocomplete="new-password" placeholder="كلمة السر الجديدة (8 على الأقل)"><input id="newPass2" class="field" type="password" autocomplete="new-password" placeholder="اكتبها تاني"><button class="secondary" onclick="changePassword()">حفظ</button></details>
-  <p><button class="secondary" onclick="logout()">تسجيل الخروج</button></p>
- </div>
-</div></div>
+</div>
 
 <div id="teacherModal" class="modal" hidden><div class="modal-card wide">
  <button class="close" onclick="closeModal('teacherModal')">×</button>
@@ -439,7 +441,7 @@ const empty=t=>`<p class="muted">${t}</p>`;
 const price=c=>c.price===0?'مجاني':c.price+' جنيه';
 const store={get(k){try{return JSON.parse(localStorage.getItem('almagic_'+k))}catch{return null}},set(k,v){try{localStorage.setItem('almagic_'+k,JSON.stringify(v))}catch{}}};
 
-let news=[],preview=false,editingCourse=null,myLessons=[],lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
+let news=[],preview=false,editingCourse=null,myLessons=[],studentCounts={},lastReport=[],session=store.get('auth'),profile=null,teachers=[],courses=[],outlets=[],mine=[],done=[],results=[];
 let stageFilter='',teacherFilter=0,editing=null,opened=null,regMode=false,shown={hw:[],exam:[]};
 
 function setSession(d){session=d?{access:d.access_token,refresh:d.refresh_token,id:d.user.id}:null;store.set('auth',session)}
@@ -465,7 +467,7 @@ window.addEventListener('unhandledrejection',e=>alert('حصلت مشكلة: '+e.
 
 const findCourse=id=>courses.find(c=>c.id===id);
 const tname=id=>teachers.find(t=>t.id===id)?.name||'—';
-const closeModal=id=>$(id).hidden=true;
+const closeModal=id=>{const el=$(id);if(el)el.hidden=true;if(id==='studentModal')document.body.classList.remove('student-mode')};
 const isAdmin=()=>profile?.role==='admin';
 const isHead=()=>isAdmin()&&profile.is_head===true; // الحماية الفعلية في قاعدة البيانات
 const manages=c=>isAdmin()||(profile?.role==='teacher'&&teachers.find(t=>t.id===c.teacher_id)?.user_id===profile.id);
@@ -476,7 +478,7 @@ async function load(){
 }
 async function loadData(){
  [teachers,courses,outlets]=await Promise.all([get('teachers','&order=id'),get('courses','&order=id'),get('outlets','&order=id')]);
- profile=null;mine=[];done=[];results=[];myLessons=[];
+ profile=null;mine=[];done=[];results=[];myLessons=[];studentCounts={};
  if(session){
   profile=(await get('profiles','&id=eq.'+session.id))[0]||null;
   if(profile){
@@ -484,6 +486,10 @@ async function loadData(){
    const [e,p,r]=await Promise.all([get('enrollments',own),get('progress',own),get('results',own)]);
    mine=e.map(x=>x.course_id);done=p.map(x=>x.lesson_id);results=r;
    if(mine.length)myLessons=await get('lessons',`&course_id=in.(${mine.join(',')})`);
+    if(mine.length&&profile.role==='student'){
+     const counts=await Promise.all(mine.map(async id=>{try{return [id,await rpc('course_counts',{c:id})]}catch{return [id,null]}}));
+     studentCounts=Object.fromEntries(counts);
+    }
   }
  }
  if(!isAdmin())preview=false;
@@ -516,11 +522,11 @@ const unlocked=id=>preview?bypassed.has(id):mine.includes(id);
 function toggleBypass(id){bypassed.has(id)?bypassed.delete(id):bypassed.add(id);return openCourse(id)}
 const bypassBar=id=>preview?`<div class="box"><p class="muted">${bypassed.has(id)?'بتشوف الكورس كطالب مشترك.':'بتشوف الكورس كطالب مش مشترك.'}</p><button class="secondary" onclick="toggleBypass(${id})">${bypassed.has(id)?'<svg class="ic"><use href="#i-lock"/></svg> Unbypass':'<svg class="ic"><use href="#i-unlock"/></svg> Bypass'}</button></div>`:'';
 async function showLocked(c){
- clearInterval(examClock);
- const n=await rpc('course_counts',{c:c.id});
- $('lessonArea').dataset.course='';
- $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(c.id)}<div class="box"><p><svg class="ic"><use href="#i-lock"/></svg> المحتوى بيتفتح للمشتركين بس.</p><p><svg class="ic"><use href="#i-video"/></svg> محاضرات: <b>${n.lessons}</b></p><p><svg class="ic"><use href="#i-edit"/></svg> أسئلة الواجب: <b>${n.hw}</b></p><p><svg class="ic"><use href="#i-flask"/></svg> أسئلة الامتحان: <b>${n.exam}</b></p>${price(c)==='مجاني'?'':`<p class="muted">اكتب كود الاشتراك في الخانة اللي فوق وفعّله عشان تفتح الكورس. (${price(c)})</p>`}</div>`;
+ clearInterval(examClock);const n=await rpc('course_counts',{c:c.id});
+ $('myCoursesPane').hidden=true;$('lessonArea').hidden=false;$('lessonArea').dataset.course='';
+ $('lessonArea').innerHTML=`<button class="secondary student-back" onclick="backToMyCourses()">العودة إلى كورساتي</button><h2>${esc(c.title)}</h2>${bypassBar(c.id)}<div class="box"><p><svg class="ic"><use href="#i-lock"/></svg> المحتوى بيتفتح للمشتركين بس.</p><p>محاضرات: <b>${n.lessons}</b></p><p>أسئلة الواجب: <b>${n.hw}</b></p><p>أسئلة الامتحان: <b>${n.exam}</b></p>${price(c)==='مجاني'?'':`<p class="muted">اكتب كود الاشتراك في الخانة اللي فوق وفعّله عشان تفتح الكورس. (${price(c)})</p>`}</div>`;
 }
+
 const blocked=()=>{if(preview)alert('أنت في وضع المعاينة، مفيش حاجة بتتسجل.');return preview};
 function setStage(i){stageFilter=i<0?'':STAGES[i];renderCourses()}
 function setTeacher(id){teacherFilter=id;renderCourses();$('courses').scrollIntoView({behavior:'smooth'})}
@@ -545,7 +551,7 @@ function authTab(mode){
  $('tabReg').classList.toggle('on',regMode);$('tabLogin').classList.toggle('on',!regMode&&!teacher);$('tabTeacher').classList.toggle('on',teacher);
 }
 function openTeacherRequest(){authTab('teacher');$('authModal').hidden=false}
-function openAuth(){if(profile){openStudent();return studentTab(true)}authTab(false);$('authModal').hidden=false}
+function openAuth(){if(profile){openStudent();return studentTab('account')}authTab(false);$('authModal').hidden=false}
 async function submitAuth(){
  const phone=digits(val('authPhone')).replace(/@.*$/,''),password=$('authPass').value,msg=t=>$('authMsg').textContent=t;
  if(!PHONE_RE.test(phone))return msg('الرقم لازم يبدأ بـ 011 أو 012 أو 015 ويكون 11 رقم.');
@@ -584,11 +590,13 @@ async function changePassword(){
  $('newPass').value=$('newPass2').value='';alert('اتغيرت كلمة السر.');
 }
 async function logout(){await api('/auth/v1/logout',{method:'POST'}).catch(()=>{});setSession(null);opened=null;revealed.clear();$('lessonArea').innerHTML='';$('lessonArea').dataset.course='';['studentModal','teacherModal','contentModal','courseModal'].forEach(closeModal);preview=false;await load()}
-function studentTab(account){
- $('coursesPane').hidden=account;$('accountPane').hidden=!account;
- $('tabAccount').classList.toggle('on',account);$('tabCourses').classList.toggle('on',!account);
- if(account)renderAccount();
+function studentTab(tab='courses'){
+ const account=tab==='account',progress=tab==='progress';
+ $('coursesPane').hidden=tab!=='courses';$('progressPane').hidden=!progress;$('accountPane').hidden=!account;
+ $('tabAccount').classList.toggle('on',account);$('tabCourses').classList.toggle('on',tab==='courses');$('tabProgress').classList.toggle('on',progress);
+ if(account)renderAccount();if(progress)renderProgress();
 }
+
 function renderAccount(){
  const roles={student:'طالب',teacher:'مدرس',admin:isHead()?'الأدمن الرئيسي':'أدمن'};
  const rows=[['الاسم',profile.full_name],['رقم الموبايل',profile.phone],['موبايل الأب',profile.father_phone],['الصف',stageName(profile.stage)],['المحافظة',profile.gov],['نوع الحساب',roles[profile.role]]];
@@ -596,10 +604,14 @@ function renderAccount(){
 }
 function openStudent(){
  if(!profile)return alert('بيانات حسابك مش مكتملة. اخرج وادخل تاني أو كلم الدعم.');
- $('studentModal').hidden=false;
+ $('studentModal').hidden=false;document.body.classList.add('student-mode');
  $('studentWelcome').textContent=`أهلاً ${profile.full_name} — ${stageName(profile.stage)} — ${profile.gov||''}`;
- $('fatherBox').hidden=!needsFather();$('lessonArea').innerHTML='';$('newPass').value=$('newPass2').value='';studentTab(false);renderMine();
+ $('fatherBox').hidden=!needsFather();$('lessonArea').innerHTML='';$('lessonArea').hidden=true;$('myCoursesPane').hidden=false;
+ $('newPass').value=$('newPass2').value='';studentTab('courses');renderMine();
 }
+function closeStudentWorkspace(){closeModal('studentModal')}
+function backToMyCourses(){clearInterval(examClock);$('lessonArea').hidden=true;$('myCoursesPane').hidden=false;$('lessonArea').innerHTML='';$('lessonArea').dataset.course='';renderMine();window.scrollTo(0,0)}
+
 const percent=list=>list.length?Math.round(list.filter(l=>done.includes(l.id)).length/list.length*100):0;
 // رابط التضمين لفيديوهات يوتيوب وجوجل درايف فقط
 function embedUrl(url){
@@ -624,9 +636,30 @@ async function saveFather(){
  if(!PHONE_RE.test(p)||p===profile.phone)return alert('اكتب رقم موبايل الأب صحيح، ومختلف عن رقمك.');
  await rpc('set_father_phone',{p});await load();openStudent();
 }
+function lastStudiedCourse(){const saved=Number(store.get('last-course:'+session?.id));return mine.includes(saved)?saved:mine[0]}
 function renderMine(){
- $('myCourses').innerHTML=courses.filter(c=>canOpen(c.id)).map(c=>`<div class="course-line"><b>${esc(c.title)}</b><span class="muted">${percent(myLessons.filter(l=>l.course_id===c.id))}%</span><button onclick="openCourse(${c.id})">فتح</button><progress max="100" value="${percent(myLessons.filter(l=>l.course_id===c.id))}"></progress></div>`).join('')||empty('لسه ما اشتركتش في أي كورس.');
+ const enrolled=courses.filter(c=>mine.includes(c.id)),last=lastStudiedCourse(),course=findCourse(last);
+ $('continueCard').innerHTML=course?`<div class="continue-card"><div><p>كمّل من حيث توقفت</p><h3>${esc(course.title)}</h3><p>${percent(myLessons.filter(l=>l.course_id===course.id))}% من المحاضرات مكتمل</p></div><button class="primary" onclick="openCourse(${course.id})">متابعة التعلم</button></div>`:'';
+ $('myCourses').innerHTML=enrolled.map(c=>{
+  const lessons=myLessons.filter(l=>l.course_id===c.id),count=studentCounts[c.id]||{};
+  const hwDone=results.some(r=>r.course_id===c.id&&r.kind==='hw'),examDone=results.some(r=>r.course_id===c.id&&r.kind==='exam');
+  return `<article class="student-course-card"><div><h3>${esc(c.title)}</h3><p>${esc(tname(c.teacher_id))} · ${stageName(c.stage)}</p><p>المحاضرات ${lessons.filter(l=>done.includes(l.id)).length}/${lessons.length} · الواجب ${count.hw>0?(hwDone?'تم':'لم يُسلّم'):'لا يوجد'} · الامتحان ${count.exam>0?(examDone?'تم':'لم يُحل'):'لا يوجد'}</p></div><button class="secondary" onclick="openCourse(${c.id})">فتح الكورس</button><progress max="100" value="${percent(lessons)}" aria-label="إنجاز المحاضرات"></progress></article>`;
+ }).join('')||empty('لسه ما اشتركتش في أي كورس.');
 }
+function renderProgress(){
+ const enrolled=courses.filter(c=>mine.includes(c.id)),lessonTotal=myLessons.length,lessonDone=myLessons.filter(l=>done.includes(l.id)).length;
+ const hwTotal=mine.filter(id=>(studentCounts[id]?.hw||0)>0).length,hwDone=mine.filter(id=>results.some(r=>r.course_id===id&&r.kind==='hw')).length;
+ const examTotal=mine.filter(id=>(studentCounts[id]?.exam||0)>0).length,examDone=mine.filter(id=>results.some(r=>r.course_id===id&&r.kind==='exam')).length;
+ const card=(label,finished,total)=>`<article class="progress-card"><strong>${label}</strong><b dir="ltr">${finished}/${total}</b><progress max="${Math.max(total,1)}" value="${finished}" aria-label="${label}"></progress><small class="muted">${total?Math.round(finished/total*100)+'%':'لا يوجد محتوى بعد'}</small></article>`;
+ $('progressSummary').innerHTML=card('المحاضرات المكتملة',lessonDone,lessonTotal)+card('الواجبات المسلّمة',hwDone,hwTotal)+card('الامتحانات المنجزة',examDone,examTotal);
+ $('progressCourses').innerHTML=enrolled.map(c=>{
+  const lessons=myLessons.filter(l=>l.course_id===c.id),ld=lessons.filter(l=>done.includes(l.id)).length,count=studentCounts[c.id],hw=count?.hw>0,exam=count?.exam>0;
+  const hd=results.some(r=>r.course_id===c.id&&r.kind==='hw'),ed=results.some(r=>r.course_id===c.id&&r.kind==='exam');
+  const row=(label,d,t)=>`<div class="student-progress-row"><span>${label}</span><progress max="${Math.max(t,1)}" value="${d}"></progress><bdi dir="ltr">${d}/${t}</bdi></div>`;
+  return `<article class="progress-course"><h3>${esc(c.title)}</h3>${row('المحاضرات',ld,lessons.length)}${row('الواجب',hw?(hd?1:0):0,hw?1:0)}${row('الامتحان',exam?(ed?1:0):0,exam?1:0)}</article>`;
+ }).join('')||empty('اشترك في كورس عشان يظهر تقدمك هنا.');
+}
+
 async function enroll(id){
  if(!profile)return openAuth();
  openStudent();$('lessonArea').innerHTML='';
@@ -665,6 +698,9 @@ function writeDraft(draft){for(const [name,radio,text] of draft){const e=$('less
 const waiting=x=>x?.details?.some(d=>d.essay&&d.mark==null)?'<p class="muted"><svg class="ic"><use href="#i-hourglass"/></svg> المقالي لسه ما اتصححش، الدرجة هتزيد بعد التصحيح.</p>':'';
 async function openCourse(id){
  const c=findCourse(id);if(!c)return;if(needsFather())return alert('ضيف رقم موبايل الأب الأول.');opened=id;
+ if(profile?.role==='student'&&mine.includes(id))store.set('last-course:'+session.id,id);
+ if($('studentModal').hidden)openStudent();
+ studentTab('courses');$('myCoursesPane').hidden=true;$('lessonArea').hidden=false;
  if(!unlocked(id))return showLocked(c);
  const q='&order=id&course_id=eq.'+id;
  const [exam,lessons,hwQ,examQ,posts]=await Promise.all([rpc('exam_state',{c:id}),get('lessons','&order=position,id&course_id=eq.'+id),rpc('get_questions',{c:id,k:'hw'}),rpc('get_questions',{c:id,k:'exam'}),get('posts',q)]);
@@ -673,7 +709,7 @@ async function openCourse(id){
  const pct=percent(lessons);
  const draft=$('lessonArea').dataset.course===String(id)?readDraft():[];
  $('lessonArea').dataset.course=id;
- $('lessonArea').innerHTML=`<h2>${esc(c.title)}</h2>${bypassBar(id)}<p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
+ $('lessonArea').innerHTML=`<button class="secondary student-back" onclick="backToMyCourses()">العودة إلى كورساتي</button><h2>${esc(c.title)}</h2>${bypassBar(id)}<p class="muted">إنجازك ${pct}%</p><progress max="100" value="${pct}"></progress><h3>المحاضرات</h3>`+
  (lessons.map((l,i)=>`<div class="course-line"><span>${i+1}. ${esc(l.title)}</span><span>${l.video_path?`<button onclick="watchUpload(${l.id})">▶ الفيديو</button> `:''}${embedUrl(l.url)&&!l.video_path?`<button onclick="play(${l.id})">▶ مشاهدة</button> `:/^https?:\/\//i.test(l.url)?`<a class="tag" target="_blank" rel="noopener" href="${esc(l.url)}">فتح الرابط</a> `:''}<button onclick="toggleDone(${l.id})">${done.includes(l.id)?'خلصت الفيديو ✓':'خلصت الفيديو'}</button></span></div>`+(embedUrl(l.url)||l.video_path?`<div id="video${l.id}" data-url="${esc(l.url)}" data-path="${esc(l.video_path||'')}"></div>`:'')).join('')||empty('لسه مفيش محاضرات.'))+
  '<h3>الواجب (محاولة واحدة)</h3>'+(hw?`<p>سلّمت الواجب: <b>${fmt(hw.score)} من ${fmt(hw.total)}</b></p>`+waiting(hw)+review(hw):hwQ.length?(isRevealed(id,'hw')?testBody(hwQ,'hw','تسليم الواجب'):startButton('hw','ابدأ الواجب',hwQ.length)):empty('مفيش واجب لسه.'))+
  '<h3>الامتحان</h3>'+examSection(c,exam,examQ,tries)+
