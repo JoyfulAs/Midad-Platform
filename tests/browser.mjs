@@ -113,7 +113,7 @@ try {
   assert.equal(await page.locator("#courseList .grade").count(), 0, "course search should show no matches");
   await page.locator("#themeBtn").click();
   assert.equal(await page.locator("body").getAttribute("data-theme"), "dark", "dark mode should switch on");
-  assert.equal(await page.evaluate(() => localStorage.getItem("almagic_theme")), "dark", "dark mode should persist");
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("almagic_theme"))), "dark", "dark mode should persist");
   const widthCheck = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   assert.ok(widthCheck, "mobile homepage should not overflow horizontally");
   await page.reload();
