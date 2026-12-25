@@ -35,7 +35,6 @@ try {
   const page = await context.newPage();
   await page.addInitScript(() => {
     localStorage.removeItem("almagic_auth");
-    localStorage.removeItem("almagic_theme");
     window.__alerts = [];
     window.alert = (message) => window.__alerts.push(String(message));
   });
