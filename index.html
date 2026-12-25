@@ -270,12 +270,9 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
  <div id="loadError" class="box" role="alert" hidden><p>ما قدرناش نحمّل البيانات. اتأكد من النت وحاول تاني.</p><button class="secondary" onclick="load()">إعادة المحاولة</button></div>
  <div id="newsList"></div>
  <section id="courses">
-  <div class="section-head"><div><h2>المواد والكورسات</h2><p>اختار السنة الدراسية، وبعدها المدرس عشان تشوف كورساته.</p></div></div>
-  <div class="row" style="margin-bottom:18px">
-   <label style="flex:1;min-width:220px">السنة الدراسية<select class="field" id="yearPicker" onchange="setStage(this.value)"><option value="">اختار السنة</option></select></label>
-   <label style="flex:1;min-width:220px">المدرس<select class="field" id="teacherPicker" onchange="setTeacher(this.value)" disabled><option value="">اختار السنة أولًا</option></select></label>
-  </div>
-  <div class="grades" id="courseList"><p class="muted">اختار السنة والمدرس لعرض الكورسات.</p></div>
+  <div class="section-head"><div><h2>المواد والكورسات</h2><p>اختار صفك عشان تشوف كل الكورسات المتاحة فيه.</p></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="grades" id="courseList"><p class="muted">بنحمّل الكورسات...</p></div>
  </section>
  <section id="teachers"><div class="section-head"><div><h2>المعلّمون</h2><p>اضغط على المدرس عشان تشوف كورساته.</p></div></div><div class="grades" id="teacherList"></div></section>
  <section id="how"><div class="section-head"><div><h2>كيف تبدأ؟</h2></div></div><div class="steps">
@@ -495,6 +492,7 @@ async function loadData(){
   }
  }
  if(!isAdmin())preview=false;
+ stageFilter=STAGES.includes(profile?.stage)?profile.stage:'';
  applyRole();
  renderTeachers();renderCourses();renderOutlets();
  news=await get('announcements','&order=id.desc&limit=50').catch(()=>[]);renderNews();
@@ -503,7 +501,7 @@ $('themeBtn').onclick=()=>{const d=document.body.dataset.theme==='dark';document
 if(store.get('theme')==='dark'){document.body.dataset.theme='dark';$('themeBtn').innerHTML='<svg class="ic"><use href="#i-sun"/></svg>'}
 const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
 $('authStage').innerHTML=$('newStage').innerHTML=$('eStage').innerHTML=stageOpts;
-$('yearPicker').innerHTML='<option value="">اختار السنة</option>'+stageOpts;
+
 $('authGov').innerHTML=$('oGov').innerHTML=opts(GOVS);
 $('govFilter').innerHTML='<option value="">كل المحافظات</option>'+opts(GOVS);
 
@@ -533,31 +531,16 @@ async function showLocked(c){
 
 const blocked=()=>{if(preview)alert('أنت في وضع المعاينة، مفيش حاجة بتتسجل.');return preview};
 function setStage(value){
- stageFilter=STAGES.includes(value)?value:'';
- teacherFilter=0;
+ const next=STAGES.includes(value)?value:'';
+ if(!next||next===stageFilter)return;
+ if(stageFilter&&next!==stageFilter&&!confirm('تغيير السنة الدراسية؟ هتتغير قائمة الكورسات المعروضة للسنة الجديدة.'))return;
+ stageFilter=next;
  renderCourses();
-}
-function setTeacher(value){
- teacherFilter=Number(value)||0;
- renderCourses();
- $('courses').scrollIntoView({behavior:'smooth'});
 }
 function renderCourses(){
- const year=$('yearPicker'),teacher=$('teacherPicker');
- if(year)year.value=stageFilter;
- if(teacher){
-  const available=teachers.filter(t=>courses.some(c=>c.teacher_id===t.id&&(!stageFilter||c.stage===stageFilter)));
-  teacher.innerHTML='<option value="">اختار المدرس</option>'+available.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
-  teacher.disabled=!stageFilter||!available.length;
-  if(teacherFilter&&available.some(t=>t.id===teacherFilter))teacher.value=String(teacherFilter);
-  else teacherFilter=0;
- }
- if(!stageFilter||!teacherFilter){
-  $('courseList').innerHTML=empty(!stageFilter?'اختار السنة الدراسية أولًا.':'اختار المدرس لعرض كورساته.');
-  return;
- }
- const list=courses.filter(c=>c.stage===stageFilter&&c.teacher_id===teacherFilter);
- $('courseList').innerHTML=list.map(c=>`<article class="grade">${isAdmin()&&!preview?`<button class="edit-course" onclick="editCourse(${c.id})"><svg class="ic"><use href="#i-edit"/></svg> تعديل الكورس</button>`:''}<span class="num">${stageName(c.stage)} · ${esc(tname(c.teacher_id))}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><span class="tag">${price(c)}</span><button class="primary" onclick="enroll(${c.id})">${canOpen(c.id)?'ادخل الكورس':'اشترك الآن'}</button></article>`).join('')||empty('المدرس ده مضاف له كورسات تانية، لكن مفيش كورس متاح للسنة المختارة.');
+ $('chips').innerHTML=['الكل',...STAGES].map((s,i)=>\`<button class="chip \${(i?s:'')===stageFilter?'on':''}" onclick="setStage('\${i?s:''}')">\${i?stageName(s):'الكل'}</button>\`).join('');
+ const list=courses.filter(c=>!stageFilter||c.stage===stageFilter);
+ $('courseList').innerHTML=list.map(c=>\`<article class="grade">\${isAdmin()&&!preview?\`<button class="edit-course" onclick="editCourse(\${c.id})"><svg class="ic"><use href="#i-edit"/></svg> تعديل الكورس</button>\`:''}<span class="num">\${stageName(c.stage)} · \${esc(tname(c.teacher_id))}</span><h3>\${esc(c.title)}</h3><p>\${esc(c.description)}</p><span class="tag">\${price(c)}</span><button class="primary" onclick="enroll(\${c.id})">\${canOpen(c.id)?'ادخل الكورس':'اشترك الآن'}</button></article>\`).join('')||empty('مفيش كورسات متاحة في السنة المختارة.');
 }
 function renderTeachers(){
  $('teacherList').innerHTML=teachers.map(t=>{
