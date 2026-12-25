@@ -39,9 +39,9 @@ try {
     window.__alerts = [];
     window.alert = (message) => window.__alerts.push(String(message));
   });
-  await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
-  await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
-  await page.route(supabaseOrigin + "/**", async (route) => {
+  await context.route("https://fonts.googleapis.com/**", (route) => route.abort());
+  await context.route("https://fonts.gstatic.com/**", (route) => route.abort());
+  await context.route(supabaseOrigin + "/**", async (route) => {
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;
