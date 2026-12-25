@@ -138,6 +138,7 @@ try {
   assert.match(directoryText, /012•••••456/, "directory should show masked guardian phone");
   assert.doesNotMatch(directoryText, /01111111111|01222222222/, "directory must not show full phone numbers");
 
+  await adminPage.locator("#teacherModal .menu-btn").click();
   await adminPage.locator('#panelNav button[data-view="coursesView"]').click();
   await adminPage.locator("#adminCourses button.danger-btn").click();
   await adminPage.waitForSelector("#deleteCourseModal:not([hidden])");
