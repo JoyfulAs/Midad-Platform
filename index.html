@@ -232,6 +232,10 @@ body[data-theme="dark"] .warning-panel{background:#382b1e;border-color:#8d6b43;c
 .directory-contact bdi{font-family:monospace;direction:ltr;unicode-bidi:embed}
 @media(max-width:560px){.directory-row{grid-template-columns:1fr}.directory-contact{text-align:start}}
 
+body.high-contrast[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface2:#f2f2f2;--text:#000;--muted:#202020;--line:#555;--pink:#000;--cyan:#6b3900;--brand:#000;--brand-deep:#000;--accent:#6b3900;--focus:#000;--shadow:none}
+body.high-contrast[data-theme="dark"] .hero-art,body.high-contrast[data-theme="dark"] .hero-card{background:#fff;border:2px solid #000;color:#000;box-shadow:none}
+body.high-contrast[data-theme="dark"] .field,body.high-contrast[data-theme="dark"] .search,body.high-contrast[data-theme="dark"] input,body.high-contrast[data-theme="dark"] select,body.high-contrast[data-theme="dark"] textarea{background:#fff;color:#000;border-color:#000}
+body.high-contrast[data-theme="dark"] .primary,body.high-contrast[data-theme="dark"] .login,body.high-contrast[data-theme="dark"] .chip.on{background:#000;color:#fff;border-color:#000}
 </style>
 </head>
 <body data-theme="light">
@@ -371,7 +375,7 @@ body[data-theme="dark"] .warning-panel{background:#382b1e;border-color:#8d6b43;c
   <p class="muted">الأدمن الرئيسي بس هو اللي يضيف أو يشيل أدمن. الأدمن يقدر يتحكم في المنصة كلها، فضيف بس اللي بتثق فيه (لازم يكون عامل حساب الأول).</p>
   <div class="row" id="adminForm"><input id="adminPhone" class="field" inputmode="tel" placeholder="رقم موبايل الحساب"><button class="primary" onclick="makeAdmin()">خليه أدمن</button></div>
   <div id="adminList"></div></div>
- <div class="view adminOnly" id="usersView" hidden><h3>الحسابات المسجلة</h3><p class="muted">عرض إداري للحسابات وآخر تسجيل دخول. الأرقام مخفية جزئياً لحماية بيانات الطلاب وأولياء الأمور؛ هذه القائمة لا تعرض الحالة اللحظية للاتصال.</p><div class="row"><input id="directorySearch" class="field" type="search" placeholder="ابحث بالاسم"><button class="secondary" onclick="loadDirectory(true)">بحث</button></div><p id="directoryMeta" class="muted" aria-live="polite"></p><div id="directoryList"></div><div class="row"><button class="secondary" id="directoryPrev" onclick="changeDirectoryPage(-1)" disabled>السابق</button><button class="secondary" id="directoryNext" onclick="changeDirectoryPage(1)" disabled>التالي</button></div></div>
+ <div class="view adminOnly" id="usersView" hidden><h3>الحسابات المسجلة</h3><p class="muted">عرض إداري للحسابات وآخر تسجيل دخول. الأرقام مخفية جزئياً لحماية بيانات الطلاب وأولياء الأمور؛ هذه القائمة لا تعرض الحالة اللحظية للاتصال.</p><div class="row"><input id="directorySearch" class="field" type="search" aria-label="ابحث بالاسم" placeholder="ابحث بالاسم"><button class="secondary" onclick="loadDirectory(true)">بحث</button></div><p id="directoryMeta" class="muted" aria-live="polite"></p><div id="directoryList"></div><div class="row"><button class="secondary" id="directoryPrev" onclick="changeDirectoryPage(-1)" disabled>السابق</button><button class="secondary" id="directoryNext" onclick="changeDirectoryPage(1)" disabled>التالي</button></div></div>
  <div class="view" id="passView" hidden><h3>تغيير كلمة سر حساب</h3><p class="muted">اتأكد من هوية صاحب الحساب قبل التغيير.</p><div class="row"><input id="rPhone" class="field" inputmode="tel" placeholder="رقم الموبايل"><input id="rPass" class="field" dir="ltr" autocomplete="off" placeholder="كلمة سر جديدة (8 على الأقل)"><button class="secondary" onclick="resetPassword()">تغيير</button></div></div>
 </div></div>
 
@@ -825,16 +829,18 @@ async function confirmDeleteCourse(){
  if(!isAdmin()||!pendingDeleteCourse||!deleteCoursePreview)return;
  validateDeleteTeacher();if($('deleteFinalBtn').disabled)return;
  $('deleteFinalBtn').disabled=true;
+ let result;
  try{
-  const result=await rpc('admin_delete_course',{p_course_id:pendingDeleteCourse,p_teacher_confirmation:$('deleteTeacherInput').value.trim(),p_snapshot:deleteCoursePreview.snapshot});
+  result=await rpc('admin_delete_course',{p_course_id:pendingDeleteCourse,p_teacher_confirmation:$('deleteTeacherInput').value.trim(),p_snapshot:deleteCoursePreview.snapshot});
   if(!result?.deleted)throw new Error('لم يؤكد الخادم حذف الكورس.');
-  const paths=Array.isArray(result.video_paths)?result.video_paths:[];
-  const cleanup=await Promise.all(paths.map(async path=>{try{await api('/storage/v1/object/videos/'+filePath(path),{method:'DELETE'});return null}catch(e){return e.message}}));
-  const failed=cleanup.filter(Boolean).length;
-  closeModal('deleteCourseModal');pendingDeleteCourse=null;deleteCoursePreview=null;
-  await load();await renderAdmin();
-  alert(failed?`تم حذف الكورس وبياناته من قاعدة البيانات، لكن تعذر حذف ${failed} ملف فيديو من التخزين. يحتاج مراجعة إدارية.`:'تم حذف الكورس ومحتواه وبياناته المرتبطة بنجاح.');
- }catch(e){$('deleteFinalBtn').disabled=false;alert('لم يتم الحذف: '+e.message)}
+ }catch(e){$('deleteFinalBtn').disabled=false;alert('لم يتم الحذف: '+e.message);return}
+ const paths=Array.isArray(result.video_paths)?result.video_paths:[];
+ const cleanup=await Promise.all(paths.map(async path=>{try{await api('/storage/v1/object/videos/'+filePath(path),{method:'DELETE'});return null}catch(e){return e.message}}));
+ const failed=cleanup.filter(Boolean).length;
+ closeModal('deleteCourseModal');pendingDeleteCourse=null;deleteCoursePreview=null;
+ await load();
+ try{await renderAdmin()}catch(e){alert('تم حذف الكورس من قاعدة البيانات، لكن تعذر تحديث لوحة التحكم. أعد تحميل الصفحة.');return}
+ alert(failed?'تم حذف الكورس من قاعدة البيانات، لكن تعذر حذف '+failed+' ملف فيديو من التخزين. يحتاج مراجعة إدارية.':'تم حذف الكورس ومحتواه وبياناته المرتبطة بنجاح.');
 }
 async function addOutlet(){if(!val('oName')||!val('oAddr'))return alert('اكتب الاسم والعنوان');const o={gov:$('oGov').value,name:val('oName')},a=val('oAddr');
  try{await add('outlets',{...o,address:a})}catch(e){if(!/address/.test(e.message))throw e;await add('outlets',{...o,addr:a})}$('oName').value=$('oAddr').value='';await load();await renderAdmin();alert('تمت إضافة المنفذ.')}
