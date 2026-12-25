@@ -255,7 +255,7 @@ body[data-theme="dark"] .progress-card,body[data-theme="dark"] .progress-course{
    <button type="button" id="a11yFont" aria-pressed="false" onclick="toggleA11yPreference('large-text','a11yFont')">تكبير النص</button>
    <button type="button" id="a11yContrast" aria-pressed="false" onclick="toggleA11yPreference('high-contrast','a11yContrast')">تباين أعلى</button>
    <button type="button" id="a11yMotion" aria-pressed="false" onclick="toggleA11yPreference('reduce-motion','a11yMotion')">تقليل الحركة</button>
-  </div><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
+  </div><button class="iconbtn" id="myCoursesBtn" hidden onclick="openStudent();studentTab('courses')">كورساتي</button><button class="iconbtn" id="previewBtn" hidden onclick="setPreview(true)" title="عرض الموقع كطالب"><svg class="ic"><use href="#i-eye"/></svg> كطالب</button><button class="iconbtn" id="adminBtn" hidden onclick="openTeacher()">لوحة المدرس</button><button class="login" id="accountBtn" onclick="openAuth()">حسابي</button></div>
 </div></header>
 <main class="wrap" id="mainContent" tabindex="-1">
  <div class="hero">
@@ -505,6 +505,7 @@ $('authGov').innerHTML=$('oGov').innerHTML=opts(GOVS);
 $('govFilter').innerHTML='<option value="">كل المحافظات</option>'+opts(GOVS);
 
 function applyRole(){
+ $('myCoursesBtn').hidden=preview||profile?.role!=='student';
  $('adminBtn').hidden=preview||!['admin','teacher'].includes(profile?.role);
  $('previewBtn').hidden=preview||!isAdmin();
  $('previewBar').hidden=!preview;
