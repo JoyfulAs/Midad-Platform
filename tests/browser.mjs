@@ -21,8 +21,13 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const address = server.address();
 const baseUrl = "http://127.0.0.1:" + address.port;
 const supabaseOrigin = "https://ckmduzjyuzhdfmdkijea.supabase.co";
-let courseDeleted = false;
+let courseDeleted = false, pendingGraded = false;
 const rpcCalls = [];
+const lectures = [{ id: 501, course_id: 31, title: "Lecture One", position: 1 }];
+const assessments = [
+  { id: 601, course_id: 31, lecture_id: 501, kind: "hw", title: "Homework One", position: 1 },
+  { id: 602, course_id: 31, lecture_id: 501, kind: "exam", title: "Exam One", position: 1, exam_minutes: 20, exam_opens: null, exam_closes: null }
+];
 
 const teacher = { id: 9, user_id: "teacher-uuid", name: "Teacher Demo", bio: "Teacher bio" };
 const course = { id: 31, teacher_id: 9, title: "Math Basics", description: "Practice course", stage: "أولى ثانوي", price: 0 };
@@ -59,6 +64,25 @@ try {
     });
     if (method === "OPTIONS") return route.fulfill({ status: 204, headers });
     if (path === "/rest/v1/rpc/course_counts") return reply({ lessons: 2, hw: 1, exam: 1 });
+    if (path === "/rest/v1/rpc/get_assessment_questions") return reply([]);
+    if (path === "/rest/v1/rpc/assessment_state") return reply({ state: "ready", remaining: null, minutes: 20, opens: null, closes: null });
+    if (path === "/rest/v1/rpc/create_lecture") {
+      const lecture = { id: 502, course_id: 31, title: request.postDataJSON().p_title, position: 2 };
+      lectures.push(lecture); return reply(lecture);
+    }
+    if (path === "/rest/v1/rpc/create_assessment") {
+      const body = request.postDataJSON();
+      const assessment = { id: assessments.length + 603, course_id: 31, lecture_id: body.p_lecture_id, kind: body.p_kind, title: body.p_title, position: 1 };
+      assessments.push(assessment); return reply(assessment);
+    }
+    if (path === "/rest/v1/rpc/pending_essays") return reply(pendingGraded ? [] : [{
+      result_id: 77, full_name: "Student Demo", kind: "hw",
+      details: [{ q: "Explain your answer", essay: true, max: 2, chosen: "Because it follows the rule.", mark: null }]
+    }]);
+    if (path === "/rest/v1/rpc/grade_written_answer") {
+      const body = request.postDataJSON(); rpcCalls.push({ name: "grade_written_answer", body }); pendingGraded = true;
+      return reply({ result_id: body.p_result_id, score: body.p_mark, total: 2, mark: body.p_mark, feedback: body.p_feedback });
+    }
     if (path === "/rest/v1/rpc/exam_state") return reply({ state: "ready", remaining: null, minutes: 30, opens: null, closes: null });
     if (path === "/rest/v1/rpc/get_questions") return reply([]);
     if (path === "/rest/v1/rpc/admin_dashboard_summary") return reply({ accounts: 2, students: 1, teachers: 1, enrollments: 1, used_codes: 0, total_codes: 0 });
@@ -97,8 +121,11 @@ try {
     if (path === "/rest/v1/courses") return reply(courseDeleted ? [] : [course]);
     if (path === "/rest/v1/enrollments") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ course_id: 31 }] : []);
     if (path === "/rest/v1/progress") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ lesson_id: 101 }] : []);
-    if (path === "/rest/v1/results") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ id: 7, course_id: 31, kind: "hw", score: 5, total: 5 }] : []);
-    if (path === "/rest/v1/lessons") return reply([{ id: 101, course_id: 31, title: "Lesson One", position: 1, url: "", video_path: null }, { id: 102, course_id: 31, title: "Lesson Two", position: 2, url: "", video_path: null }]);
+    if (path === "/rest/v1/results") return reply(url.searchParams.get("user_id") === "eq.student-uuid" ? [{ id: 7, course_id: 31, assessment_id: 601, kind: "hw", score: 5, total: 5 }] : []);
+    if (path === "/rest/v1/lectures") return reply(lectures.filter((x) => url.searchParams.get("course_id") === "eq." + x.course_id));
+    if (path === "/rest/v1/assessments") return reply(assessments.filter((x) => url.searchParams.get("course_id") === "eq." + x.course_id || url.searchParams.get("lecture_id") === "eq." + x.lecture_id));
+    if (path === "/rest/v1/questions") return reply([]);
+    if (path === "/rest/v1/lessons") return reply([{ id: 101, course_id: 31, lecture_id: 501, title: "Lesson One", position: 1, url: "", video_path: null }, { id: 102, course_id: 31, lecture_id: 501, title: "Lesson Two", position: 2, url: "", video_path: null }]);
     if (path === "/rest/v1/posts" || path === "/rest/v1/outlets" || path === "/rest/v1/announcements" || path === "/rest/v1/join_requests") return reply([]);
     if (path === "/rest/v1/profiles") {
       const id = url.searchParams.get("id");
@@ -136,7 +163,8 @@ try {
   });
   await studentPage.goto(baseUrl);
   await studentPage.waitForSelector("#courseList .grade");
-  await studentPage.locator("#accountBtn").click();
+  assert.equal(await studentPage.locator("#myCoursesBtn").isHidden(), false, "students should have direct My Courses navigation");
+  await studentPage.locator("#myCoursesBtn").click();
   await studentPage.waitForSelector("#studentModal.student-workspace:not([hidden])");
   assert.equal(await studentPage.locator("#studentModal").evaluate((el) => el.classList.contains("modal")), false, "student area must not be a modal");
   assert.equal(await studentPage.locator("#myCourses .student-course-card").count(), 1, "My courses should list enrolled courses only");
@@ -174,6 +202,31 @@ try {
   assert.match(directoryText, /012•••••456/, "directory should show masked guardian phone");
   assert.doesNotMatch(directoryText, /01111111111|01222222222/, "directory must not show full phone numbers");
 
+  await adminPage.locator("#teacherModal .menu-btn").click();
+  await adminPage.locator('#panelNav button[data-view="coursesView"]').click();
+  await adminPage.locator("#adminCourses button").first().click();
+  await adminPage.waitForSelector("#contentModal:not([hidden])");
+  assert.match(await adminPage.locator("#lectureAdminList").innerText(), /Lecture One/, "course manager should show its default lecture");
+  await adminPage.locator("#lectureNewTitle").fill("Lecture Two");
+  await adminPage.locator("#lectureAdminList").locator("xpath=..").locator("button").last().click();
+  assert.match(await adminPage.locator("#lectureAdminList").innerText(), /Lecture Two/, "teachers/admins should add lectures");
+  await adminPage.locator("#assessmentTitle").fill("Homework Two");
+  await adminPage.locator("#homeworkAddBtn").click();
+  assert.equal(await adminPage.locator("#homeworkAddBtn").isHidden(), true, "a lecture must not allow a second homework");
+  await adminPage.locator("#assessmentTitle").fill("Exam Two");
+  await adminPage.locator('#contentModal button:has-text("امتحان جديد")').click();
+  assert.equal(assessments.filter((x) => x.lecture_id === 502 && x.kind === "exam").length, 1, "lectures should support multiple exam assessments");
+  await adminPage.locator("#contentModal .close").click();
+  await adminPage.locator("#teacherModal .menu-btn").click();
+  await adminPage.locator('#panelNav button[data-view="essaysView"]').click();
+  await adminPage.waitForSelector("#essayAll .ruler");
+  await adminPage.locator("#gm77_0 .rt[data-v='1.5']").click();
+  await adminPage.locator("#feedback_gm77_0").fill("Clear explanation.");
+  await adminPage.locator("#essayAll button.confirm").click();
+  await adminPage.waitForFunction(() => window.__alerts.length === 0);
+  const gradeCall = rpcCalls.find((call) => call.name === "grade_written_answer");
+  assert.equal(gradeCall?.body.p_mark, 1.5, "written grading should submit the selected half-point mark");
+  assert.equal(gradeCall?.body.p_feedback, "Clear explanation.", "written grading should save teacher feedback");
   await adminPage.locator("#teacherModal .menu-btn").click();
   await adminPage.locator('#panelNav button[data-view="coursesView"]').click();
   await adminPage.locator("#adminCourses button.danger-btn").click();
