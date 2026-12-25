@@ -1059,19 +1059,24 @@ load();
 <script>
 (function(){
  const byId=id=>document.getElementById(id);
+ const getPref=key=>{try{return localStorage.getItem("midad-a11y-"+key)}catch{return null}};
+ const setPref=(key,value)=>{try{localStorage.setItem("midad-a11y-"+key,value)}catch{}};
  const prefs=[["large-text","a11yFont"],["high-contrast","a11yContrast"],["reduce-motion","a11yMotion"]];
  prefs.forEach(([key,id])=>{
-  const enabled=localStorage.getItem("midad-a11y-"+key)==="1";
-  document.body.classList.toggle(key,enabled);byId(id)?.setAttribute("aria-pressed",String(enabled));
+  const enabled=getPref(key)==="1";
+  document.body.classList.toggle(key,enabled);
+  byId(id)?.setAttribute("aria-pressed",String(enabled));
  });
  window.toggleA11yPanel=function(force){
   const panel=byId("a11yPanel"),button=byId("a11yToggle");if(!panel||!button)return;
   const open=typeof force==="boolean"?force:panel.hidden;
-  panel.hidden=!open;button.setAttribute("aria-expanded",String(open));if(open)panel.querySelector("button")?.focus();
+  panel.hidden=!open;button.setAttribute("aria-expanded",String(open));
+  if(open)panel.querySelector("button")?.focus();
+  else button.focus();
  };
  window.toggleA11yPreference=function(key,id){
   const enabled=!document.body.classList.contains(key);
-  document.body.classList.toggle(key,enabled);localStorage.setItem("midad-a11y-"+key,enabled?"1":"0");
+  document.body.classList.toggle(key,enabled);setPref(key,enabled?"1":"0");
   byId(id)?.setAttribute("aria-pressed",String(enabled));
  };
  document.addEventListener("click",event=>{
@@ -1088,26 +1093,30 @@ load();
  ["authPhone","joinPhone","fatherPhone"].forEach(id=>byId(id)?.setAttribute("autocomplete","tel-national"));
  byId("authPass")?.setAttribute("autocomplete","current-password");
  ["newPass","newPass2"].forEach(id=>byId(id)?.setAttribute("autocomplete","new-password"));
- const modals=[...document.querySelectorAll(".modal")];
- modals.forEach(modal=>{
+ [...document.querySelectorAll(".modal")].forEach(modal=>{
   modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
   const heading=modal.querySelector("h2");
   if(heading){if(!heading.id)heading.id=modal.id+"-title";modal.setAttribute("aria-labelledby",heading.id);}
   const close=modal.querySelector(".close");
   if(close&&!close.hasAttribute("aria-label"))close.setAttribute("aria-label","إغلاق "+(heading?.textContent.trim()||"النافذة"));
  });
- let returnFocus=null;
  const observer=new MutationObserver(records=>records.forEach(record=>{
   const modal=record.target;if(!modal.matches?.(".modal"))return;
-  if(!modal.hidden&&!modal.dataset.a11yActive){
-   modal.dataset.a11yActive="1";returnFocus=document.activeElement;
+  if(!modal.hidden&&!modal.dataset.midadA11yActive){
+   modal.dataset.midadA11yActive="1";modal._midadReturnFocus=document.activeElement;
    modal.querySelector(".close,button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])")?.focus({preventScroll:true});
-  }else if(modal.hidden&&modal.dataset.a11yActive){
-   delete modal.dataset.a11yActive;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+  }else if(modal.hidden&&modal.dataset.midadA11yActive){
+   delete modal.dataset.midadA11yActive;
+   if(modal._midadReturnFocus?.isConnected)modal._midadReturnFocus.focus({preventScroll:true});
+   delete modal._midadReturnFocus;
   }
  }));
  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
  document.addEventListener("keydown",event=>{
+  const panel=byId("a11yPanel");
+  if(event.key==="Escape"&&panel&&!panel.hidden&&!document.querySelector(".modal:not([hidden])")){
+   window.toggleA11yPanel(false);return;
+  }
   if(event.key!=="Tab")return;
   const modal=[...document.querySelectorAll(".modal:not([hidden])")].at(-1);if(!modal)return;
   const items=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.closest("[hidden]")&&el.getClientRects().length);
