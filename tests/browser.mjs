@@ -214,7 +214,8 @@ try {
   await adminPage.waitForSelector("#contentModal:not([hidden])");
   assert.match(await adminPage.locator("#lectureAdminList").innerText(), /Lecture One/, "course manager should show its default lecture");
   await adminPage.locator("#lectureNewTitle").fill("Lecture Two");
-  await adminPage.locator("#lectureAdminList").locator("xpath=..").locator("button").last().click();
+  await adminPage.locator('#contentModal button:has-text("إضافة محاضرة")').click();
+  await adminPage.waitForFunction(() => document.getElementById("lectureAdminList").innerText.includes("Lecture Two"));
   assert.match(await adminPage.locator("#lectureAdminList").innerText(), /Lecture Two/, "teachers/admins should add lectures");
   await adminPage.locator("#assessmentTitle").fill("Homework Two");
   await adminPage.locator("#homeworkAddBtn").click();
