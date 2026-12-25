@@ -1,6 +1,6 @@
-create schema if not exists private;
+create schema if not exists midad_private;
 
-create table if not exists private.admin_audit (
+create table if not exists midad_private.admin_audit (
   id bigint generated always as identity primary key,
   actor_id uuid not null,
   action text not null,
@@ -10,9 +10,35 @@ create table if not exists private.admin_audit (
   created_at timestamptz not null default now()
 );
 
-alter table private.admin_audit enable row level security;
-revoke all on schema private from public, anon, authenticated;
-revoke all on table private.admin_audit from public, anon, authenticated;
+alter table midad_private.admin_audit enable row level security;
+revoke all on schema midad_private from public, anon, authenticated;
+revoke all on table midad_private.admin_audit from public, anon, authenticated;
+
+
+create or replace function public.admin_dashboard_summary()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $
+begin
+  if not public.is_admin() then
+    raise exception 'admin only';
+  end if;
+  return jsonb_build_object(
+    'accounts', (select count(*) from public.profiles),
+    'students', (select count(*) from public.profiles where role = 'student'),
+    'teachers', (select count(*) from public.profiles where role = 'teacher'),
+    'enrollments', (select count(*) from public.enrollments),
+    'used_codes', (select count(*) from public.codes where used_by is not null),
+    'total_codes', (select count(*) from public.codes)
+  );
+end;
+$;
+
+revoke all on function public.admin_dashboard_summary() from public, anon, authenticated;
+grant execute on function public.admin_dashboard_summary() to authenticated;
 
 create or replace function public.admin_course_delete_preview(p_course_id bigint)
 returns jsonb
@@ -180,7 +206,7 @@ begin
 
   delete from public.courses where id = p_course_id;
 
-  insert into private.admin_audit(actor_id, action, entity_type, entity_id, details)
+  insert into midad_private.admin_audit(actor_id, action, entity_type, entity_id, details)
   values (
     auth.uid(),
     'course_deleted',
